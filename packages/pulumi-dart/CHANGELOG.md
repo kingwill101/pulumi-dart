@@ -13,6 +13,16 @@
 - Include source positions and parent stack traces in provider requests
   using the Pulumi 3.283.0 protocol.
 
+### Upgrading from 3.1.x
+
+- Upgrade Dart to 3.13 or later in the 3.x series before resolving dependencies.
+  If you use the new generated SDKs, update any runtime pin below 3.2.0.
+- Existing provider SDKs can pick up the runtime fixes without regeneration
+  when their dependency constraints allow 3.2.0.
+- The installer now loads its script from `pulumi-v3.2.0`. The language host
+  has a separate release cycle. Use `pulumi-dart install-language-host --version`
+  followed by a host tag to pin the binary.
+
 ## 3.1.1
 
 - Fix `pulumi-dart install-language-host` to download its installer from the
