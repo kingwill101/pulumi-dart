@@ -3,16 +3,14 @@
 import 'dart:collection';
 import 'dart:async';
 
-import 'package:pulumi/src/constants.dart';
 import 'package:pulumi/src/deployment/deployment.dart';
 import 'package:pulumi/src/deployment/models.dart' as models;
 import 'package:pulumi/src/deserializer.dart';
 import 'package:pulumi/src/input.dart';
-import 'package:pulumi/src/object_serialization.dart';
 import 'package:pulumi/src/output.dart';
 import 'package:pulumi/src/output_completion_source.dart';
+import 'package:pulumi/src/property_encoder.dart';
 import 'package:pulumi/src/resource/dependency_resource.dart';
-import 'package:pulumi/src/unknown_values.dart';
 import 'package:protobuf/well_known_types/google/protobuf/struct.pb.dart';
 
 import 'provider_resource.dart';
@@ -362,113 +360,8 @@ abstract class Resource {
   }
 
   /// Serializes resource properties for RPC transmission.
-  Future<Struct> serializeProperties(Map<String, dynamic> properties) async {
-    final serializedProps = Struct();
-    for (var entry in properties.entries) {
-      serializedProps.fields[entry.key] = await _serializeValue(entry.value);
-    }
-    return serializedProps;
-  }
-
-  Future<Value> _serializeValue(dynamic value) async {
-    final v = Value();
-    if (value == null) {
-      v.nullValue = NullValue.NULL_VALUE;
-      return v;
-    }
-
-    if (value is Output) {
-      final data = await value.getData();
-      if (!data.isKnown) {
-        v.stringValue = unknownSentinelForOutput(value);
-        return v;
-      }
-
-      final inner = await _serializeValue(data.value);
-      if (!data.isSecret) {
-        return inner;
-      }
-
-      final secret = Struct()
-        ..fields[Constants.specialSigKey] = (Value()
-          ..stringValue = Constants.specialSecretSig)
-        ..fields[Constants.valueName] = inner;
-      v.structValue = secret;
-      return v;
-    }
-
-    if (value is Input) {
-      return _serializeValue(value.toOutput());
-    }
-
-    if (value is Resource) {
-      final urn = await value.urn.getValue();
-      final resourceRef = Struct()
-        ..fields[Constants.specialSigKey] = (Value()
-          ..stringValue = Constants.specialResourceSig)
-        ..fields[Constants.resourceUrnName] = (Value()..stringValue = urn);
-
-      try {
-        final id = await (value as dynamic).id.getValue();
-        if (id is String && id.isNotEmpty) {
-          resourceRef.fields[Constants.resourceIdName] = Value()
-            ..stringValue = id;
-        }
-      } catch (_) {
-        // Non-custom resources do not expose an ID.
-      }
-
-      v.structValue = resourceRef;
-      return v;
-    }
-
-    if (value is int) {
-      v.numberValue = value.toDouble();
-    } else if (value is double) {
-      v.numberValue = value;
-    } else if (value is String) {
-      v.stringValue = value;
-    } else if (value is bool) {
-      v.boolValue = value;
-    } else if (value is Map) {
-      final struct = Struct();
-      var hasUnknownDescendant = false;
-      for (final entry in value.entries) {
-        final serialized = await _serializeValue(entry.value);
-        if (containsUnknownWireValue(serialized)) {
-          hasUnknownDescendant = true;
-        }
-        struct.fields[entry.key.toString()] = serialized;
-      }
-      if (hasUnknownDescendant) {
-        v.stringValue = Constants.unknownObjectValue;
-        return v;
-      }
-      v.structValue = struct;
-    } else if (value is Iterable) {
-      var listValue = ListValue();
-      var hasUnknownDescendant = false;
-      for (var item in value) {
-        final serialized = await _serializeValue(item);
-        if (containsUnknownWireValue(serialized)) {
-          hasUnknownDescendant = true;
-        }
-        listValue.values.add(serialized);
-      }
-      if (hasUnknownDescendant) {
-        v.stringValue = Constants.unknownArrayValue;
-        return v;
-      }
-      v.listValue = listValue;
-    } else {
-      final objectMap = tryPulumiObjectToMap(value);
-      if (objectMap != null) {
-        return _serializeValue(objectMap);
-      }
-      v.stringValue = value.toString();
-    }
-    return v;
-  }
+  Future<Struct> serializeProperties(Map<String, dynamic> properties) =>
+      const PropertyEncoder.resource().toStruct(properties);
 
   /// Returns whether this resource is provider-managed.
   bool get isCustom => _custom;
