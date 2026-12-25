@@ -12,6 +12,18 @@ This guide is for contributors working on the language host, core SDK, and provi
 - `curl`
 - `task` (Taskfile runner)
 
+To use the same devenv CLI as CI with Nix flakes enabled, run the following
+from the repository root.
+
+```bash
+rev=$(jq -er '.nodes.devenv.locked.rev' devenv.lock)
+nix run "github:cachix/devenv/$rev#devenv" -- shell -- integration-check
+```
+
+To refresh the environment, update the devenv release tag in `devenv.yaml`,
+run `devenv update`, and repeat the check above. Commit the configuration
+and lockfile together. Dart, Go, and Pulumi have separate pins in `devenv.nix`.
+
 Initialize submodules:
 
 ```bash
