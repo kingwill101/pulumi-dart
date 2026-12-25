@@ -1,5 +1,11 @@
 # Pulumi Dart
 
+[![Core SDK on pub.dev](https://img.shields.io/pub/v/pulumi.svg?label=pub.dev)](https://pub.dev/packages/pulumi)
+[![Language host release](https://img.shields.io/github/v/release/kingwill101/pulumi-dart?label=language%20host)](https://github.com/kingwill101/pulumi-dart/releases/latest)
+[![Dart CI](https://github.com/kingwill101/pulumi-dart/actions/workflows/dart-ci.yml/badge.svg?branch=master)](https://github.com/kingwill101/pulumi-dart/actions/workflows/dart-ci.yml)
+[![Dart Integration](https://github.com/kingwill101/pulumi-dart/actions/workflows/dart-integration.yml/badge.svg?branch=master)](https://github.com/kingwill101/pulumi-dart/actions/workflows/dart-integration.yml)
+[![Repository license: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+
 Define cloud infrastructure in Dart and use Pulumi to preview, deploy, and
 update it. Start with a stack that prints a message, then try a provider
 like [AWS](packages/sdks/aws), [Azure](packages/sdks/azure-native), or
