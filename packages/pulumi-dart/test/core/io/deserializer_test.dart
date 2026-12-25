@@ -123,6 +123,28 @@ void main() {
       });
     });
 
+    test('nested output envelopes preserve secret byte strings', () async {
+      final bytes = _specialValue(Constants.specialByteStringSig, {
+        Constants.valueName: Value(stringValue: 'AP8='),
+      });
+      final inner = _specialValue(Constants.specialOutputValueSig, {
+        Constants.valueName: bytes,
+        Constants.secretName: Value(boolValue: true),
+      });
+      final outer = _specialValue(Constants.specialOutputValueSig, {
+        Constants.valueName: inner,
+      });
+      final output = Deserializer.deserialize<Output>(outer).value!;
+      final data = await output.getData();
+      expect(data.isKnown, isTrue);
+      expect(data.isSecret, isTrue);
+      expect((data.value as String).codeUnits, [0, 255]);
+      expect(data.preservedWireValue, {
+        Constants.specialSigKey: Constants.specialByteStringSig,
+        Constants.valueName: 'AP8=',
+      });
+    });
+
     test('preserves unknown custom resource IDs in both wire forms', () async {
       for (final id in ['', Constants.unknownValue]) {
         final reference = _specialValue(Constants.specialResourceSig, {
