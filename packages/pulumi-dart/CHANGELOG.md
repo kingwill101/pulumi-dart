@@ -4,6 +4,14 @@
 - Add strongly typed wire decode helpers (`decodeString`, `decodeInt`,
   `decodeObject`, `decodeList`, `decodeMap`, enum/input variants) used by
   regenerated provider SDKs. Generated SDKs now require `pulumi ^3.2.0`.
+- Expose `StringOrInt`, `StringOrBool` and `Union<A, B>` for typed access to
+  generated provider properties, including nested lists and maps.
+- Preserve unknown custom resource IDs during previews and encode assets and
+  archives consistently in resource properties and RPC messages.
+- Keep non-UTF-8 byte strings intact through nested output envelopes. Preserve
+  secrets and dependencies when a typed `Output.apply` result is unknown.
+- Include source positions and parent stack traces in provider requests
+  using the Pulumi 3.283.0 protocol.
 
 ## 3.1.1
 

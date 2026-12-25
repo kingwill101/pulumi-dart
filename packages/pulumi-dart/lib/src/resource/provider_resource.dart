@@ -1,7 +1,6 @@
 import 'package:pulumi/src/resource/custom_resource.dart';
 
 import '../constants.dart';
-import '../deployment/models.dart' as models;
 import '../input.dart';
 
 /// {@template pulumi.provider_resource.summary}
@@ -25,15 +24,13 @@ class ProviderResource extends CustomResource {
     String name,
     Inputs? args,
     CustomResourceOptions? options, {
-    models.RegisterPackageRequest? registerPackageRequest,
-    List<String> additionalSecretOutputs = const [],
+    super.registerPackageRequest,
+    super.additionalSecretOutputs = const [],
   }) : super(
          'pulumi:providers:$package',
          name,
          args ?? {},
          options ?? CustomResourceOptions(),
-         registerPackageRequest: registerPackageRequest,
-         additionalSecretOutputs: additionalSecretOutputs,
        );
 
   ProviderResource.reference(this.package, String urn, {String? id})

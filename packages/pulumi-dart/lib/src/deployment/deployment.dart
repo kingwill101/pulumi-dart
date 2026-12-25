@@ -109,9 +109,6 @@ abstract class Deployment {
   /// Stack associated with the current deployment.
   String get stackName;
 
-  /// Parent stack trace handle for provider RPCs that stitch stack traces.
-  String get parentStackTraceHandle => '';
-
   /// Whether the deployment is running in dry-run (preview) mode.
   bool get isDryRun;
 

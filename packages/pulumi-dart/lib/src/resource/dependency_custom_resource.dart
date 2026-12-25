@@ -1,3 +1,4 @@
+import '../constants.dart';
 import 'custom_resource.dart';
 
 /// A lightweight custom-resource reference reconstructed from a wire value.
@@ -13,7 +14,9 @@ class DependencyCustomResource extends CustomResource {
         dependency: true,
       ) {
     resolveUrn(_urn);
-    resolveId(id, isKnown: true);
+    // Go uses an empty string for a preview ID. Other SDKs send a sentinel.
+    final known = id.isNotEmpty && !Constants.isUnknownSentinel(id);
+    resolveId(known ? id : null, isKnown: known);
   }
 
   @override

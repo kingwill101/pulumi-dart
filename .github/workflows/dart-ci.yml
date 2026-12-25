@@ -110,6 +110,10 @@ jobs:
           cd packages/pulumi-dart
           dart pub get
 
+      - name: Verify Dart property encoding and decoding against the Pulumi Go SDK
+        working-directory: pulumi-language-dart
+        run: go test -count=1 -v ./wirecompat
+
       - name: Analyze Dart SDK package
         run: |
           cd packages/pulumi-dart

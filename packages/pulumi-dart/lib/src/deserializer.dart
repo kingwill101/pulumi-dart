@@ -243,25 +243,24 @@ class Deserializer {
   static (bool, dynamic) _tryDeserializeOutputValue(Value value) {
     final (isSpecial, sig) = _isSpecialStruct(value);
     if (isSpecial && sig == Constants.specialOutputValueSig) {
-      var isKnown = value.structValue.fields.containsKey(Constants.valueName);
-      var isSecret =
-          value.structValue.fields.containsKey(Constants.secretName) &&
-          value.structValue.fields[Constants.secretName]!.boolValue;
-
-      var dependencies = <Resource>{};
-      if (value.structValue.fields.containsKey(Constants.dependenciesName)) {
-        var deps = value.structValue.fields[Constants.dependenciesName]!;
-        for (var dep in deps.listValue.values) {
-          dependencies.add(DependencyResource(dep.stringValue));
-        }
-      }
-
-      var resultValue = isKnown
-          ? deserialize(value.structValue.fields[Constants.valueName]!).value
-          : null;
+      final fields = value.structValue.fields;
+      final dependencies = <Resource>{
+        for (final dep
+            in fields[Constants.dependenciesName]?.listValue.values ??
+                const <Value>[])
+          DependencyResource(dep.stringValue),
+      };
+      final payload = fields[Constants.valueName];
+      final decoded = payload == null ? null : deserialize<dynamic>(payload);
       return (
         true,
-        _createFlattenedOutput(dependencies, resultValue, isKnown, isSecret),
+        Output<dynamic>(
+          _flattenOutputData(
+            decoded,
+            dependencies,
+            fields[Constants.secretName]?.boolValue ?? false,
+          ),
+        ),
       );
     }
     return (false, null);
@@ -360,55 +359,23 @@ class Deserializer {
     return (false, null);
   }
 
-  static Output<T> _createOutput<T>(
-    Set<Resource> resources,
-    T? value,
-    bool isKnown,
-    bool isSecret,
-  ) {
-    return Output<T>(
-      Future.value(
-        OutputData<T>(
-          value: value,
-          isKnown: isKnown,
-          isSecret: isSecret,
-          resources: resources,
-        ),
-      ),
-    );
-  }
-
-  static Output<dynamic> _createFlattenedOutput(
-    Set<Resource> resources,
-    dynamic value,
-    bool isKnown,
-    bool isSecret,
-  ) {
-    if (value is! Output) {
-      return _createOutput<dynamic>(resources, value, isKnown, isSecret);
-    }
-
-    return Output<dynamic>(
-      value.getData().then((inner) {
-        final combinedResources = {...resources, ...inner.resources};
-        final combinedSecret = isSecret || inner.isSecret;
-
-        if (!isKnown || !inner.isKnown) {
-          return OutputData<dynamic>(
-            value: null,
-            isKnown: false,
-            isSecret: combinedSecret,
-            resources: combinedResources,
-          );
-        }
-
-        return OutputData<dynamic>(
-          value: inner.value,
-          isKnown: true,
-          isSecret: combinedSecret,
-          resources: combinedResources,
-        );
-      }),
+  // Keep the original bytes alongside the decoded text when unwrapping
+  // output envelopes. Re-encoding the text would change non-UTF-8 payloads.
+  static Future<OutputData<dynamic>> _flattenOutputData(
+    OutputData<dynamic>? decoded,
+    Set<Resource> dependencies,
+    bool secret,
+  ) async {
+    final data = switch (decoded?.value) {
+      Output nested => await nested.getData(),
+      _ => decoded,
+    };
+    return OutputData<dynamic>(
+      value: data?.value,
+      isKnown: data?.isKnown ?? false,
+      isSecret: secret || (data?.isSecret ?? false),
+      resources: {...dependencies, ...?data?.resources},
+      preservedWireValue: data?.preservedWireValue,
     );
   }
 }

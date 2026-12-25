@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:pulumi/src/deployment/models.dart' as models;
 import 'package:pulumi/src/output.dart';
 
 import '../input.dart';
@@ -113,22 +112,12 @@ class CustomResource extends Resource {
     String name,
     Inputs props,
     CustomResourceOptions options, {
-    bool remote = false,
-    bool dependency = false,
+    super.remote = false,
+    super.dependency = false,
     this.isResourceReference = false,
-    models.RegisterPackageRequest? registerPackageRequest,
-    List<String> additionalSecretOutputs = const [],
-  }) : super(
-         type,
-         name,
-         true,
-         props,
-         options,
-         remote: remote,
-         dependency: dependency,
-         registerPackageRequest: registerPackageRequest,
-         additionalSecretOutputs: additionalSecretOutputs,
-       ) {
+    super.registerPackageRequest,
+    super.additionalSecretOutputs = const [],
+  }) : super(type, name, true, props, options) {
     id = Output<String>(_idCompleter.future);
     unawaited(
       _idCompleter.future.catchError(

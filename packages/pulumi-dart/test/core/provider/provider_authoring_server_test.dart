@@ -5,7 +5,6 @@ import 'package:grpc/src/generated/google/rpc/status.pb.dart' as grpcstatuspb;
 import 'package:mockito/mockito.dart';
 import 'package:pulumi/provider.dart';
 import 'package:pulumi/src/constants.dart';
-import 'package:pulumi/src/input.dart';
 import 'package:pulumi/src/output.dart';
 import 'package:pulumi/src/pulumirpc/pulumi/callback.pb.dart' as callbackpb;
 import 'package:pulumi/src/pulumirpc/pulumi/errors.pb.dart' as errorspb;
@@ -14,7 +13,6 @@ import 'package:pulumi/src/pulumirpc/pulumi/provider.pb.dart' as providerpb;
 import 'package:pulumi/src/pulumirpc/pulumi/resource.pb.dart' as resourcepb;
 import 'package:pulumi/src/pulumirpc/pulumi/resource.pbgrpc.dart'
     as resourcegrpc;
-import 'package:pulumi/src/resource/component_resource.dart';
 import 'package:pulumi/src/resource/custom_resource.dart';
 import 'package:pulumi/src/resource/dependency_resource.dart';
 import 'package:pulumi/src/resource/provider_resource.dart';

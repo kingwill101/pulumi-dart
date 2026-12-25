@@ -1,10 +1,13 @@
 import 'dart:async';
+
 import 'resource/resource.dart';
 import 'input.dart';
 
 /// Produces a typed replacement input after an [Output] fails.
-typedef OutputRecovery<T> =
-    FutureOr<Input<T>> Function(Object error, StackTrace stackTrace);
+typedef OutputRecovery<T> = FutureOr<Input<T>> Function(
+  Object error,
+  StackTrace stackTrace,
+);
 
 /// {@template pulumi.output.summary}
 /// A Pulumi output value with dependency and secrecy metadata.
@@ -140,78 +143,33 @@ class Output<T> implements Input<T> {
     bool isSecret,
     Set<Resource> resources,
   ) async {
-    return _resolveOutputInternal<U>(value, isSecret, resources, <Object>{});
-  }
-
-  static Future<OutputData<U>> _resolveOutputInternal<U>(
-    dynamic value,
-    bool isSecret,
-    Set<Resource> resources,
-    Set<Object> seen,
-  ) async {
-    if (value is Output) {
-      if (!seen.add(value)) {
-        throw StateError(
-          'Detected recursive Output/Input graph while resolving output value.',
-        );
+    // apply unwraps a single chain. Collections remain values here.
+    final seen = <Object>{};
+    var isKnown = true;
+    while (true) {
+      switch (value) {
+        case Future future when value is! Output:
+          value = await future;
+        case Input input:
+          if (!seen.add(input)) {
+            throw StateError(
+              'Detected recursive Output/Input graph while resolving output value.',
+            );
+          }
+          final output = input is Output ? input : input.toOutput();
+          final data = await output.getData();
+          isKnown = isKnown && data.isKnown;
+          isSecret = isSecret || data.isSecret;
+          resources = resources.union(data.resources);
+          value = data.value;
+        default:
+          return OutputData<U>(
+            value: isKnown ? value as U : value as U?,
+            isKnown: isKnown,
+            isSecret: isSecret,
+            resources: resources,
+          );
       }
-
-      try {
-        final innerData = await value.getData();
-        final resolvedValue = await _resolveOutputInternal(
-          innerData.value,
-          innerData.isSecret || isSecret,
-          resources.union(innerData.resources),
-          seen,
-        );
-        return OutputData<U>(
-          value: resolvedValue.value as U,
-          isKnown: resolvedValue.isKnown && innerData.isKnown,
-          isSecret: resolvedValue.isSecret,
-          resources: resolvedValue.resources,
-        );
-      } finally {
-        seen.remove(value);
-      }
-    } else if (value is Future) {
-      final resolvedValue = await value;
-      return _resolveOutputInternal<U>(
-        resolvedValue,
-        isSecret,
-        resources,
-        seen,
-      );
-    } else if (value is Input) {
-      if (!seen.add(value)) {
-        throw StateError(
-          'Detected recursive Output/Input graph while resolving output value.',
-        );
-      }
-
-      try {
-        final innerData = await value.toOutput().getData();
-        final resolvedValue = await _resolveOutputInternal(
-          innerData.value,
-          innerData.isSecret || isSecret,
-          resources.union(innerData.resources),
-          seen,
-        );
-        return OutputData<U>(
-          value: resolvedValue.value as U,
-          isKnown: resolvedValue.isKnown && innerData.isKnown,
-          isSecret: resolvedValue.isSecret,
-          resources: resolvedValue.resources,
-        );
-      } finally {
-        seen.remove(value);
-      }
-    } else {
-      return OutputData<U>(
-        value: value as U,
-        isKnown: true,
-        isSecret: isSecret,
-        resources: resources,
-      );
     }
   }
 
@@ -304,9 +262,8 @@ class Output<T> implements Input<T> {
   /// This is a convenient alternative to nesting [apply] calls when multiple
   /// outputs must be resolved together.
   static Output<(T1, T2)> tuple<T1, T2>(Output<T1> item1, Output<T2> item2) {
-    return Output(
-      _combineOutputs([item1, item2]),
-    ).apply((v) => (v[0] as T1, v[1] as T2));
+    return Output(_combineOutputs([item1, item2]))
+        .apply((v) => (v[0] as T1, v[1] as T2));
   }
 
   /// Combines three outputs into a tuple output.
@@ -315,9 +272,8 @@ class Output<T> implements Input<T> {
     Output<T2> item2,
     Output<T3> item3,
   ) {
-    return Output(
-      _combineOutputs([item1, item2, item3]),
-    ).apply((v) => (v[0] as T1, v[1] as T2, v[2] as T3));
+    return Output(_combineOutputs([item1, item2, item3]))
+        .apply((v) => (v[0] as T1, v[1] as T2, v[2] as T3));
   }
 
   /// Combines four outputs into a tuple output.
@@ -327,9 +283,8 @@ class Output<T> implements Input<T> {
     Output<T3> item3,
     Output<T4> item4,
   ) {
-    return Output(
-      _combineOutputs([item1, item2, item3, item4]),
-    ).apply((v) => (v[0] as T1, v[1] as T2, v[2] as T3, v[3] as T4));
+    return Output(_combineOutputs([item1, item2, item3, item4]))
+        .apply((v) => (v[0] as T1, v[1] as T2, v[2] as T3, v[3] as T4));
   }
 
   static Future<OutputData<List<dynamic>>> _combineOutputs(

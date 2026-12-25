@@ -1,28 +1,20 @@
 /// Parsed components of a Pulumi URN.
-class ParsedUrn {
+class const ParsedUrn({
   /// Logical resource name (tail after type section).
-  final String urnName;
+  required final String urnName,
 
   /// Full `pkg:module:type` token.
-  final String typ;
+  required final String typ,
 
   /// Package segment.
-  final String pkgName;
+  required final String pkgName,
 
   /// Module segment.
-  final String modName;
+  required final String modName,
 
   /// Type segment.
-  final String typName;
-
-  const ParsedUrn({
-    required this.urnName,
-    required this.typ,
-    required this.pkgName,
-    required this.modName,
-    required this.typName,
-  });
-}
+  required final String typName,
+});
 
 /// Parses a Pulumi URN into package/module/type/name components.
 ///

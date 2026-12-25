@@ -1,5 +1,4 @@
 import '../deployment/deployment.dart';
-import '../deployment/models.dart' as models;
 import '../input.dart';
 import '../output.dart';
 import 'resource.dart';
@@ -37,18 +36,15 @@ class ComponentResource extends Resource {
     String name,
     Inputs? args,
     ComponentResourceOptions? options, {
-    bool remote = false,
-    models.RegisterPackageRequest? registerPackageRequest,
-    List<String> additionalSecretOutputs = const [],
+    super.remote = false,
+    super.registerPackageRequest,
+    super.additionalSecretOutputs = const [],
   }) : super(
          type,
          name,
          false,
          args ?? {},
          options ?? ComponentResourceOptions(),
-         remote: remote,
-         registerPackageRequest: registerPackageRequest,
-         additionalSecretOutputs: additionalSecretOutputs,
        );
 
   /// Registers component outputs with the engine.

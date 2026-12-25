@@ -33,7 +33,7 @@ SDKs, Automation API clients, dynamic resources, and Dart-authored providers.
 
 ## Requirements
 
-- Dart SDK `>=3.11.0 <4.0.0`
+- Dart SDK `>=3.13.0 <4.0.0`
 - [Pulumi CLI](https://www.pulumi.com/docs/iac/download-install/)
 - `pulumi-language-dart` available on your `PATH`
 
@@ -65,7 +65,7 @@ Install the latest language-host release for your operating system and
 architecture:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kingwill101/pulumi-dart/pulumi-v3.1.0/scripts/install-pulumi-language-dart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/kingwill101/pulumi-dart/pulumi-v3.2.0/scripts/install-pulumi-language-dart.sh | bash
 ```
 
 The script downloads the host built by the repository's release workflow and
@@ -147,7 +147,7 @@ class AppStack extends pulumi.Stack {
   AppStack() {
     final pet = random.RandomPet(
       'pet',
-      args: random.RandomPetArgs(prefix: 'dart'),
+      args: .new(prefix: .input('dart')),
     );
     petName = pet.id;
   }

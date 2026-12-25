@@ -4,6 +4,7 @@ import 'package:pulumi/src/input.dart';
 import 'package:pulumi/src/output.dart';
 import 'package:pulumi/src/resource/dependency_resource.dart';
 import 'package:test/test.dart';
+
 import '../../test_utils/output_test_utils.dart';
 
 void main() {
@@ -354,9 +355,8 @@ void main() {
 
   group('output resolution recursion', () {
     test('apply resolves Input.fromValue return value', () async {
-      final resolved = Output.create(
-        'seed',
-      ).apply<String>((_) => Input.fromValue('resolved'));
+      final resolved = Output.create('seed')
+          .apply<String>((_) => Input.fromValue('resolved'));
       final data = await resolved.getData();
 
       expect(data.isKnown, isTrue);
@@ -398,15 +398,45 @@ void main() {
 
     test('apply keeps unknown and secret from nested Input output', () async {
       final inner = createOutputRetainingUnknown('inner', false, true);
-      final resolved = Output.create(
-        'seed',
-      ).apply<String>((_) => Input.fromOutput(inner));
+      final resolved = Output.create('seed')
+          .apply<String>((_) => Input.fromOutput(inner));
       final data = await resolved.getData();
 
       expect(data.isKnown, isFalse);
       expect(data.value, equals('inner'));
       expect(data.isSecret, isTrue);
     });
+
+    test(
+      'apply preserves an unknown non-nullable result and all dependencies',
+      () async {
+        final outer = DependencyResource(
+          'urn:pulumi:dev::proj::pkg:type::outer',
+        );
+        final inner = DependencyResource(
+          'urn:pulumi:dev::proj::pkg:type::inner',
+        );
+        final source = createOutputWithResources([outer], 'seed', true);
+        final unknown = createOutputWithResources([inner], 42, false, true);
+        final result = source.apply<int>(
+          (_) => Output.create(Future.value(Input.fromOutput(unknown))),
+        );
+        final data = await result.getData();
+        expect(data.isKnown, isFalse);
+        expect(data.value, isNull);
+        expect(data.isSecret, isTrue);
+        expect(data.resources, {outer, inner});
+      },
+    );
+
+    test(
+      'apply still rejects a known null for a non-nullable result',
+      () async {
+        final result = Output.create('seed')
+            .apply<int>((_) => Output.create(null));
+        await expectLater(result.getData(), throwsA(isA<TypeError>()));
+      },
+    );
 
     test('apply resolves Output that returns Input chain', () async {
       final inner = Output.create('inner');

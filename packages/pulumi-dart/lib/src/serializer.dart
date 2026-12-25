@@ -7,6 +7,7 @@ import 'input.dart';
 import 'input_collections.dart';
 import 'object_serialization.dart';
 import 'output.dart';
+import 'unknown_values.dart';
 import 'pulumi_enum.dart';
 import 'resource/custom_resource.dart';
 
@@ -30,13 +31,10 @@ class Serializer {
   final bool _excludeResourceReferencesFromDependencies;
 
   Serializer({
-    bool excessiveDebugOutput = false,
-    bool collapseUnknownCollections = true,
-    bool excludeResourceReferencesFromDependencies = false,
-  }) : _excessiveDebugOutput = excessiveDebugOutput,
-       _collapseUnknownCollections = collapseUnknownCollections,
-       _excludeResourceReferencesFromDependencies =
-           excludeResourceReferencesFromDependencies;
+    this._excessiveDebugOutput = false,
+    this._collapseUnknownCollections = true,
+    this._excludeResourceReferencesFromDependencies = false,
+  });
 
   /// Serializes [prop] in context [ctx].
   ///
@@ -171,7 +169,7 @@ class Serializer {
           return result;
         }
 
-        if (!isKnown) return _unknownSentinelForOutput(prop);
+        if (!isKnown) return unknownSentinelForOutput(prop);
 
         if (isSecret) {
           return {
@@ -376,45 +374,41 @@ class Serializer {
       );
     }
 
-    String propName;
-    String sigKey;
-    dynamic value;
-
-    if (assetOrArchive is FileAsset) {
-      propName = Constants.assetOrArchivePathName;
-      sigKey = Constants.specialAssetSig;
-      value = assetOrArchive.path;
-    } else if (assetOrArchive is StringAsset) {
-      propName = Constants.assetTextName;
-      sigKey = Constants.specialAssetSig;
-      value = assetOrArchive.content;
-    } else if (assetOrArchive is RemoteAsset) {
-      propName = Constants.assetOrArchiveUriName;
-      sigKey = Constants.specialAssetSig;
-      value = assetOrArchive.url;
-    } else if (assetOrArchive is FileArchive) {
-      propName = Constants.assetOrArchivePathName;
-      sigKey = Constants.specialArchiveSig;
-      value = assetOrArchive.path;
-    } else if (assetOrArchive is AssetArchive) {
-      propName = Constants.archiveAssetsName;
-      sigKey = Constants.specialArchiveSig;
-      value = await serializeMap(
-        ctx,
-        assetOrArchive.assets,
-        keepResources,
-        false,
-        seen,
-      );
-    } else if (assetOrArchive is RemoteArchive) {
-      propName = Constants.assetOrArchiveUriName;
-      sigKey = Constants.specialArchiveSig;
-      value = assetOrArchive.url;
-    } else {
-      throw Exception(
+    final (propName, sigKey, value) = switch (assetOrArchive) {
+      FileAsset(:final path) => (
+        Constants.assetOrArchivePathName,
+        Constants.specialAssetSig,
+        path,
+      ),
+      StringAsset(:final content) => (
+        Constants.assetTextName,
+        Constants.specialAssetSig,
+        content,
+      ),
+      RemoteAsset(:final url) => (
+        Constants.assetOrArchiveUriName,
+        Constants.specialAssetSig,
+        url,
+      ),
+      FileArchive(:final path) => (
+        Constants.assetOrArchivePathName,
+        Constants.specialArchiveSig,
+        path,
+      ),
+      AssetArchive(:final assets) => (
+        Constants.archiveAssetsName,
+        Constants.specialArchiveSig,
+        await serializeMap(ctx, assets, keepResources, false, seen),
+      ),
+      RemoteArchive(:final url) => (
+        Constants.assetOrArchiveUriName,
+        Constants.specialArchiveSig,
+        url,
+      ),
+      _ => throw Exception(
         'Unknown asset or archive type: ${assetOrArchive.runtimeType}',
-      );
-    }
+      ),
+    };
 
     var serializedValue = await _serializeAsync(
       "$ctx.$propName",
@@ -570,47 +564,14 @@ class Serializer {
     return dfs(fromResource);
   }
 
-  String _unknownSentinelForOutput(Output output) {
-    if (output is Output<bool>) {
-      return Constants.unknownBoolValue;
-    }
-    if (output is Output<int> ||
-        output is Output<double> ||
-        output is Output<num>) {
-      return Constants.unknownNumberValue;
-    }
-    if (output is Output<List> || output is Output<Iterable>) {
-      return Constants.unknownArrayValue;
-    }
-    if (output is Output<Map>) {
-      return Constants.unknownObjectValue;
-    }
-    return Constants.unknownValue;
-  }
-
-  bool _containsUnknowns(dynamic value) {
-    if (value is String) {
-      return Constants.isUnknownSentinel(value);
-    }
-    if (value is List) {
-      for (final element in value) {
-        if (_containsUnknowns(element)) {
-          return true;
-        }
-      }
-      return false;
-    }
-    if (value is Map) {
-      for (final entry in value.entries) {
-        if (entry.key == Constants.specialSigKey) {
-          continue;
-        }
-        if (_containsUnknowns(entry.value)) {
-          return true;
-        }
-      }
-      return false;
-    }
-    return false;
-  }
+  bool _containsUnknowns(dynamic value) => switch (value) {
+    String text => Constants.isUnknownSentinel(text),
+    List items => items.any(_containsUnknowns),
+    Map fields => fields.entries.any(
+      (entry) =>
+          entry.key != Constants.specialSigKey &&
+          _containsUnknowns(entry.value),
+    ),
+    _ => false,
+  };
 }
