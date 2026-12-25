@@ -1,5 +1,10 @@
 # pulumi_policy
 
+[![pub.dev](https://img.shields.io/pub/v/pulumi_policy.svg)](https://pub.dev/packages/pulumi_policy)
+[![Dart source](https://img.shields.io/badge/Dart-source-0175C2)](https://github.com/kingwill101/pulumi-dart/tree/master/packages/policy)
+
+[Dart API](https://pub.dev/documentation/pulumi_policy/latest/) · [Pulumi Dart quickstart](https://github.com/kingwill101/pulumi-dart#quickstart)
+
 Pulumi Policy SDK for Dart.
 
 This package is manually maintained from upstream `pulumi-policy` APIs because `pulumi-policy` is not a Pulumi resource provider schema package.
@@ -19,13 +24,15 @@ dart pub add pulumi_policy
 
 ## Usage
 
+Register the rule in a policy pack so the analyzer can run it.
+
 ```dart
 import 'package:pulumi_policy/pulumi_policy.dart';
 
 final policy = ResourceValidationPolicy(
   name: 'no-public-bucket-acl',
   description: 'Disallow public ACL values on S3 buckets.',
-  enforcementLevel: EnforcementLevel.mandatory,
+  enforcementLevel: .mandatory,
   validateResource: [
     validateResourceOfType<Map<String, Object?>>(
       'aws:s3/bucket:Bucket',
@@ -38,6 +45,10 @@ final policy = ResourceValidationPolicy(
     ),
   ],
 );
+
+void main() {
+  PolicyPack('bucket-guardrails', .new(policies: [policy]));
+}
 ```
 
 ## Templates (macros)
@@ -55,7 +66,7 @@ You can treat these helper builders as reusable policy templates/macros:
 final policy = ResourceValidationPolicy(
   name: 'require-tag',
   description: 'Resources must define env tag.',
-  enforcementLevel: EnforcementLevel.mandatory,
+  enforcementLevel: .mandatory,
   validateResource: [
     validateResourceOfType<Map<String, Object?>>(
       'aws:s3/bucket:Bucket',
@@ -118,7 +129,7 @@ final policy = ResourceValidationPolicy(
 final policy = StackValidationPolicy(
   name: 'limit-resources',
   description: 'Maximum 10 buckets per stack.',
-  enforcementLevel: EnforcementLevel.mandatory,
+  enforcementLevel: .mandatory,
   validateStack: validateStackResourcesOfType<Map<String, Object?>>(
     'aws:s3/bucket:Bucket',
     (resources, args, reportViolation) {

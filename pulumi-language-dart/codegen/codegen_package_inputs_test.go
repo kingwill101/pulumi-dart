@@ -1,6 +1,7 @@
 package codegen
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/kingwill101/pulumi-dart/pulumi-language-dart/codegen/schemair"
@@ -65,4 +66,19 @@ func TestGeneratedPackageReadmeUsesExplicitRepository(t *testing.T) {
 	require.Contains(t, readme, "path: packages/sdks/sample")
 	require.Contains(t, readme, "ref: release/v1")
 	require.Contains(t, readme, "https://example.com/provider")
+}
+
+func TestReadmeLinksToPackageAndEmbedsStack(t *testing.T) {
+	spec := &schemair.Package{Name: "sample-name"}
+	render := func() string {
+		return string(generatedPackageReadme(spec, "pulumi_sample_name", "sample-name", "", ""))
+	}
+	readme := render()
+	require.Contains(t, readme, "https://pub.dev/packages/pulumi_sample_name)")
+	require.Contains(t, readme, "/blob/master/packages/sdks/sample-name/example/main.dart")
+	require.Contains(t, readme, strings.TrimSpace(string(generatedPackageExampleMain("pulumi_sample_name"))))
+	require.NotContains(t, readme, "%!")
+	spec.Parameterization = &schemair.Parameterization{}
+	require.NotContains(t, render(), "pub.dev/packages/pulumi_sample_name")
+	require.Contains(t, render(), "path: packages/sdks/sample-name")
 }

@@ -5,7 +5,7 @@ class AwsxStack extends pulumi.Stack {
   AwsxStack() {
     final repository = ecr.Repository(
       'repository',
-      args: ecr.RepositoryArgs(forceDelete: true.input()),
+      args: .new(forceDelete: .fromValue(true)),
     );
     registerOutputs({'repositoryUrl': repository.url});
   }

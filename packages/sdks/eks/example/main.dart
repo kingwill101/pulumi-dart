@@ -5,7 +5,7 @@ class EksStack extends pulumi.Stack {
   EksStack() {
     final cluster = eks.Cluster(
       'cluster',
-      args: eks.ClusterArgs(skipDefaultNodeGroup: true.input()),
+      args: .new(skipDefaultNodeGroup: .fromValue(true)),
     );
     registerOutputs({'oidcIssuer': cluster.oidcIssuer});
   }

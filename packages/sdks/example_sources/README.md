@@ -1,7 +1,10 @@
 # Provider example sources
 
 These Pulumi YAML and Dart programs are the maintained sources used to generate
-provider packages' `example/main.dart` files. Run:
+provider packages' `example/main.dart` files and the matching README examples.
+To refresh one provider, run the following command from the repository root
+with its directory name, such as `random`. Only the README content between
+`<!-- example:start -->` and `<!-- example:end -->` is replaced.
 
 ```bash
 repodoc packages:docs --provider <name>

@@ -4,9 +4,7 @@ import 'package:pulumi_terraform/state.dart' as terraform;
 class TerraformStack extends pulumi.Stack {
   TerraformStack() {
     final state = pulumi.output(
-      terraform.getLocalReference(
-        terraform.GetLocalReferenceArgs(path: 'terraform.tfstate'.input()),
-      ),
+      terraform.getLocalReference(.new(path: .fromValue('terraform.tfstate'))),
     );
     registerOutputs({
       'message': state.apply((result) => result.outputs['message']),

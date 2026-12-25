@@ -1,52 +1,95 @@
 # pulumi_command
 
+[![pub.dev](https://img.shields.io/pub/v/pulumi_command.svg)](https://pub.dev/packages/pulumi_command)
+[![Dart source](https://img.shields.io/badge/Dart-source-0175C2)](https://github.com/kingwill101/pulumi-dart/tree/master/packages/sdks/command)
+
 The Pulumi Command Provider enables you to execute commands and scripts either locally or remotely as part of the Pulumi resource model.
 
-Provider documentation: [Pulumi Registry](https://www.pulumi.com/registry/packages/command/)
-Upstream repository: [https://github.com/pulumi/pulumi-command](https://github.com/pulumi/pulumi-command)
-
-This package is generated from the upstream Pulumi provider schema. It requires
-the [Pulumi Dart SDK](https://pub.dev/packages/pulumi) and the
-`pulumi-language-dart` language host.
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/command/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_command/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/command/) · [Upstream provider](https://github.com/pulumi/pulumi-command)
 
 ## Installation
 
+Start with the [Pulumi Dart quickstart](https://github.com/kingwill101/pulumi-dart#quickstart)
+to install the CLI and Dart language host.
+
+For the published SDK, run this in your Pulumi Dart project.
+
 ~~~sh
-dart pub add pulumi_command
+dart pub add pulumi pulumi_command
 ~~~
 
-## Usage
+## Example
+
+This program matches the SDK source linked above. For a published version,
+check its Dart API for available arguments and outputs.
+
+<!-- example:start -->
+You can run this stack without cloud credentials.
 
 ~~~dart
 import 'package:pulumi/pulumi.dart' as pulumi;
-import 'package:pulumi_command/pulumi_command.dart' as provider;
-~~~
 
-Resources are grouped by provider module. For example, a resource constructor
-is exposed as `provider.<module>.<Resource>(...)`. See
-[`example/main.dart`](example/main.dart) for a runnable example.
+import 'package:pulumi_command/local.dart' as pulumi_command_local;
+
+class CommandStack extends pulumi.Stack {
+  late final List<pulumi.OutputProperty> _outputProperties;
+
+  CommandStack() {
+    final greeting = pulumi_command_local.Command(
+      'greeting',
+      args: .new(create: .input('echo \'hello from Pulumi Dart\'')),
+    );
+
+    _outputProperties = [
+      pulumi.OutputProperty(
+        'message',
+        pulumi.output(greeting.stdout).apply<Object?>((value) => value),
+      ),
+    ];
+  }
+
+  @override
+  List<pulumi.OutputProperty> getOutputProperties() => _outputProperties;
+}
+
+Future<void> main() async {
+  await pulumi.Deployment.runOrThrow(() => CommandStack());
+}
+~~~
+<!-- example:end -->
+
+## Preview the stack
+
+Run these commands from the SDK directory containing Pulumi.yaml after
+configuring the provider. Use an existing stack or create one with
+`pulumi stack init dev`.
 
 ~~~sh
-# Run these commands from the package directory containing Pulumi.yaml.
 dart pub get
 pulumi preview
-pulumi up
 ~~~
 
-Generated resource arguments accept Pulumi `Input<T>` values. Plain Dart
-values can be converted with `.input()` after importing
-`package:pulumi/pulumi.dart`.
+Review the plan before running `pulumi up`. Deployed resources can incur
+charges. Use `pulumi destroy` to remove the resources when finished.
 
-## Alternative: Use directly from GitHub
+## Use the SDK from Git
+
+This SDK is generated from the upstream Pulumi provider schema. To use
+the source version, merge these entries into your project’s pubspec.yaml.
+The override keeps the SDK and your stack on the same runtime source.
 
 ~~~yaml
 dependencies:
+  pulumi: any
   pulumi_command:
     git:
       url: https://github.com/kingwill101/pulumi-dart.git
       path: packages/sdks/command
       ref: master
+dependency_overrides:
+  pulumi:
+    git:
+      url: https://github.com/kingwill101/pulumi-dart.git
+      path: packages/pulumi-dart
+      ref: master
 ~~~
-
-For package-specific resources, arguments, and outputs, use the generated Dart
-API documentation and the upstream provider documentation linked above.

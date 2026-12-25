@@ -1,5 +1,10 @@
 # Pulumi for Dart
 
+[![pub.dev](https://img.shields.io/pub/v/pulumi.svg)](https://pub.dev/packages/pulumi)
+[![Dart source](https://img.shields.io/badge/Dart-source-0175C2)](https://github.com/kingwill101/pulumi-dart/tree/master/packages/pulumi-dart)
+
+[Dart API](https://pub.dev/documentation/pulumi/latest/) · [Pulumi Dart quickstart](https://github.com/kingwill101/pulumi-dart#quickstart)
+
 `pulumi` is the core SDK for defining and managing infrastructure in Dart. It
 provides the runtime primitives used by Pulumi programs, generated provider
 SDKs, Automation API clients, dynamic resources, and Dart-authored providers.
@@ -45,7 +50,7 @@ Add the runtime package:
 dart pub add pulumi
 ```
 
-Add a provider SDK as needed:
+Try the [Random provider](https://pub.dev/packages/pulumi_random) without cloud credentials.
 
 ```bash
 dart pub add pulumi_random
@@ -116,17 +121,10 @@ tag or branch; `--ref` takes precedence.
 import 'package:pulumi/pulumi.dart';
 
 class MyStack extends Stack {
-  late final Output<Object?> message;
-
   MyStack() {
     final config = Config();
     final name = config.get('name') ?? 'world';
-    message = Output.create<Object?>('hello-$name');
-  }
-
-  @override
-  List<OutputProperty> getOutputProperties() {
-    return [OutputProperty('message', message)];
+    registerOutputs({'message': Output.create<Object?>('hello-$name')});
   }
 }
 
@@ -142,19 +140,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'package:pulumi_random/index.dart' as random;
 
 class AppStack extends pulumi.Stack {
-  late final pulumi.Output<Object?> petName;
-
   AppStack() {
     final pet = random.RandomPet(
       'pet',
-      args: .new(prefix: .input('dart')),
+      args: .new(prefix: .fromValue('dart')),
     );
-    petName = pet.id;
-  }
-
-  @override
-  List<pulumi.OutputProperty> getOutputProperties() {
-    return [pulumi.OutputProperty('petName', petName)];
+    registerOutputs({'petName': pet.id});
   }
 }
 
@@ -203,7 +194,7 @@ pulumi-language-dart -help
 
 - A Pulumi Dart program typically defines one `Stack` subclass.
 - Resources are created in the constructor.
-- Exported stack outputs are returned from `getOutputProperties()`.
+- Use `registerOutputs` to expose named values to `pulumi stack output`.
 
 ### `Config`
 
@@ -228,11 +219,7 @@ Use `ResourceOptions` to control:
 
 ### Automation API
 
-Import:
-
-```dart
-import 'package:pulumi/automation.dart' as automation;
-```
+Import `package:pulumi/automation.dart`.
 
 Use it to drive Pulumi CLI workflows from Dart applications.
 
@@ -240,11 +227,7 @@ See [`example/automation_cli_example.dart`](example/automation_cli_example.dart)
 
 ### Dynamic resource APIs
 
-Import:
-
-```dart
-import 'package:pulumi/dynamic.dart' as dynamic;
-```
+Import `package:pulumi/dynamic.dart`.
 
 Use this when you need provider-like behavior inside a Pulumi program without
 publishing a separate provider plugin.
@@ -253,11 +236,7 @@ See [`example/dynamic_resource_example.dart`](example/dynamic_resource_example.d
 
 ### Provider authoring APIs
 
-Import:
-
-```dart
-import 'package:pulumi/provider.dart';
-```
+Import `package:pulumi/provider.dart`.
 
 Use this when you are implementing a Pulumi provider plugin in Dart.
 
@@ -281,9 +260,9 @@ This repository houses generated provider SDK packages under:
 
 Examples:
 
-- `packages/sdks/random/`
-- `packages/sdks/aws/`
-- `packages/sdks/gcp/`
+- [pulumi_random](https://pub.dev/packages/pulumi_random)
+- [pulumi_aws](https://pub.dev/packages/pulumi_aws)
+- [pulumi_gcp](https://pub.dev/packages/pulumi_gcp)
 
 If a provider package has not been published to pub.dev yet, you can depend on
 it directly from this repository.
@@ -292,18 +271,20 @@ Example:
 
 ```yaml
 dependencies:
-  pulumi:
-    git:
-      url: https://github.com/kingwill101/pulumi-dart.git
-      path: packages/pulumi-dart
+  pulumi: any
   pulumi_random:
     git:
       url: https://github.com/kingwill101/pulumi-dart.git
       path: packages/sdks/random
+dependency_overrides:
+  pulumi:
+    git:
+      url: https://github.com/kingwill101/pulumi-dart.git
+      path: packages/pulumi-dart
 ```
 
-This is the recommended approach for unreleased or not-yet-published provider
-SDKs while the initial pub.dev release set is still intentionally small.
+Use matching revisions of the runtime and provider. Override the runtime source
+when the provider depends on the hosted package.
 
 ## Development and upstream fixtures
 

@@ -55,9 +55,8 @@ final class AuthoredExampleGenerator {
 
     _copyAssets(source, generatedPackage);
 
-    final format = await DartCli.resolve(
-      environment: environment,
-    ).run(['format', destination.path]);
+    final format = await DartCli.resolve(environment: environment)
+        .run(['format', destination.path]);
     if (format.exitCode != 0) {
       throw ProcessException(
         'dart',
@@ -66,6 +65,43 @@ final class AuthoredExampleGenerator {
         format.exitCode,
       );
     }
+    syncReadmeExample(generatedPackage, provider);
+  }
+
+  /// Replace only the example owned by the SDK generator.
+  void syncReadmeExample(Directory package, String provider) {
+    final readme = File(p.join(package.path, 'README.md'));
+    if (!readme.existsSync()) return;
+    final text = readme.readAsStringSync();
+    const start = '<!-- example:start -->';
+    const end = '<!-- example:end -->';
+    final marker = text.indexOf(start);
+    if (marker < 0) return;
+    final from = marker + start.length;
+    final to = text.indexOf(end, from);
+    if (to < 0) throw FormatException('Missing $end in ${readme.path}');
+    final program = File(p.join(package.path, 'example', 'main.dart'))
+        .readAsStringSync()
+        .trim();
+    final note = switch (provider) {
+      'google-native' => 'Set the project and bucketName stack configuration keys before previewing.',
+      'terraform' => 'Copy example/terraform.tfstate to the project root. The sample state exports a message.',
+      'docker' => 'Start Docker and copy example/Dockerfile to the project root. The image stays local.',
+      'docker-build' =>
+        'Start Docker with BuildKit enabled before building the image.',
+      'kubernetes' => 'Check your current kubeconfig context. This stack creates a namespace in that cluster.',
+      'pulumiservice' => 'This creates a Pulumi Cloud access token. Keep the token output secret.',
+      'aws-apigateway' => 'Also add [pulumi_aws](https://pub.dev/packages/pulumi_aws) for the AWS resource imports.',
+      'random' ||
+      'tls' ||
+      'command' => 'You can run this stack without cloud credentials.',
+      'aws' || 'gcp' => 'This example enables forceDestroy. Use a new test bucket only because destroying it can delete its contents.',
+      _ => '',
+    };
+    final intro = note.isEmpty ? '' : '$note\n\n';
+    readme.writeAsStringSync(
+      text.replaceRange(from, to, '\n$intro~~~dart\n$program\n~~~\n'),
+    );
   }
 
   void _writeProjectManifest(Directory generatedPackage, String provider) {
