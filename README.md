@@ -1,56 +1,38 @@
 # Pulumi Dart
 
-Pulumi Dart is a community-maintained Pulumi language runtime, core SDK, and
-provider SDK ecosystem for defining infrastructure in Dart.
+Define cloud infrastructure in Dart and use Pulumi to preview, deploy, and
+update it. Start with a stack that prints a message, then try a provider
+like [AWS](packages/sdks/aws), [Azure](packages/sdks/azure-native), or
+[Kubernetes](packages/sdks/kubernetes).
 
-The repository contains:
+**[Quickstart](#quickstart)** · [Examples](examples/README.md) · [Provider SDKs](#provider-sdks) · [Core SDK](packages/pulumi-dart/README.md) · [Contributing](CONTRIBUTING.md)
 
-- the `pulumi-language-dart` language host and Dart code generator;
-- the [`pulumi`](packages/pulumi-dart/README.md) core SDK;
-- generated provider SDKs under [`packages/sdks`](packages/sdks);
-- Automation API, dynamic-resource, and provider-authoring support;
-- application and serverless building blocks; and
-- templates, examples, conformance tests, and repository-maintenance tooling.
+Dart support is community maintained. Please [report compatibility issues here](https://github.com/kingwill101/pulumi-dart/issues).
 
-> [!IMPORTANT]
-> Dart support is community maintained rather than an officially supported
-> Pulumi language. Please report compatibility problems in this repository.
+## Quickstart
 
-## Contents
+Your first stack exports a message without creating cloud resources. You can
+run it locally without a cloud account or a clone of this repository.
 
-- [Requirements](#requirements)
-- [Install](#install)
-- [Quickstart](#quickstart)
-- [Provider SDKs](#provider-sdks)
-- [Templates and libraries](#templates-and-libraries)
-- [Repository development](#repository-development)
-- [Upstream drift and test fixtures](#upstream-drift-and-test-fixtures)
-- [Continuous integration and releases](#continuous-integration-and-releases)
-- [Repository layout](#repository-layout)
-- [Contributing and support](#contributing-and-support)
+### 1. Install the Dart language host
 
-## Requirements
-
-- Dart SDK `>=3.13.0 <4.0.0`
-- the [Pulumi CLI](https://www.pulumi.com/docs/iac/download-install/)
-- `pulumi-language-dart` on `PATH`
-
-## Install
-
-Install the Dart SDK package and its helper command, then use that command to
-install the matching language host:
+You'll need [Dart](https://dart.dev/get-dart) `>=3.13.0 <4.0.0` and the
+[Pulumi CLI](https://www.pulumi.com/docs/iac/download-install/).
+The language host lets the Pulumi CLI run your Dart program.
 
 ```bash
 dart pub global activate pulumi
 pulumi-dart install-language-host
 ```
 
-Verify the installation:
+<details>
+<summary>Using FVM or getting a command not found error?</summary>
+
+On macOS and Linux, add Dart's global commands and the default host installation
+directory to your shell's search path.
 
 ```bash
-dart --version
-pulumi version
-pulumi-language-dart -help
+export PATH="$HOME/.pub-cache/bin:$HOME/.local/bin:$PATH"
 ```
 
 Pub-generated executable launchers need a real `dart` executable on `PATH`; a
@@ -69,50 +51,58 @@ curl -fsSL https://raw.githubusercontent.com/kingwill101/pulumi-dart/master/scri
 See the [core package documentation](packages/pulumi-dart/README.md) for
 installer version, repository, and destination overrides.
 
-## Quickstart
+</details>
 
-Create a project from the minimal Dart template:
+### 2. Create a project
+
+Run these commands in a new directory. The example uses local state.
+If you're already signed in to your preferred Pulumi backend, skip
+`pulumi login --local` to keep using it.
 
 ```bash
+mkdir pulumi-dart-quickstart
+cd pulumi-dart-quickstart
+pulumi login --local
 pulumi new https://github.com/kingwill101/pulumi-dart/tree/master/templates/dart-minimal \
-  --yes \
-  --name pulumi-dart-quickstart \
-  --stack dev \
-  --secrets-provider passphrase
+  --yes --name pulumi-dart-quickstart --stack dev --secrets-provider passphrase
+dart pub get
 ```
 
-The essential project files are a `Pulumi.yaml`, a Dart `pubspec.yaml`, and a
-Dart entrypoint under `bin/`. A small stack looks like this:
+When prompted, choose a passphrase and keep it for future stack operations.
+
+### 3. Run your stack
+
+```bash
+pulumi preview
+pulumi up
+pulumi stack output message
+```
+
+Review the preview and confirm the update when prompted. The last command
+should print `hello from dart`.
+
+Open the Dart file in `bin/`. The template uses `registerOutputs` to make
+the message available to the CLI.
 
 ```dart
 import 'package:pulumi/pulumi.dart';
 
-class QuickstartStack extends Stack {
-  QuickstartStack() {
-    registerOutputs({
-      'message': Output.create<Object?>('hello from Dart'),
-    });
+class AppStack extends Stack {
+  AppStack() {
+    registerOutputs({'message': Output.create<Object?>('hello from dart')});
   }
 }
 
 Future<void> main() async {
-  await Deployment.runOrThrow(() => QuickstartStack());
+  await Deployment.runOrThrow(() => AppStack());
 }
 ```
 
-Install dependencies and deploy:
+Try changing the greeting and running `pulumi up` again. Then run
+`pulumi stack output message` to see your change.
 
-```bash
-dart pub get
-pulumi preview
-pulumi up
-```
-
-Clean up the stack when finished:
-
-```bash
-pulumi destroy
-```
+When you're done, run `pulumi destroy` to remove the stack's resources.
+Run `pulumi stack rm dev` if you also want to remove the empty stack.
 
 ## Provider SDKs
 
@@ -126,6 +116,9 @@ Use a published SDK normally:
 dart pub add pulumi
 dart pub add pulumi_random
 ```
+
+<details>
+<summary>Use an unpublished SDK or generate one from a schema</summary>
 
 Packages that have not yet been published can be consumed from Git:
 
@@ -150,6 +143,8 @@ pulumi package add aws@7.20.0
 pulumi package add ./provider.schema.json
 ```
 
+</details>
+
 ### Writing resource inputs in Dart 3.13
 
 Dart can infer the argument class and input types from the resource constructor.
@@ -165,6 +160,9 @@ final bucket = s3.Bucket(
 
 `.input(...)` accepts a plain value, an existing input, or an output. When
 passing a plain value, `.fromValue(...)` also checks its type at compile time.
+
+<details>
+<summary>Work with multiple input types in Kubernetes, AWS, and Azure</summary>
 
 Kubernetes accepts a named or numbered target port. With
 `package:pulumi/pulumi.dart` imported as `pulumi` and
@@ -229,6 +227,8 @@ whose elements are strings or integers has a typed view of
 outer output once to read the collection. The original field and its wire
 format stay unchanged.
 
+</details>
+
 ## Templates and libraries
 
 Maintained project templates are documented in
@@ -254,6 +254,9 @@ The core SDK also exposes:
 - [provider authoring](packages/pulumi-dart/README.md#provider-authoring-apis).
 
 ## Repository development
+
+<details>
+<summary>Set up the development environment and run tests</summary>
 
 The checked-in devenv pins the Go, Dart, and Pulumi versions used by the
 repository. After cloning, initialize submodules and enter the environment:
@@ -295,6 +298,11 @@ repodoc upstream:check --details
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for validation, conformance snapshot
 generation, provider maintenance, and pull-request expectations.
+
+</details>
+
+<details>
+<summary>Upstream compatibility and test fixtures</summary>
 
 ## Upstream drift and test fixtures
 
@@ -362,6 +370,11 @@ updated intentionally. See
 [`docs/upstream-maintenance.md`](docs/upstream-maintenance.md) for the full
 workflow and review boundaries.
 
+</details>
+
+<details>
+<summary>CI workflows and release process</summary>
+
 ## Continuous integration and releases
 
 Pull requests are checked by two main workflows:
@@ -397,6 +410,11 @@ checksum, and installs it under `$HOME/.local/bin` by default. See
 [`scripts/install-pulumi-language-dart.sh`](scripts/install-pulumi-language-dart.sh)
 for supported overrides.
 
+</details>
+
+<details>
+<summary>Find your way around the repository</summary>
+
 ## Repository layout
 
 | Path | Contents |
@@ -409,6 +427,8 @@ for supported overrides.
 | `templates` | `pulumi new` project templates |
 | `examples` | Runnable SDK and infrastructure examples |
 | `docs` | Maintenance, readiness, and parity documentation |
+
+</details>
 
 ## Contributing and support
 
