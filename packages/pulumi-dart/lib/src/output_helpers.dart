@@ -104,9 +104,9 @@ dynamic indexValue(dynamic value, dynamic key) {
 /// Evaluates [value] and returns whether it completed without failure.
 Output<bool> canValue(dynamic Function() value) {
   try {
-    return output(
-      value(),
-    ).apply<bool>((_) => true).recover((_, _) => input(false));
+    return output(value())
+        .apply<bool>((_) => true)
+        .recover((_, _) => input(false));
   } catch (_) {
     return Output.create(false);
   }
@@ -148,9 +148,8 @@ T? singleOrNone<T>(List<T> values) {
 /// Dependency and secret metadata from every part is preserved in the returned
 /// output.
 Output<String> concatInputs(Iterable<Input<Object?>> parts) {
-  return Output.all(
-    parts.map((part) => part.toOutput()),
-  ).apply((values) => values.join());
+  return Output.all(parts.map((part) => part.toOutput()))
+      .apply((values) => values.join());
 }
 
 /// JSON-encodes the resolved value of an output-like input.
@@ -200,116 +199,89 @@ Future<String> runtimeToJson(dynamic value) async {
   return (result, resolve);
 }
 
-Future<OutputData<dynamic>> _resolveOutputData(dynamic value) async {
-  if (value is Output) {
-    final outputData = await value.getData();
-    if (!outputData.isKnown) {
-      return OutputData<dynamic>(
-        value: null,
-        isKnown: false,
-        isSecret: outputData.isSecret,
-        resources: outputData.resources,
-      );
-    }
+Future<OutputData<dynamic>> _resolveOutputData(dynamic value) async =>
+    switch (value) {
+      Output output => _resolveNestedOutput(output),
+      Input input => _resolveOutputData(input.toOutput()),
+      Future future => _resolveOutputData(await future),
+      InputArgs args => _resolveOutputData(await args.toDictionary()),
+      Map fields => _resolveMap(fields),
+      Iterable items => _resolveIterable(items),
+      _ => OutputData<dynamic>(
+        value: value,
+        isKnown: true,
+        isSecret: false,
+        resources: const {},
+      ),
+    };
 
-    final nestedData = await _resolveOutputData(outputData.value);
+Future<OutputData<dynamic>> _resolveNestedOutput(Output output) async {
+  final data = await output.getData();
+  if (!data.isKnown) {
     return OutputData<dynamic>(
-      value: nestedData.value,
-      isKnown: nestedData.isKnown,
-      isSecret: outputData.isSecret || nestedData.isSecret,
-      resources: {...outputData.resources, ...nestedData.resources},
-      preservedWireValue: outputData.preservedWireValue,
+      value: null,
+      isKnown: false,
+      isSecret: data.isSecret,
+      resources: data.resources,
     );
   }
 
-  if (value is Input) {
-    return _resolveOutputData(value.toOutput());
-  }
+  final nested = await _resolveOutputData(data.value);
+  return OutputData<dynamic>(
+    value: nested.value,
+    isKnown: nested.isKnown,
+    isSecret: data.isSecret || nested.isSecret,
+    resources: {...data.resources, ...nested.resources},
+    preservedWireValue: data.preservedWireValue,
+  );
+}
 
-  if (value is Future) {
-    final resolved = await value;
-    return _resolveOutputData(resolved);
-  }
+// Keep visiting elements after an unknown so later secrets and dependencies
+// still contribute to the collection's metadata.
+Future<OutputData<dynamic>> _resolveMap(Map fields) async {
+  final resources = <Resource>{};
+  var isKnown = true;
+  var isSecret = false;
+  final result = <String, dynamic>{};
 
-  if (value is InputArgs) {
-    final dictionary = await value.toDictionary();
-    return _resolveOutputData(dictionary);
-  }
-
-  if (value is Map) {
-    final resources = <Resource>{};
-    var isKnown = true;
-    var isSecret = false;
-    final result = <String, dynamic>{};
-
-    for (final entry in value.entries) {
-      final keyData = await _resolveOutputData(entry.key);
-      final valueData = await _resolveOutputData(entry.value);
-
-      isKnown = isKnown && keyData.isKnown && valueData.isKnown;
-      isSecret = isSecret || keyData.isSecret || valueData.isSecret;
-      resources.addAll(keyData.resources);
-      resources.addAll(valueData.resources);
-
-      if (keyData.isKnown && valueData.isKnown) {
-        result[keyData.value.toString()] = valueData.value;
-      }
+  for (final entry in fields.entries) {
+    final key = await _resolveOutputData(entry.key);
+    final value = await _resolveOutputData(entry.value);
+    isKnown = isKnown && key.isKnown && value.isKnown;
+    isSecret = isSecret || key.isSecret || value.isSecret;
+    resources.addAll(key.resources);
+    resources.addAll(value.resources);
+    if (key.isKnown && value.isKnown) {
+      result[key.value.toString()] = value.value;
     }
-
-    if (!isKnown) {
-      return OutputData<dynamic>(
-        value: null,
-        isKnown: false,
-        isSecret: isSecret,
-        resources: resources,
-      );
-    }
-
-    return OutputData<dynamic>(
-      value: result,
-      isKnown: true,
-      isSecret: isSecret,
-      resources: resources,
-    );
-  }
-
-  if (value is Iterable) {
-    final resources = <Resource>{};
-    var isKnown = true;
-    var isSecret = false;
-    final result = <dynamic>[];
-
-    for (final item in value) {
-      final data = await _resolveOutputData(item);
-      isKnown = isKnown && data.isKnown;
-      isSecret = isSecret || data.isSecret;
-      resources.addAll(data.resources);
-      if (data.isKnown) {
-        result.add(data.value);
-      }
-    }
-
-    if (!isKnown) {
-      return OutputData<dynamic>(
-        value: null,
-        isKnown: false,
-        isSecret: isSecret,
-        resources: resources,
-      );
-    }
-
-    return OutputData<dynamic>(
-      value: result,
-      isKnown: true,
-      isSecret: isSecret,
-      resources: resources,
-    );
   }
 
   return OutputData<dynamic>(
-    value: value,
-    isKnown: true,
-    isSecret: false,
-    resources: const {},
+    value: isKnown ? result : null,
+    isKnown: isKnown,
+    isSecret: isSecret,
+    resources: resources,
+  );
+}
+
+Future<OutputData<dynamic>> _resolveIterable(Iterable items) async {
+  final resources = <Resource>{};
+  var isKnown = true;
+  var isSecret = false;
+  final result = <dynamic>[];
+
+  for (final item in items) {
+    final data = await _resolveOutputData(item);
+    isKnown = isKnown && data.isKnown;
+    isSecret = isSecret || data.isSecret;
+    resources.addAll(data.resources);
+    if (data.isKnown) result.add(data.value);
+  }
+
+  return OutputData<dynamic>(
+    value: isKnown ? result : null,
+    isKnown: isKnown,
+    isSecret: isSecret,
+    resources: resources,
   );
 }

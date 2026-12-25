@@ -97,6 +97,32 @@ void main() {
       expect(data.value, isNull);
     });
 
+    test(
+      'unknown collections still collect later secrets and dependencies',
+      () async {
+        final dep = DependencyResource('urn:pulumi:dev::proj::pkg:type::late');
+        final lateValue = Output<int>(
+          Future.value(
+            OutputData<int>(
+              value: 42,
+              isKnown: true,
+              isSecret: true,
+              resources: {dep},
+            ),
+          ),
+        );
+        final value = output({
+          Output.createUnknown<String>(): 1,
+          'nested': [Output.createUnknown<int>(), Future.value(lateValue)],
+        });
+        final data = await value.getData();
+        expect(data.value, isNull);
+        expect(data.isKnown, isFalse);
+        expect(data.isSecret, isTrue);
+        expect(data.resources, {dep});
+      },
+    );
+
     test('output resolves futures recursively', () async {
       final value = output(Future.value(Output.create('future-value')));
       final data = await value.getData();
