@@ -25,6 +25,12 @@ pulumi up
 - `developmentId`
 - `analyticsId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/postgresqlDatabase:PostgresqlDatabase main <database-id>
+```
+
 ## Destroy
 
 ```bash

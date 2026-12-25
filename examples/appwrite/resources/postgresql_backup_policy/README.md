@@ -24,6 +24,12 @@ pulumi up
 - `nightlyId`
 - `incrementalId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/postgresqlBackupPolicy:PostgresqlBackupPolicy nightly <database-id>/<policy-id>
+```
+
 ## Destroy
 
 ```bash

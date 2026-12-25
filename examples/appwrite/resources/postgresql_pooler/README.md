@@ -23,6 +23,12 @@ pulumi up
 - `mainId`
 - `mainPostgresqlPoolerId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/postgresqlPooler:PostgresqlPooler main <database-id>
+```
+
 ## Destroy
 
 ```bash

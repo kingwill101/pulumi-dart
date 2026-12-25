@@ -23,6 +23,12 @@ pulumi up
 
 - `onCallId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/escalation:Escalation on_call organization-id/on-call
+```
+
 ## Destroy
 
 ```bash

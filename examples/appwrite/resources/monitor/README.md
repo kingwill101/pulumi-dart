@@ -26,6 +26,12 @@ pulumi up
 - `databaseId`
 - `bandwidthId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/monitor:Monitor api project-id/api-health
+```
+
 ## Destroy
 
 ```bash

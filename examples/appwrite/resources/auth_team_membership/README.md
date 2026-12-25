@@ -25,6 +25,12 @@ pulumi up
 - `janeAuthTeamMembershipId`
 - `contractorId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/authTeamMembership:AuthTeamMembership jane <team-id>/<membership-id>
+```
+
 ## Destroy
 
 ```bash

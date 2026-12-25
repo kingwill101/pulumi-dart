@@ -24,6 +24,12 @@ pulumi up
 - `previewId`
 - `ephemeralId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/mysqlBranch:MysqlBranch preview <database-id>/<branch-id>
+```
+
 ## Destroy
 
 ```bash

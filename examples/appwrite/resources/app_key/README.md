@@ -24,6 +24,12 @@ pulumi up
 - `dashboardAppKeyId`
 - `appKeyId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/appKey:AppKey dashboard project-id/dashboard/key-id
+```
+
 ## Destroy
 
 ```bash

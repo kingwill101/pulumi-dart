@@ -24,6 +24,12 @@ pulumi up
 - `dashboardId`
 - `docsId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/site:Site example 64f2cf04267f49939e93
+```
+
 ## Destroy
 
 ```bash

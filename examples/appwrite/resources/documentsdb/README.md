@@ -23,6 +23,12 @@ pulumi up
 - `mainId`
 - `productionId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/documentsdb:Documentsdb main <database-id>
+```
+
 ## Destroy
 
 ```bash

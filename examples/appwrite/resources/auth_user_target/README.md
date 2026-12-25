@@ -29,6 +29,12 @@ pulumi up
 - `incidentsId`
 - `janeAlertsMessagingSubscriberId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/authUserTarget:AuthUserTarget jane_alerts <user-id>/<target-id>
+```
+
 ## Destroy
 
 ```bash

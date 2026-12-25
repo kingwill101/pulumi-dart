@@ -24,6 +24,12 @@ pulumi up
 - `articlesId`
 - `seedId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/vectorsdbDocument:VectorsdbDocument seed <database-id>/<collection-id>/<document-id>
+```
+
 ## Destroy
 
 ```bash

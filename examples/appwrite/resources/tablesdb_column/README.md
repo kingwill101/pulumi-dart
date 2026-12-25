@@ -34,6 +34,12 @@ pulumi up
 - `locationId`
 - `authorId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/tablesdbColumn:TablesdbColumn name <database-id>/<table-id>/<column-key>
+```
+
 ## Destroy
 
 ```bash

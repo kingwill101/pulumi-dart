@@ -28,8 +28,18 @@ pulumi up
 - `oidcId`
 - `appleId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/projectOauthProvider:ProjectOauthProvider github project-id/github
+```
+
 ## Destroy
 
 ```bash
 pulumi destroy --yes
 ```
+
+## Assets
+
+The Apple provider example reads the included placeholder `AuthKey_P4000000N8.p8`; replace it with your real Apple developer key before deploying.

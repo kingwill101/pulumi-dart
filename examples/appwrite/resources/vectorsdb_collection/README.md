@@ -23,6 +23,12 @@ pulumi up
 - `mainId`
 - `articlesId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/vectorsdbCollection:VectorsdbCollection articles <database-id>/<collection-id>
+```
+
 ## Destroy
 
 ```bash

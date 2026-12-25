@@ -27,6 +27,12 @@ pulumi up
 - `linuxId`
 - `windowsId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/projectPlatform:ProjectPlatform example project-id/6a1f0c2e000b3d7e9f42
+```
+
 ## Destroy
 
 ```bash

@@ -28,6 +28,12 @@ pulumi up
 - `janeId`
 - `migratedId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/authUser:AuthUser john <user-id>
+```
+
 ## Destroy
 
 ```bash

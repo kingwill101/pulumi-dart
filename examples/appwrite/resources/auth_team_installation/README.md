@@ -24,6 +24,12 @@ pulumi up
 - `reportsId`
 - `reportsAuthTeamInstallationId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/authTeamInstallation:AuthTeamInstallation reports project-id/team-id/installation-id
+```
+
 ## Destroy
 
 ```bash

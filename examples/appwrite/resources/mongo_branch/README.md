@@ -24,6 +24,12 @@ pulumi up
 - `previewId`
 - `ephemeralId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/mongoBranch:MongoBranch preview <database-id>/<branch-id>
+```
+
 ## Destroy
 
 ```bash

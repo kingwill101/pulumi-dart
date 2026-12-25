@@ -24,6 +24,12 @@ pulumi up
 - `reportId`
 - `reportStorageFileTokenId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/storageFileToken:StorageFileToken report project-id/token-id
+```
+
 ## Destroy
 
 ```bash

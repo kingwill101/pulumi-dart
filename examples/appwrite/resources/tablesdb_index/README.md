@@ -27,6 +27,12 @@ pulumi up
 - `emailUniqueId`
 - `nameIndexId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/tablesdbIndex:TablesdbIndex email_unique <database-id>/<table-id>/<index-key>
+```
+
 ## Destroy
 
 ```bash

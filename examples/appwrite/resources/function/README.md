@@ -25,6 +25,12 @@ pulumi up
 - `hourlyId`
 - `eventDrivenId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/function:Function example 64f2cd7e27bda9f23ab6
+```
+
 ## Destroy
 
 ```bash

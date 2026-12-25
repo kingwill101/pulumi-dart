@@ -24,6 +24,12 @@ pulumi up
 - `apiUrlId`
 - `stripeKeyId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/projectVariable:ProjectVariable example 69da24c7747e5c2cdfc4
+```
+
 ## Destroy
 
 ```bash

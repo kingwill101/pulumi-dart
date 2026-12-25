@@ -23,6 +23,12 @@ pulumi up
 - `websiteId`
 - `appId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/analyticsProperty:AnalyticsProperty website project-id/website
+```
+
 ## Destroy
 
 ```bash

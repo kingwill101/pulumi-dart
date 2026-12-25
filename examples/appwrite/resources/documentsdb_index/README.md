@@ -25,6 +25,12 @@ pulumi up
 - `bySlugId`
 - `byPublishedId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/documentsdbIndex:DocumentsdbIndex by_slug <database-id>/<collection-id>/<key>
+```
+
 ## Destroy
 
 ```bash

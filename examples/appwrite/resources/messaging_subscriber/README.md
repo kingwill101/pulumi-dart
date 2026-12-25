@@ -25,6 +25,12 @@ pulumi up
 - `janeNewsletterId`
 - `janeNewsletterMessagingSubscriberId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/messagingSubscriber:MessagingSubscriber jane_newsletter <topic-id>/<subscriber-id>
+```
+
 ## Destroy
 
 ```bash

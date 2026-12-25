@@ -24,8 +24,18 @@ pulumi up
 - `fromCodeId`
 - `fromTemplateId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/functionDeployment:FunctionDeployment example function_id/deployment_id
+```
+
 ## Destroy
 
 ```bash
 pulumi destroy --yes
 ```
+
+## Assets
+
+The example reads `dist/function.tar.gz` (included: `index.js` + `package.json`) to compute `codeHash`; replace it with your built function archive.

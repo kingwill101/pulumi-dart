@@ -24,6 +24,12 @@ pulumi up
 - `articlesId`
 - `bySourceId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/vectorsdbIndex:VectorsdbIndex by_source <database-id>/<collection-id>/<key>
+```
+
 ## Destroy
 
 ```bash

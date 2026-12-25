@@ -22,6 +22,12 @@ pulumi up
 
 - `appReviewId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/projectMockPhone:ProjectMockPhone app_review project-id/+15555550100
+```
+
 ## Destroy
 
 ```bash

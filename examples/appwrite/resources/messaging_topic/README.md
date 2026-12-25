@@ -24,6 +24,12 @@ pulumi up
 - `engineeringId`
 - `engineeringAlertsId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/messagingTopic:MessagingTopic announcements <topic-id>
+```
+
 ## Destroy
 
 ```bash

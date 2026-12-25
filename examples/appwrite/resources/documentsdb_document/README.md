@@ -24,6 +24,12 @@ pulumi up
 - `settingsId`
 - `defaultsId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/documentsdbDocument:DocumentsdbDocument defaults <database-id>/<collection-id>/<document-id>
+```
+
 ## Destroy
 
 ```bash

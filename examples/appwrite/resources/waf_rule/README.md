@@ -27,6 +27,12 @@ pulumi up
 - `challengeOutsideEuId`
 - `stagingPasswordId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/wafRule:WafRule example project-id/block-scrapers
+```
+
 ## Destroy
 
 ```bash

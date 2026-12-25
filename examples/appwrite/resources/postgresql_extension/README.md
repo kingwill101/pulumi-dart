@@ -25,6 +25,12 @@ pulumi up
 - `pgTrgmId`
 - `available_extensions`
 
+## Import
+
+```bash
+pulumi import appwrite:index/postgresqlExtension:PostgresqlExtension postgis <database-id>/postgis
+```
+
 ## Destroy
 
 ```bash

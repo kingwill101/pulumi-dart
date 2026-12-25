@@ -23,6 +23,12 @@ pulumi up
 - `mainId`
 - `mainMysqlPoolerId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/mysqlPooler:MysqlPooler main <database-id>
+```
+
 ## Destroy
 
 ```bash

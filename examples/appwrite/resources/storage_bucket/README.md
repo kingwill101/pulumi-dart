@@ -24,6 +24,12 @@ pulumi up
 - `imagesId`
 - `documentsId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/storageBucket:StorageBucket uploads <bucket-id>
+```
+
 ## Destroy
 
 ```bash

@@ -24,6 +24,12 @@ pulumi up
 - `mainId`
 - `productionId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/backupPolicy:BackupPolicy daily <policy-id>
+```
+
 ## Destroy
 
 ```bash

@@ -22,6 +22,12 @@ pulumi up
 
 - `exampleId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/projectAuthMethods:ProjectAuthMethods example project-id
+```
+
 ## Destroy
 
 ```bash

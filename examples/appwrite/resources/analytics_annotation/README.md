@@ -23,6 +23,12 @@ pulumi up
 - `websiteId`
 - `pricingLaunchId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/analyticsAnnotation:AnalyticsAnnotation pricing_launch project-id/website/pricing-launch
+```
+
 ## Destroy
 
 ```bash

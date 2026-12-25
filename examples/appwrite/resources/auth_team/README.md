@@ -24,6 +24,12 @@ pulumi up
 - `marketingId`
 - `supportId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/authTeam:AuthTeam engineering <team-id>
+```
+
 ## Destroy
 
 ```bash

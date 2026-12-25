@@ -26,6 +26,12 @@ pulumi up
 - `emailId`
 - `aliceId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/tablesdbRow:TablesdbRow alice <database-id>/<table-id>/<row-id>
+```
+
 ## Destroy
 
 ```bash

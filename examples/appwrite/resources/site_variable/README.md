@@ -25,6 +25,12 @@ pulumi up
 - `apiUrlId`
 - `secretKeyId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/siteVariable:SiteVariable example 64f2cf04267f49939e93/69da26209a91a11035a8
+```
+
 ## Destroy
 
 ```bash

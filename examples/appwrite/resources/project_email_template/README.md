@@ -23,6 +23,12 @@ pulumi up
 - `verificationId`
 - `verificationPtBrId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/projectEmailTemplate:ProjectEmailTemplate verification project-id/verification/en
+```
+
 ## Destroy
 
 ```bash

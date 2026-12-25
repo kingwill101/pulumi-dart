@@ -22,6 +22,12 @@ pulumi up
 
 - `stagingId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/projectEnvironment:ProjectEnvironment staging staging
+```
+
 ## Destroy
 
 ```bash

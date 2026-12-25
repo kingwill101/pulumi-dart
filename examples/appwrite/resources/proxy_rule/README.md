@@ -26,6 +26,12 @@ pulumi up
 - `apexId`
 - `inboundMailId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/proxyRule:ProxyRule example project-id/d9b2824f455601ef3ff9f8147c5f186c
+```
+
 ## Destroy
 
 ```bash

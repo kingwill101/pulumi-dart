@@ -24,6 +24,12 @@ pulumi up
 - `dashboardId`
 - `mobileId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/app:App dashboard project-id/dashboard
+```
+
 ## Destroy
 
 ```bash

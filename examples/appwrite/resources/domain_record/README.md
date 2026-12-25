@@ -26,6 +26,12 @@ pulumi up
 - `sipId`
 - `spfId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/domainRecord:DomainRecord example organization-id/5ababd603b22780302dd8d83498e5172/6a1f0c2e000b3d7e9f42
+```
+
 ## Destroy
 
 ```bash

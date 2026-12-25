@@ -24,8 +24,18 @@ pulumi up
 - `logoId`
 - `configId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/storageFile:StorageFile logo <bucket-id>/<file-id>
+```
+
 ## Destroy
 
 ```bash
 pulumi destroy --yes
 ```
+
+## Assets
+
+The example uploads the included `assets/logo.png` and `assets/config.json`; replace them with your own files.

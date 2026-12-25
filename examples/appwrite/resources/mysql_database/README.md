@@ -23,6 +23,12 @@ pulumi up
 - `mainId`
 - `productionId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/mysqlDatabase:MysqlDatabase main <database-id>
+```
+
 ## Destroy
 
 ```bash

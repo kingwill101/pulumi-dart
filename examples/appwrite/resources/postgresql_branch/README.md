@@ -24,6 +24,12 @@ pulumi up
 - `previewId`
 - `ephemeralId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/postgresqlBranch:PostgresqlBranch preview <database-id>/<branch-id>
+```
+
 ## Destroy
 
 ```bash

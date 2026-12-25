@@ -23,6 +23,12 @@ pulumi up
 
 - `ciId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/organizationInstallation:OrganizationInstallation ci organization-id/installation-id
+```
+
 ## Destroy
 
 ```bash

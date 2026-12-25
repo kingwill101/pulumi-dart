@@ -23,6 +23,12 @@ pulumi up
 - `mainId`
 - `nightlyId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/mongoBackupPolicy:MongoBackupPolicy nightly <database-id>/<policy-id>
+```
+
 ## Destroy
 
 ```bash

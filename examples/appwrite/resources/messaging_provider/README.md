@@ -33,8 +33,18 @@ pulumi up
 - `sesId`
 - `appwrite_Id`
 
+## Import
+
+```bash
+pulumi import appwrite:index/messagingProvider:MessagingProvider sendgrid <provider-id>
+```
+
 ## Destroy
 
 ```bash
 pulumi destroy --yes
 ```
+
+## Assets
+
+The Firebase provider example reads the included placeholder `firebase-service-account.json`; replace it with your real Firebase service-account credentials before deploying.

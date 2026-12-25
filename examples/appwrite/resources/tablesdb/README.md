@@ -23,6 +23,12 @@ pulumi up
 - `mainId`
 - `stagingId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/tablesdb:Tablesdb main <database-id>
+```
+
 ## Destroy
 
 ```bash

@@ -25,6 +25,12 @@ pulumi up
 - `userEventsId`
 - `authenticatedId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/webhook:Webhook order_created <webhook-id>
+```
+
 ## Destroy
 
 ```bash

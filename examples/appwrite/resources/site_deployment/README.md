@@ -24,8 +24,18 @@ pulumi up
 - `fromCodeId`
 - `fromTemplateId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/siteDeployment:SiteDeployment example site_id/deployment_id
+```
+
 ## Destroy
 
 ```bash
 pulumi destroy --yes
 ```
+
+## Assets
+
+The example reads `dist/site.tar.gz` (included: `index.html`) to compute `codeHash`; replace it with your built site archive.

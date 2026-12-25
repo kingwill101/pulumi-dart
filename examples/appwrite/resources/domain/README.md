@@ -22,6 +22,12 @@ pulumi up
 
 - `exampleId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/domain:Domain example organization-id/5ababd603b22780302dd8d83498e5172
+```
+
 ## Destroy
 
 ```bash

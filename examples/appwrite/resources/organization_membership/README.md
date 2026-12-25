@@ -24,6 +24,12 @@ pulumi up
 - `janeId`
 - `financeId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/organizationMembership:OrganizationMembership jane organization-id/membership-id
+```
+
 ## Destroy
 
 ```bash

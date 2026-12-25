@@ -23,6 +23,12 @@ pulumi up
 - `mainId`
 - `nightlyId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/mysqlBackupPolicy:MysqlBackupPolicy nightly <database-id>/<policy-id>
+```
+
 ## Destroy
 
 ```bash

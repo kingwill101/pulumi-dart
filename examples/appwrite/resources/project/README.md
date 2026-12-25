@@ -22,6 +22,12 @@ pulumi up
 
 - `exampleId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/project:Project example organization-id/example-project
+```
+
 ## Destroy
 
 ```bash

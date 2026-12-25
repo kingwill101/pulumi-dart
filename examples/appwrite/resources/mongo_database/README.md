@@ -23,6 +23,12 @@ pulumi up
 - `mainId`
 - `productionId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/mongoDatabase:MongoDatabase main <database-id>
+```
+
 ## Destroy
 
 ```bash

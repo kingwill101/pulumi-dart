@@ -24,6 +24,12 @@ pulumi up
 - `dashboardAppSecretId`
 - `clientSecretId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/appSecret:AppSecret dashboard project-id/dashboard/secret-id
+```
+
 ## Destroy
 
 ```bash

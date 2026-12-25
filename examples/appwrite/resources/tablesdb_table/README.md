@@ -24,6 +24,12 @@ pulumi up
 - `usersId`
 - `postsId`
 
+## Import
+
+```bash
+pulumi import appwrite:index/tablesdbTable:TablesdbTable users <database-id>/<table-id>
+```
+
 ## Destroy
 
 ```bash
