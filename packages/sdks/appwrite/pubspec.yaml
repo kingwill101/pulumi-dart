@@ -7,6 +7,7 @@ repository: https://github.com/kingwill101/pulumi-appwrite
 topics:
     - pulumi
     - appwrite
+    - category-database
 environment:
     sdk: '>=3.13.0 <4.0.0'
 resolution: workspace

@@ -4,12 +4,16 @@
   "description": "A Pulumi package for managing Appwrite resources",
   "keywords": [
     "pulumi",
-    "appwrite"
+    "appwrite",
+    "category/database"
   ],
   "homepage": "https://appwrite.io",
   "license": "Apache-2.0",
   "attribution": "This Pulumi package is based on the [`appwrite` Terraform Provider](https://github.com/terraform-providers/terraform-provider-appwrite).",
   "repository": "https://github.com/kingwill101/pulumi-appwrite",
+  "logoUrl": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/appwrite.svg",
+  "pluginDownloadURL": "github://api.github.com/kingwill101/pulumi-appwrite",
+  "publisher": "kingwill101",
   "meta": {
     "moduleFormat": "(.*)(?:/[^/]*)"
   },

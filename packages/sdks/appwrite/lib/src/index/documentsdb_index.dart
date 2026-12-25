@@ -52,7 +52,11 @@ class DocumentsdbIndex extends pulumi.CustomResource {
          'appwrite:index/documentsdbIndex:DocumentsdbIndex',
          name,
          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-         pulumi.CustomResourceOptions(version: '2.9.0').merge(options),
+         pulumi.CustomResourceOptions(
+           version: '2.9.0',
+           pluginDownloadURL:
+               'github://api.github.com/kingwill101/pulumi-appwrite',
+         ).merge(options),
        ) {
     attributes = registerOutput<List<String>>(
       'attributes',
