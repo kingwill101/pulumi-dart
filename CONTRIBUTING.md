@@ -47,7 +47,9 @@ go test -count=1 ./...
 To run only the wire compatibility check from the repository root, use the
 following commands. The test generates fresh Dart protobufs in a temporary
 directory and checks their meaning before and after a round trip through
-the Pulumi Go SDK pinned in `pulumi-language-dart/go.mod`. It covers resource
+the Pulumi Go SDK pinned in `pulumi-language-dart/go.mod`. A second test
+uses that SDK to generate independent protobufs and checks Dart decoding,
+including unknown secret outputs and their dependencies. Both tests cover resource
 references, assets, secrets and partially known collections without starting
 a deployment. Disable Go test caching so changes to Dart sources are picked up.
 
