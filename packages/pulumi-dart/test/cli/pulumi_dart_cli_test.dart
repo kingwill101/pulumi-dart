@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:pulumi/src/cli/install_language_host_cli.dart';
 import 'package:test/test.dart';
+import 'package:yaml/yaml.dart';
 
 void main() {
   group('runPulumiDartCli', () {
@@ -83,9 +84,12 @@ void main() {
       );
 
       expect(exitCode, 0);
+      final pubspec =
+          loadYaml(await File('pubspec.yaml').readAsString()) as YamlMap;
+      final tag = 'pulumi-v${pubspec['version']}';
       expect(
         capturedUrl,
-        'https://raw.githubusercontent.com/kingwill101/pulumi-dart/pulumi-v3.1.1/scripts/install-pulumi-language-dart.sh',
+        'https://raw.githubusercontent.com/kingwill101/pulumi-dart/$tag/scripts/install-pulumi-language-dart.sh',
       );
       expect(capturedScriptPath, contains('install-pulumi-language-dart.sh'));
       expect(

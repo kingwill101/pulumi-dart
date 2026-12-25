@@ -1,5 +1,5 @@
 /// Parsed components of a Pulumi URN.
-final class const ParsedUrn({
+class const ParsedUrn({
   /// Logical resource name (tail after type section).
   required final String urnName,
 
