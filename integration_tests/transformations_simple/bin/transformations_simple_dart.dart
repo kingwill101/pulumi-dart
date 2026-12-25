@@ -25,7 +25,8 @@ class RandomString extends CustomResource {
             if (minUpper != null) 'minUpper': minUpper,
             if (overrideSpecial != null) 'overrideSpecial': overrideSpecial,
           },
-          options ?? CustomResourceOptions(),
+          // Match the generated Random SDK without querying GitHub for latest.
+          CustomResourceOptions(version: '4.21.6').merge(options),
         );
 }
 
