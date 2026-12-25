@@ -1,0 +1,6 @@
+name: appwrite-dart-project-data-source
+description: Pulumi Appwrite project data source in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

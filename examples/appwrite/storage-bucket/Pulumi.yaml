@@ -1,6 +1,0 @@
-name: appwrite-dart-storage-bucket
-description: Pulumi Appwrite storage buckets example in Dart.
-runtime:
-  name: dart
-  options:
-    resolution: workspace

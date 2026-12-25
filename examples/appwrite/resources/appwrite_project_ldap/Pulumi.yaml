@@ -1,0 +1,6 @@
+name: appwrite-dart-project-ldap
+description: Pulumi Appwrite project ldap example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

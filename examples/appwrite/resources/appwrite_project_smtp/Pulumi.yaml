@@ -1,0 +1,6 @@
+name: appwrite-dart-project-smtp
+description: Pulumi Appwrite project smtp example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

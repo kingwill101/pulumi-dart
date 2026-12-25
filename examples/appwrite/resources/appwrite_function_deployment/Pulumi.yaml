@@ -1,0 +1,6 @@
+name: appwrite-dart-function-deployment
+description: Pulumi Appwrite function deployment example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

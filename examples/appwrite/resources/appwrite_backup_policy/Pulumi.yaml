@@ -1,0 +1,6 @@
+name: appwrite-dart-backup-policy
+description: Pulumi Appwrite backup policy example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

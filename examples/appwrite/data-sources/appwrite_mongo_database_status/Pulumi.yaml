@@ -1,0 +1,6 @@
+name: appwrite-dart-mongo-database-status-data-source
+description: Pulumi Appwrite mongo database status data source in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

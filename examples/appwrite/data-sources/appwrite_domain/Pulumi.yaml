@@ -1,0 +1,6 @@
+name: appwrite-dart-domain-data-source
+description: Pulumi Appwrite domain data source in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

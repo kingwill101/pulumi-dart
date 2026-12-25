@@ -1,0 +1,6 @@
+name: appwrite-dart-project-environment
+description: Pulumi Appwrite project environment example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

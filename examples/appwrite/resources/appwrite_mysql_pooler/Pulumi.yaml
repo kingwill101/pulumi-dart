@@ -1,0 +1,6 @@
+name: appwrite-dart-mysql-pooler
+description: Pulumi Appwrite mysql pooler example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

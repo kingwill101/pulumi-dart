@@ -1,0 +1,6 @@
+name: appwrite-dart-postgresql-backup-storage
+description: Pulumi Appwrite postgresql backup storage example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

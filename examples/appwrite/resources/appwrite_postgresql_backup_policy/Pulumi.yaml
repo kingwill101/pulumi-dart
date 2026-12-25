@@ -1,0 +1,6 @@
+name: appwrite-dart-postgresql-backup-policy
+description: Pulumi Appwrite postgresql backup policy example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

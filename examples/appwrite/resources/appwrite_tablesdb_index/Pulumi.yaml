@@ -1,0 +1,6 @@
+name: appwrite-dart-tablesdb-index
+description: Pulumi Appwrite tablesdb index example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

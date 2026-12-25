@@ -1,0 +1,6 @@
+name: appwrite-dart-waf-rule-data-source
+description: Pulumi Appwrite waf rule data source in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

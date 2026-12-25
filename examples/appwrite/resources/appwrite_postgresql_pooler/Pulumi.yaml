@@ -1,0 +1,6 @@
+name: appwrite-dart-postgresql-pooler
+description: Pulumi Appwrite postgresql pooler example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

@@ -1,0 +1,6 @@
+name: appwrite-dart-project-labels
+description: Pulumi Appwrite project labels example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

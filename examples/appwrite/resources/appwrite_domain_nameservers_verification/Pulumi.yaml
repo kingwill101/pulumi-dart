@@ -1,0 +1,6 @@
+name: appwrite-dart-domain-nameservers-verification
+description: Pulumi Appwrite domain nameservers verification example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

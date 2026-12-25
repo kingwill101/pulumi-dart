@@ -1,0 +1,6 @@
+name: appwrite-dart-site-deployment
+description: Pulumi Appwrite site deployment example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

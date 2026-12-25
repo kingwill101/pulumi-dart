@@ -1,0 +1,6 @@
+name: appwrite-dart-postgresql-extension
+description: Pulumi Appwrite postgresql extension example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

@@ -1,0 +1,6 @@
+name: appwrite-dart-project-services
+description: Pulumi Appwrite project services example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

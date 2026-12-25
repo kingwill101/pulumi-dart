@@ -1,0 +1,6 @@
+name: appwrite-dart-mysql-backup-policy
+description: Pulumi Appwrite mysql backup policy example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

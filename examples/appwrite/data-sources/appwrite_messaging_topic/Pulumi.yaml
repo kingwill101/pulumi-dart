@@ -1,0 +1,6 @@
+name: appwrite-dart-messaging-topic-data-source
+description: Pulumi Appwrite messaging topic data source in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

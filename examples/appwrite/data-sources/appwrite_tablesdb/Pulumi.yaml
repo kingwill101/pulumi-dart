@@ -1,0 +1,6 @@
+name: appwrite-dart-tablesdb-data-source
+description: Pulumi Appwrite tablesdb data source in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

@@ -1,0 +1,6 @@
+name: appwrite-dart-messaging-provider
+description: Pulumi Appwrite messaging provider example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

@@ -1,0 +1,6 @@
+name: appwrite-dart-mysql-backups-data-source
+description: Pulumi Appwrite mysql backups data source in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

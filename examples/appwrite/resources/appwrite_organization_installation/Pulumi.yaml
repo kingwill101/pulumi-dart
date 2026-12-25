@@ -1,0 +1,6 @@
+name: appwrite-dart-organization-installation
+description: Pulumi Appwrite organization installation example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

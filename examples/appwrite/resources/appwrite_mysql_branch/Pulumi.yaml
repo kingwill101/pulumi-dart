@@ -1,0 +1,6 @@
+name: appwrite-dart-mysql-branch
+description: Pulumi Appwrite mysql branch example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

@@ -1,0 +1,6 @@
+name: appwrite-dart-auth-user-target
+description: Pulumi Appwrite auth user target example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

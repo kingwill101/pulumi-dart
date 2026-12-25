@@ -1,0 +1,6 @@
+name: appwrite-dart-project-mock-phone
+description: Pulumi Appwrite project mock phone example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

@@ -1,0 +1,6 @@
+name: appwrite-dart-postgresql-database-data-source
+description: Pulumi Appwrite postgresql database data source in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

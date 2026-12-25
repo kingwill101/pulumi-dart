@@ -1,0 +1,6 @@
+name: appwrite-dart-site-variable
+description: Pulumi Appwrite site variable example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

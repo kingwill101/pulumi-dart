@@ -1,0 +1,6 @@
+name: appwrite-dart-app-key
+description: Pulumi Appwrite app key example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

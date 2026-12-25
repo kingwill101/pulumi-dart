@@ -1,0 +1,6 @@
+name: appwrite-dart-vectorsdb-document
+description: Pulumi Appwrite vectorsdb document example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

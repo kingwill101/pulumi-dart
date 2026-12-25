@@ -1,0 +1,6 @@
+name: appwrite-dart-site
+description: Pulumi Appwrite site example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

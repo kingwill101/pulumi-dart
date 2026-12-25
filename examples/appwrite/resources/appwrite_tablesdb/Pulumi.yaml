@@ -1,0 +1,6 @@
+name: appwrite-dart-tablesdb
+description: Pulumi Appwrite tablesdb example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

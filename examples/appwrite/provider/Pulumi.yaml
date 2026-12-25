@@ -1,0 +1,6 @@
+name: appwrite-dart-provider
+description: Pulumi Appwrite provider configuration example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

@@ -1,0 +1,6 @@
+name: appwrite-dart-project-prefs
+description: Pulumi Appwrite project prefs example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

@@ -1,0 +1,6 @@
+name: appwrite-dart-mongo-database
+description: Pulumi Appwrite mongo database example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

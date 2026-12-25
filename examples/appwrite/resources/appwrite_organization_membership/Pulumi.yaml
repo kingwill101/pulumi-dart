@@ -1,0 +1,6 @@
+name: appwrite-dart-organization-membership
+description: Pulumi Appwrite organization membership example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

@@ -1,0 +1,6 @@
+name: appwrite-dart-project-protocols
+description: Pulumi Appwrite project protocols example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

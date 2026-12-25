@@ -1,0 +1,6 @@
+name: appwrite-dart-storage-file
+description: Pulumi Appwrite storage file example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

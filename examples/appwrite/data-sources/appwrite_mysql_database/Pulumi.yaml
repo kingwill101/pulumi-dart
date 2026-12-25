@@ -1,0 +1,6 @@
+name: appwrite-dart-mysql-database-data-source
+description: Pulumi Appwrite mysql database data source in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

@@ -1,0 +1,6 @@
+name: appwrite-dart-storage-file-token
+description: Pulumi Appwrite storage file token example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

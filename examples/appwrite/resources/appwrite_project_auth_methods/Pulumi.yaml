@@ -1,0 +1,6 @@
+name: appwrite-dart-project-auth-methods
+description: Pulumi Appwrite project auth methods example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

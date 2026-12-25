@@ -1,0 +1,6 @@
+name: appwrite-dart-auth-team-installation
+description: Pulumi Appwrite auth team installation example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

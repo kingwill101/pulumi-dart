@@ -1,0 +1,6 @@
+name: appwrite-dart-proxy-rule
+description: Pulumi Appwrite proxy rule example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

@@ -1,0 +1,6 @@
+name: appwrite-dart-messaging-topic
+description: Pulumi Appwrite messaging topic example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

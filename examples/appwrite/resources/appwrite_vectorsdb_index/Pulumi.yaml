@@ -1,0 +1,6 @@
+name: appwrite-dart-vectorsdb-index
+description: Pulumi Appwrite vectorsdb index example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

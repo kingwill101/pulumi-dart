@@ -1,0 +1,6 @@
+name: appwrite-dart-monitor
+description: Pulumi Appwrite monitor example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

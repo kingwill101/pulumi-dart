@@ -1,0 +1,6 @@
+name: appwrite-dart-auth-team-data-source
+description: Pulumi Appwrite auth team data source in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

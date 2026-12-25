@@ -1,0 +1,6 @@
+name: appwrite-dart-messaging-subscriber
+description: Pulumi Appwrite messaging subscriber example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

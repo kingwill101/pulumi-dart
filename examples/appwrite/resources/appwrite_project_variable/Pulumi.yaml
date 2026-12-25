@@ -1,0 +1,6 @@
+name: appwrite-dart-project-variable
+description: Pulumi Appwrite project variable example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

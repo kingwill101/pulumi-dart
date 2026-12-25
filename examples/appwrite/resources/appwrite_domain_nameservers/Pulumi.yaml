@@ -1,0 +1,6 @@
+name: appwrite-dart-domain-nameservers
+description: Pulumi Appwrite domain nameservers example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

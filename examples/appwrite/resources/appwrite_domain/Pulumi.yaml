@@ -1,0 +1,6 @@
+name: appwrite-dart-domain
+description: Pulumi Appwrite domain example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

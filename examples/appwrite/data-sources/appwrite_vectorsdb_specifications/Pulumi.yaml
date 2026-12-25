@@ -1,0 +1,6 @@
+name: appwrite-dart-vectorsdb-specifications-data-source
+description: Pulumi Appwrite vectorsdb specifications data source in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

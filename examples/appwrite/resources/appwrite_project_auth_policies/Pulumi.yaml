@@ -1,0 +1,6 @@
+name: appwrite-dart-project-auth-policies
+description: Pulumi Appwrite project auth policies example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

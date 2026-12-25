@@ -1,0 +1,6 @@
+name: appwrite-dart-escalation
+description: Pulumi Appwrite escalation example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

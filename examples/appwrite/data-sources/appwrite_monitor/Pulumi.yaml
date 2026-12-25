@@ -1,0 +1,6 @@
+name: appwrite-dart-monitor-data-source
+description: Pulumi Appwrite monitor data source in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

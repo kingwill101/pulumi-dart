@@ -1,0 +1,6 @@
+name: appwrite-dart-webhook-data-source
+description: Pulumi Appwrite webhook data source in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

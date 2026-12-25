@@ -1,0 +1,6 @@
+name: appwrite-dart-analytics-property-data-source
+description: Pulumi Appwrite analytics property data source in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

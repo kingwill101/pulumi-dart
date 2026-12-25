@@ -1,0 +1,6 @@
+name: appwrite-dart-documentsdb-index
+description: Pulumi Appwrite documentsdb index example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

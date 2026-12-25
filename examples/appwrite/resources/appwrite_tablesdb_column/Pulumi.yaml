@@ -1,0 +1,6 @@
+name: appwrite-dart-tablesdb-column
+description: Pulumi Appwrite tablesdb column example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

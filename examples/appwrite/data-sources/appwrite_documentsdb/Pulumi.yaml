@@ -1,0 +1,6 @@
+name: appwrite-dart-documentsdb-data-source
+description: Pulumi Appwrite documentsdb data source in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

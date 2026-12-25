@@ -1,0 +1,6 @@
+name: appwrite-dart-project-email-template
+description: Pulumi Appwrite project email template example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

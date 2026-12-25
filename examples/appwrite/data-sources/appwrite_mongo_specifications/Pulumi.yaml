@@ -1,0 +1,6 @@
+name: appwrite-dart-mongo-specifications-data-source
+description: Pulumi Appwrite mongo specifications data source in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

@@ -1,0 +1,6 @@
+name: appwrite-dart-escalation-data-source
+description: Pulumi Appwrite escalation data source in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

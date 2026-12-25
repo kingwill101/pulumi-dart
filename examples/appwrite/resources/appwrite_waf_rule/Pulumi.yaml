@@ -1,0 +1,6 @@
+name: appwrite-dart-waf-rule
+description: Pulumi Appwrite waf rule example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

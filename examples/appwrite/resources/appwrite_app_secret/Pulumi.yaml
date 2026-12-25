@@ -1,0 +1,6 @@
+name: appwrite-dart-app-secret
+description: Pulumi Appwrite app secret example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

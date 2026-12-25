@@ -1,0 +1,6 @@
+name: appwrite-dart-mongo-backup-policy
+description: Pulumi Appwrite mongo backup policy example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

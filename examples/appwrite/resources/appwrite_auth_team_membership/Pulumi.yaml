@@ -1,0 +1,6 @@
+name: appwrite-dart-auth-team-membership
+description: Pulumi Appwrite auth team membership example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

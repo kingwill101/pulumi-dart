@@ -1,0 +1,6 @@
+name: appwrite-dart-analytics-annotation
+description: Pulumi Appwrite analytics annotation example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

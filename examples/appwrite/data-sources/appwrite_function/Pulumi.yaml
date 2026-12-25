@@ -1,0 +1,6 @@
+name: appwrite-dart-function-data-source
+description: Pulumi Appwrite function data source in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

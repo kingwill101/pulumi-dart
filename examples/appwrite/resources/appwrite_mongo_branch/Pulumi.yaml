@@ -1,0 +1,6 @@
+name: appwrite-dart-mongo-branch
+description: Pulumi Appwrite mongo branch example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace

@@ -1,0 +1,6 @@
+name: appwrite-dart-documentsdb
+description: Pulumi Appwrite documentsdb example in Dart.
+runtime:
+  name: dart
+  options:
+    resolution: workspace
