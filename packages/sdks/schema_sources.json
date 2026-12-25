@@ -2,6 +2,13 @@
   "pulumi_dependency_constraint": "^3.2.0",
   "providers": [
     {
+      "name": "appwrite",
+      "schema_url": "https://github.com/kingwill101/pulumi-appwrite/releases/download/v2.9.0/schema-embed.json",
+      "local_schema_path": "packages/sdks/schemas/appwrite.schema.json",
+      "package_pubspec_path": "packages/sdks/appwrite/pubspec.yaml",
+      "example_source_path": ""
+    },
+    {
       "name": "aws",
       "schema_url": "https://www.pulumi.com/registry/packages/aws/schema.json",
       "local_schema_path": "packages/sdks/schemas/aws.schema.json",

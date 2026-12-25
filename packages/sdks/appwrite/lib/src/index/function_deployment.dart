@@ -1,0 +1,208 @@
+import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'function_deployment_args.dart';
+import 'function_deployment_state.dart';
+import 'function_deployment_timeouts.dart';
+
+class FunctionDeployment extends pulumi.CustomResource {
+  /// Whether to activate this deployment after creation. Changing this forces a new resource to be created.
+  late final pulumi.Output<bool> activate;
+
+  /// The build duration in seconds.
+  late final pulumi.Output<int> buildDuration;
+
+  /// The build logs.
+  late final pulumi.Output<String> buildLogs;
+
+  /// The build output size in bytes.
+  late final pulumi.Output<int> buildSize;
+
+  /// Hash of the code file for drift detection. Use filesha256() to compute. Changing this forces a new resource to be created.
+  late final pulumi.Output<String?> codeHash;
+
+  /// Local path to the code tar.gz file to upload. Required when sourceType is code. Changing this forces a new resource to be created.
+  late final pulumi.Output<String?> codePath;
+
+  /// Build commands for code deployments. Changing this forces a new resource to be created.
+  late final pulumi.Output<String?> commands;
+
+  /// The deployment creation timestamp in ISO 8601 format.
+  late final pulumi.Output<String> createdAt;
+
+  /// The entrypoint file for code deployments. Changing this forces a new resource to be created.
+  late final pulumi.Output<String?> entrypoint;
+
+  /// The function ID this deployment belongs to. Changing this forces a new resource to be created.
+  late final pulumi.Output<String> functionId;
+
+  /// Repository owner for template deployments. Changing this forces a new resource to be created.
+  late final pulumi.Output<String?> owner;
+
+  /// The Appwrite project ID. Defaults to the provider-level project_id. Changing this forces a new resource to be created.
+  late final pulumi.Output<String> projectId;
+
+  /// Reference value for template deployments (e.g. branch name, tag, or commit hash). Changing this forces a new resource to be created.
+  late final pulumi.Output<String?> reference;
+
+  /// Repository name for template deployments. Changing this forces a new resource to be created.
+  late final pulumi.Output<String?> repository;
+
+  /// Root directory in the repository for template deployments. Changing this forces a new resource to be created.
+  late final pulumi.Output<String?> rootDirectory;
+
+  /// The source code size in bytes.
+  late final pulumi.Output<int> sourceSize;
+
+  /// The deployment source type. Must be one of "code" or "template". Changing this forces a new resource to be created.
+  late final pulumi.Output<String> sourceType;
+
+  /// The deployment build status.
+  late final pulumi.Output<String> status;
+  late final pulumi.Output<FunctionDeploymentTimeouts?> timeouts;
+
+  /// The total size in bytes.
+  late final pulumi.Output<int> totalSize;
+
+  /// Reference type for template deployments (e.g. "branch", "tag", "commit"). Changing this forces a new resource to be created.
+  late final pulumi.Output<String?> type;
+
+  /// The deployment last update timestamp in ISO 8601 format.
+  late final pulumi.Output<String> updatedAt;
+
+  /// Whether to wait for the deployment to reach ready status before completing. Defaults to true.
+  late final pulumi.Output<bool> waitForReady;
+
+  /// Creates a new [FunctionDeployment].
+  /// [name] The Pulumi resource name.
+  /// [args] Arguments used to configure this [FunctionDeployment]. {@macro pulumi_index_function_deployment_function_deployment_args_doc}
+  /// [options] Resource options controlling this resource's behavior.
+  FunctionDeployment(
+    String name, {
+    FunctionDeploymentArgs? args,
+    pulumi.CustomResourceOptions? options,
+  }) : super(
+         'appwrite:index/functionDeployment:FunctionDeployment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '2.9.0').merge(options),
+       ) {
+    activate = registerOutput<bool>('activate');
+    buildDuration = registerOutput<int>('buildDuration');
+    buildLogs = registerOutput<String>('buildLogs');
+    buildSize = registerOutput<int>('buildSize');
+    codeHash = registerOutput<String?>('codeHash');
+    codePath = registerOutput<String?>('codePath');
+    commands = registerOutput<String?>('commands');
+    createdAt = registerOutput<String>('createdAt');
+    entrypoint = registerOutput<String?>('entrypoint');
+    functionId = registerOutput<String>('functionId');
+    owner = registerOutput<String?>('owner');
+    projectId = registerOutput<String>('projectId');
+    reference = registerOutput<String?>('reference');
+    repository = registerOutput<String?>('repository');
+    rootDirectory = registerOutput<String?>('rootDirectory');
+    sourceSize = registerOutput<int>('sourceSize');
+    sourceType = registerOutput<String>('sourceType');
+    status = registerOutput<String>('status');
+    timeouts = registerOutput<FunctionDeploymentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionDeploymentTimeouts.fromMap),
+    );
+    totalSize = registerOutput<int>('totalSize');
+    type = registerOutput<String?>('type');
+    updatedAt = registerOutput<String>('updatedAt');
+    waitForReady = registerOutput<bool>('waitForReady');
+  }
+
+  /// Gets an existing [FunctionDeployment] resource's state with the given [name] and [id].
+  static FunctionDeployment get(
+    String name,
+    pulumi.Input<String> id, {
+    FunctionDeploymentState? state,
+    pulumi.CustomResourceOptions? options,
+  }) {
+    return FunctionDeployment._get(
+      name,
+      state: state?.toMap(),
+      options: pulumi.CustomResourceOptions(id: id).merge(options),
+    );
+  }
+
+  FunctionDeployment._get(
+    String name, {
+    Map<String, dynamic>? state,
+    pulumi.CustomResourceOptions? options,
+  }) : super(
+         'appwrite:index/functionDeployment:FunctionDeployment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    activate = registerOutput<bool>('activate');
+    buildDuration = registerOutput<int>('buildDuration');
+    buildLogs = registerOutput<String>('buildLogs');
+    buildSize = registerOutput<int>('buildSize');
+    codeHash = registerOutput<String?>('codeHash');
+    codePath = registerOutput<String?>('codePath');
+    commands = registerOutput<String?>('commands');
+    createdAt = registerOutput<String>('createdAt');
+    entrypoint = registerOutput<String?>('entrypoint');
+    functionId = registerOutput<String>('functionId');
+    owner = registerOutput<String?>('owner');
+    projectId = registerOutput<String>('projectId');
+    reference = registerOutput<String?>('reference');
+    repository = registerOutput<String?>('repository');
+    rootDirectory = registerOutput<String?>('rootDirectory');
+    sourceSize = registerOutput<int>('sourceSize');
+    sourceType = registerOutput<String>('sourceType');
+    status = registerOutput<String>('status');
+    timeouts = registerOutput<FunctionDeploymentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionDeploymentTimeouts.fromMap),
+    );
+    totalSize = registerOutput<int>('totalSize');
+    type = registerOutput<String?>('type');
+    updatedAt = registerOutput<String>('updatedAt');
+    waitForReady = registerOutput<bool>('waitForReady');
+  }
+
+  /// Creates a typed reference to an existing [FunctionDeployment] resource.
+  FunctionDeployment.reference(String urn)
+    : super(
+        'appwrite:index/functionDeployment:FunctionDeployment',
+        pulumi.parseUrn(urn).urnName,
+        const <String, pulumi.Input<dynamic>>{},
+        pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
+        isResourceReference: true,
+      ) {
+    activate = registerOutput<bool>('activate');
+    buildDuration = registerOutput<int>('buildDuration');
+    buildLogs = registerOutput<String>('buildLogs');
+    buildSize = registerOutput<int>('buildSize');
+    codeHash = registerOutput<String?>('codeHash');
+    codePath = registerOutput<String?>('codePath');
+    commands = registerOutput<String?>('commands');
+    createdAt = registerOutput<String>('createdAt');
+    entrypoint = registerOutput<String?>('entrypoint');
+    functionId = registerOutput<String>('functionId');
+    owner = registerOutput<String?>('owner');
+    projectId = registerOutput<String>('projectId');
+    reference = registerOutput<String?>('reference');
+    repository = registerOutput<String?>('repository');
+    rootDirectory = registerOutput<String?>('rootDirectory');
+    sourceSize = registerOutput<int>('sourceSize');
+    sourceType = registerOutput<String>('sourceType');
+    status = registerOutput<String>('status');
+    timeouts = registerOutput<FunctionDeploymentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionDeploymentTimeouts.fromMap),
+    );
+    totalSize = registerOutput<int>('totalSize');
+    type = registerOutput<String?>('type');
+    updatedAt = registerOutput<String>('updatedAt');
+    waitForReady = registerOutput<bool>('waitForReady');
+  }
+}

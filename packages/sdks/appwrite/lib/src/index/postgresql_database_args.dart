@@ -1,0 +1,186 @@
+import 'package:pulumi/pulumi.dart' as pulumi;
+
+/// {@template pulumi_index_postgresql_database_postgresql_database_args_doc}
+/// The set of arguments for PostgresqlDatabase.
+/// {@endtemplate}
+/// {@macro pulumi_index_postgresql_database_postgresql_database_args_doc}
+class const PostgresqlDatabaseArgs({
+  /// Minutes of inactivity, from 5 to 60, before the database container scales to zero. Applies to shared-pool specifications only.
+  final pulumi.Input<int?>? idleTimeoutMinutes,
+
+  /// The day of the week the maintenance window starts. One of `sun`, `mon`, `tue`, `wed`, `thu`, `fri` or `sat`. Must be set together with `maintenanceWindowHourUtc`.
+  final pulumi.Input<String?>? maintenanceWindowDay,
+
+  /// The hour in UTC (0-23) the maintenance window starts. Must be set together with `maintenanceWindowDay`.
+  final pulumi.Input<int?>? maintenanceWindowHourUtc,
+
+  /// The database display name.
+  final pulumi.Input<String?>? name,
+
+  /// How long an idle client connection is held open before the server closes it.
+  final pulumi.Input<int?>? networkIdleTimeoutSeconds,
+
+  /// IP addresses and CIDR ranges allowed to connect. An empty set allows any address.
+  final pulumi.Input<List<String>?>? networkIpAllowlists,
+
+  /// Whether point-in-time recovery is enabled.
+  final pulumi.Input<bool?>? pitr,
+
+  /// How many days of point-in-time recovery data to retain.
+  final pulumi.Input<int?>? pitrRetentionDays,
+
+  /// The database ID. Must be unique within the project. Generated when omitted. Changing this forces a new resource to be created.
+  final pulumi.Input<String?>? postgresqlDatabaseId,
+
+  /// The Appwrite project ID. Defaults to the provider-level project_id. Changing this forces a new resource to be created.
+  final pulumi.Input<String?>? projectId,
+
+  /// The number of high availability replicas. High availability is enabled when greater than 0.
+  final pulumi.Input<int?>? replicas,
+
+  /// The compute specification slug, for example `s-1vcpu-1gb`. Read the available slugs from the corresponding specifications data source. Changing this resizes the database in place.
+  final pulumi.Input<String?>? specification,
+
+  /// The statement types the SQL API accepts. Defaults to read/write DML only; DDL and DCL types (`CREATE`, `ALTER`, `DROP`, `TRUNCATE`, `GRANT`, `REVOKE`) are opt-in.
+  final pulumi.Input<List<String>?>? sqlApiAllowedStatements,
+
+  /// Whether the SQL API sidecar is enabled, allowing statements to be run over the Appwrite API.
+  final pulumi.Input<bool?>? sqlApiEnabled,
+
+  /// The maximum serialized SQL API result payload in bytes. Larger results are truncated.
+  final pulumi.Input<int?>? sqlApiMaxBytes,
+
+  /// The maximum number of rows returned per SQL API execution. Larger results are truncated.
+  final pulumi.Input<int?>? sqlApiMaxRows,
+
+  /// The maximum server-side SQL API execution time in seconds before a query is canceled.
+  final pulumi.Input<int?>? sqlApiTimeoutSeconds,
+
+  /// The desired database status. Set to `paused` to stop the database without deleting it, and back to `ready` to resume it. Left unset, the status is only read back from the server.
+  final pulumi.Input<String?>? status,
+
+  /// Whether storage expands automatically as it fills up.
+  final pulumi.Input<bool?>? storageAutoscaling,
+
+  /// The storage ceiling in GB for autoscaling. 0 means no limit.
+  final pulumi.Input<int?>? storageAutoscalingMaxGb,
+
+  /// The storage usage percentage that triggers automatic expansion.
+  final pulumi.Input<int?>? storageAutoscalingThresholdPercent,
+
+  /// The replication sync mode. One of `async`, `sync` or `quorum`. Only meaningful when `replicas` is greater than 0.
+  final pulumi.Input<String?>? syncMode,
+
+  /// The PostgreSQL engine version. Changing this performs an in-place major version upgrade, which cannot be rolled back.
+  final pulumi.Input<String?>? version,
+}) {
+  Map<String, dynamic> toMap() {
+    return <String, dynamic>{
+      'idleTimeoutMinutes': ?idleTimeoutMinutes,
+      'maintenanceWindowDay': ?maintenanceWindowDay,
+      'maintenanceWindowHourUtc': ?maintenanceWindowHourUtc,
+      'name': ?name,
+      'networkIdleTimeoutSeconds': ?networkIdleTimeoutSeconds,
+      'networkIpAllowlists': ?networkIpAllowlists,
+      'pitr': ?pitr,
+      'pitrRetentionDays': ?pitrRetentionDays,
+      'postgresqlDatabaseId': ?postgresqlDatabaseId,
+      'projectId': ?projectId,
+      'replicas': ?replicas,
+      'specification': ?specification,
+      'sqlApiAllowedStatements': ?sqlApiAllowedStatements,
+      'sqlApiEnabled': ?sqlApiEnabled,
+      'sqlApiMaxBytes': ?sqlApiMaxBytes,
+      'sqlApiMaxRows': ?sqlApiMaxRows,
+      'sqlApiTimeoutSeconds': ?sqlApiTimeoutSeconds,
+      'status': ?status,
+      'storageAutoscaling': ?storageAutoscaling,
+      'storageAutoscalingMaxGb': ?storageAutoscalingMaxGb,
+      'storageAutoscalingThresholdPercent': ?storageAutoscalingThresholdPercent,
+      'syncMode': ?syncMode,
+      'version': ?version,
+    };
+  }
+
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      idleTimeoutMinutes: pulumi.decodeOptionalInput(
+        map['idleTimeoutMinutes'],
+        pulumi.decodeInt,
+      ),
+      maintenanceWindowDay: pulumi.decodeOptionalInput(
+        map['maintenanceWindowDay'],
+        pulumi.decodeString,
+      ),
+      maintenanceWindowHourUtc: pulumi.decodeOptionalInput(
+        map['maintenanceWindowHourUtc'],
+        pulumi.decodeInt,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      networkIdleTimeoutSeconds: pulumi.decodeOptionalInput(
+        map['networkIdleTimeoutSeconds'],
+        pulumi.decodeInt,
+      ),
+      networkIpAllowlists: pulumi.decodeOptionalInput(
+        map['networkIpAllowlists'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      pitr: pulumi.decodeOptionalInput(map['pitr'], pulumi.decodeBool),
+      pitrRetentionDays: pulumi.decodeOptionalInput(
+        map['pitrRetentionDays'],
+        pulumi.decodeInt,
+      ),
+      postgresqlDatabaseId: pulumi.decodeOptionalInput(
+        map['postgresqlDatabaseId'],
+        pulumi.decodeString,
+      ),
+      projectId: pulumi.decodeOptionalInput(
+        map['projectId'],
+        pulumi.decodeString,
+      ),
+      replicas: pulumi.decodeOptionalInput(map['replicas'], pulumi.decodeInt),
+      specification: pulumi.decodeOptionalInput(
+        map['specification'],
+        pulumi.decodeString,
+      ),
+      sqlApiAllowedStatements: pulumi.decodeOptionalInput(
+        map['sqlApiAllowedStatements'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sqlApiEnabled: pulumi.decodeOptionalInput(
+        map['sqlApiEnabled'],
+        pulumi.decodeBool,
+      ),
+      sqlApiMaxBytes: pulumi.decodeOptionalInput(
+        map['sqlApiMaxBytes'],
+        pulumi.decodeInt,
+      ),
+      sqlApiMaxRows: pulumi.decodeOptionalInput(
+        map['sqlApiMaxRows'],
+        pulumi.decodeInt,
+      ),
+      sqlApiTimeoutSeconds: pulumi.decodeOptionalInput(
+        map['sqlApiTimeoutSeconds'],
+        pulumi.decodeInt,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      storageAutoscaling: pulumi.decodeOptionalInput(
+        map['storageAutoscaling'],
+        pulumi.decodeBool,
+      ),
+      storageAutoscalingMaxGb: pulumi.decodeOptionalInput(
+        map['storageAutoscalingMaxGb'],
+        pulumi.decodeInt,
+      ),
+      storageAutoscalingThresholdPercent: pulumi.decodeOptionalInput(
+        map['storageAutoscalingThresholdPercent'],
+        pulumi.decodeInt,
+      ),
+      syncMode: pulumi.decodeOptionalInput(
+        map['syncMode'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
+    );
+  }
+}
