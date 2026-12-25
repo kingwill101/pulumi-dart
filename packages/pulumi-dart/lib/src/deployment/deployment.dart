@@ -21,6 +21,7 @@ import 'package:pulumi/src/serializer.dart';
 import 'package:pulumi/src/source_position.dart';
 import 'package:pulumi/src/struct_converter.dart';
 
+import '../constants.dart';
 import '../engine.dart';
 import '../engine_logger.dart';
 import '../output.dart';
@@ -731,7 +732,16 @@ class DeploymentImpl extends Deployment
       resource.resolveUrn(response.urn);
       resource.resolveOutputs(response.object);
       if (resource.isCustom) {
-        (resource as CustomResource).resolveId(response.id, isKnown: !isDryRun);
+        // The engine returns the existing resource's real ID even during
+        // preview; only new resources come back with the unknown sentinel
+        // (or an empty ID). Marking existing IDs unknown in preview made
+        // ProviderResource.register() fall back to the sentinel, so
+        // dependents sent `<urn>::<unknown-sentinel>` as their provider
+        // ref and the engine rejected them with "unknown provider".
+        final responseId = response.id;
+        final idKnown =
+            responseId.isNotEmpty && !Constants.isUnknownSentinel(responseId);
+        (resource as CustomResource).resolveId(responseId, isKnown: idKnown);
       }
     } catch (error) {
       resource.failUrn(error);
