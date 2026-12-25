@@ -1,51 +1,81 @@
 # pulumi_discriminated_union
 
+[![pub.dev](https://img.shields.io/pub/v/pulumi_discriminated_union.svg)](https://pub.dev/packages/pulumi_discriminated_union)
+[![Dart source](https://img.shields.io/badge/Dart-source-0175C2)](https://github.com/kingwill101/pulumi-dart/tree/master/packages/sdks/discriminated-union)
+
 Dart SDK for the Pulumi discriminated-union provider.
 
-Provider documentation: [Pulumi Registry](https://www.pulumi.com/registry/packages/discriminated-union/)
-
-This package is generated from the upstream Pulumi provider schema. It requires
-the [Pulumi Dart SDK](https://pub.dev/packages/pulumi) and the
-`pulumi-language-dart` language host.
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/discriminated-union/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_discriminated_union/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/discriminated-union/)
 
 ## Installation
 
+Start with the [Pulumi Dart quickstart](https://github.com/kingwill101/pulumi-dart#quickstart)
+to install the CLI and Dart language host.
+
+For the published SDK, run this in your Pulumi Dart project.
+
 ~~~sh
-dart pub add pulumi_discriminated_union
+dart pub add pulumi pulumi_discriminated_union
 ~~~
 
-## Usage
+## Example
 
+This program matches the SDK source linked above. For a published version,
+check its Dart API for available arguments and outputs.
+
+<!-- example:start -->
 ~~~dart
 import 'package:pulumi/pulumi.dart' as pulumi;
-import 'package:pulumi_discriminated_union/pulumi_discriminated_union.dart' as provider;
-~~~
+import 'package:pulumi_discriminated_union/providers.dart' as provider;
 
-Resources are grouped by provider module. For example, a resource constructor
-is exposed as `provider.<module>.<Resource>(...)`. See
-[`example/main.dart`](example/main.dart) for a runnable example.
+class DiscriminatedUnionStack extends pulumi.Stack {
+  DiscriminatedUnionStack() {
+    // An explicit provider is useful when a stack needs more than one provider
+    // configuration. Most programs can omit it and use the default provider.
+    final configuredProvider = provider.ProviderProvider('example');
+
+    registerOutputs({'providerUrn': configuredProvider.urn});
+  }
+}
+
+Future<void> main() async {
+  await pulumi.Deployment.runOrThrow(() => DiscriminatedUnionStack());
+}
+~~~
+<!-- example:end -->
+
+## Preview the stack
+
+Run these commands from the SDK directory containing Pulumi.yaml after
+configuring the provider. Use an existing stack or create one with
+`pulumi stack init dev`.
 
 ~~~sh
-# Run these commands from the package directory containing Pulumi.yaml.
 dart pub get
 pulumi preview
-pulumi up
 ~~~
 
-Generated resource arguments accept Pulumi `Input<T>` values. Plain Dart
-values can be converted with `.input()` after importing
-`package:pulumi/pulumi.dart`.
+Review the plan before running `pulumi up`. Deployed resources can incur
+charges. Use `pulumi destroy` to remove the resources when finished.
 
-## Alternative: Use directly from GitHub
+## Use the SDK from Git
+
+This SDK is generated from the upstream Pulumi provider schema. To use
+the source version, merge these entries into your project’s pubspec.yaml.
+The override keeps the SDK and your stack on the same runtime source.
 
 ~~~yaml
 dependencies:
+  pulumi: any
   pulumi_discriminated_union:
     git:
       url: https://github.com/kingwill101/pulumi-dart.git
       path: packages/sdks/discriminated-union
       ref: master
+dependency_overrides:
+  pulumi:
+    git:
+      url: https://github.com/kingwill101/pulumi-dart.git
+      path: packages/pulumi-dart
+      ref: master
 ~~~
-
-For package-specific resources, arguments, and outputs, use the generated Dart
-API documentation and the upstream provider documentation linked above.

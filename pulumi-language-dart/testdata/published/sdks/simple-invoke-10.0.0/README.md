@@ -1,51 +1,81 @@
 # pulumi_simple_invoke
 
+[![pub.dev](https://img.shields.io/pub/v/pulumi_simple_invoke.svg)](https://pub.dev/packages/pulumi_simple_invoke)
+[![Dart source](https://img.shields.io/badge/Dart-source-0175C2)](https://github.com/kingwill101/pulumi-dart/tree/master/packages/sdks/simple-invoke)
+
 Dart SDK for the Pulumi simple-invoke provider.
 
-Provider documentation: [Pulumi Registry](https://www.pulumi.com/registry/packages/simple-invoke/)
-
-This package is generated from the upstream Pulumi provider schema. It requires
-the [Pulumi Dart SDK](https://pub.dev/packages/pulumi) and the
-`pulumi-language-dart` language host.
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/simple-invoke/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_simple_invoke/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/simple-invoke/)
 
 ## Installation
 
+Start with the [Pulumi Dart quickstart](https://github.com/kingwill101/pulumi-dart#quickstart)
+to install the CLI and Dart language host.
+
+For the published SDK, run this in your Pulumi Dart project.
+
 ~~~sh
-dart pub add pulumi_simple_invoke
+dart pub add pulumi pulumi_simple_invoke
 ~~~
 
-## Usage
+## Example
 
+This program matches the SDK source linked above. For a published version,
+check its Dart API for available arguments and outputs.
+
+<!-- example:start -->
 ~~~dart
 import 'package:pulumi/pulumi.dart' as pulumi;
-import 'package:pulumi_simple_invoke/pulumi_simple_invoke.dart' as provider;
-~~~
+import 'package:pulumi_simple_invoke/providers.dart' as provider;
 
-Resources are grouped by provider module. For example, a resource constructor
-is exposed as `provider.<module>.<Resource>(...)`. See
-[`example/main.dart`](example/main.dart) for a runnable example.
+class SimpleInvokeStack extends pulumi.Stack {
+  SimpleInvokeStack() {
+    // An explicit provider is useful when a stack needs more than one provider
+    // configuration. Most programs can omit it and use the default provider.
+    final configuredProvider = provider.ProviderProvider('example');
+
+    registerOutputs({'providerUrn': configuredProvider.urn});
+  }
+}
+
+Future<void> main() async {
+  await pulumi.Deployment.runOrThrow(() => SimpleInvokeStack());
+}
+~~~
+<!-- example:end -->
+
+## Preview the stack
+
+Run these commands from the SDK directory containing Pulumi.yaml after
+configuring the provider. Use an existing stack or create one with
+`pulumi stack init dev`.
 
 ~~~sh
-# Run these commands from the package directory containing Pulumi.yaml.
 dart pub get
 pulumi preview
-pulumi up
 ~~~
 
-Generated resource arguments accept Pulumi `Input<T>` values. Plain Dart
-values can be converted with `.input()` after importing
-`package:pulumi/pulumi.dart`.
+Review the plan before running `pulumi up`. Deployed resources can incur
+charges. Use `pulumi destroy` to remove the resources when finished.
 
-## Alternative: Use directly from GitHub
+## Use the SDK from Git
+
+This SDK is generated from the upstream Pulumi provider schema. To use
+the source version, merge these entries into your project’s pubspec.yaml.
+The override keeps the SDK and your stack on the same runtime source.
 
 ~~~yaml
 dependencies:
+  pulumi: any
   pulumi_simple_invoke:
     git:
       url: https://github.com/kingwill101/pulumi-dart.git
       path: packages/sdks/simple-invoke
       ref: master
+dependency_overrides:
+  pulumi:
+    git:
+      url: https://github.com/kingwill101/pulumi-dart.git
+      path: packages/pulumi-dart
+      ref: master
 ~~~
-
-For package-specific resources, arguments, and outputs, use the generated Dart
-API documentation and the upstream provider documentation linked above.
