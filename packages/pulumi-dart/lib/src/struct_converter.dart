@@ -3,7 +3,10 @@ import 'asset_archive.dart';
 import 'input.dart';
 import 'object_serialization.dart';
 import 'output.dart';
+import 'unknown_values.dart';
+
 import 'package:protobuf/well_known_types/google/protobuf/struct.pb.dart';
+
 import 'resource/resource.dart';
 import 'resource/custom_resource.dart';
 
@@ -45,7 +48,7 @@ class StructConverter {
     if (value is Output) {
       final data = await value.getData();
       if (!data.isKnown) {
-        result.stringValue = _unknownSentinelForOutput(value);
+        result.stringValue = unknownSentinelForOutput(value);
         return result;
       }
 
@@ -104,10 +107,7 @@ class StructConverter {
         case FileAsset(:final path) || FileArchive(:final path):
           encoded.fields[Constants.assetOrArchivePathName] = Value()
             ..stringValue = path;
-        case StringAsset(:final content):
-          encoded.fields[Constants.assetTextName] = Value()
-            ..stringValue = content;
-        case Base64Asset(:final content):
+        case StringAsset(:final content) || Base64Asset(:final content):
           encoded.fields[Constants.assetTextName] = Value()
             ..stringValue = content;
         case RemoteAsset(:final url) || RemoteArchive(:final url):
@@ -152,7 +152,7 @@ class StructConverter {
           item,
           collapseUnknownCollections: collapseUnknownCollections,
         );
-        if (_containsUnknowns(serialized)) {
+        if (containsUnknownWireValue(serialized)) {
           hasUnknownDescendant = true;
         }
         list.values.add(serialized);
@@ -174,7 +174,7 @@ class StructConverter {
           entry.value,
           collapseUnknownCollections: collapseUnknownCollections,
         );
-        if (_containsUnknowns(serialized)) {
+        if (containsUnknownWireValue(serialized)) {
           hasUnknownDescendant = true;
         }
         struct.fields[key] = serialized;
@@ -206,73 +206,17 @@ class StructConverter {
   }
 
   /// Converts protobuf [Value] to a Dart value.
-  static dynamic fromValue(Value value) {
-    switch (value.whichKind()) {
-      case Value_Kind.nullValue:
-        return null;
-      case Value_Kind.boolValue:
-        return value.boolValue;
-      case Value_Kind.numberValue:
-        return value.numberValue;
-      case Value_Kind.stringValue:
-        return value.stringValue;
-      case Value_Kind.listValue:
-        return value.listValue.values.map(fromValue).toList();
-      case Value_Kind.structValue:
-        final map = fromStruct(value.structValue);
-        if (map[Constants.specialSigKey] == Constants.specialSecretSig) {
-          return map[Constants.valueName];
-        }
-        return map;
-      case Value_Kind.notSet:
-        return null;
-    }
-  }
+  static dynamic fromValue(Value value) => switch (value.whichKind()) {
+    .nullValue || .notSet => null,
+    .boolValue => value.boolValue,
+    .numberValue => value.numberValue,
+    .stringValue => value.stringValue,
+    .listValue => value.listValue.values.map(fromValue).toList(),
+    .structValue => _unwrapSecret(fromStruct(value.structValue)),
+  };
 
-  static String _unknownSentinelForOutput(Output output) {
-    if (output is Output<bool>) {
-      return Constants.unknownBoolValue;
-    }
-    if (output is Output<int> ||
-        output is Output<double> ||
-        output is Output<num>) {
-      return Constants.unknownNumberValue;
-    }
-    if (output is Output<List> || output is Output<Iterable>) {
-      return Constants.unknownArrayValue;
-    }
-    if (output is Output<Map>) {
-      return Constants.unknownObjectValue;
-    }
-    return Constants.unknownValue;
-  }
-
-  static bool _containsUnknowns(Value value) {
-    if (value.whichKind() == Value_Kind.stringValue) {
-      return Constants.isUnknownSentinel(value.stringValue);
-    }
-
-    if (value.whichKind() == Value_Kind.listValue) {
-      for (final element in value.listValue.values) {
-        if (_containsUnknowns(element)) {
-          return true;
-        }
-      }
-      return false;
-    }
-
-    if (value.whichKind() == Value_Kind.structValue) {
-      for (final entry in value.structValue.fields.entries) {
-        if (entry.key == Constants.specialSigKey) {
-          continue;
-        }
-        if (_containsUnknowns(entry.value)) {
-          return true;
-        }
-      }
-      return false;
-    }
-
-    return false;
-  }
+  static dynamic _unwrapSecret(Map<String, dynamic> map) =>
+      map[Constants.specialSigKey] == Constants.specialSecretSig
+      ? map[Constants.valueName]
+      : map;
 }

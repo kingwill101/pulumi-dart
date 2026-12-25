@@ -12,6 +12,7 @@ import 'package:pulumi/src/object_serialization.dart';
 import 'package:pulumi/src/output.dart';
 import 'package:pulumi/src/output_completion_source.dart';
 import 'package:pulumi/src/resource/dependency_resource.dart';
+import 'package:pulumi/src/unknown_values.dart';
 import 'package:protobuf/well_known_types/google/protobuf/struct.pb.dart';
 
 import 'provider_resource.dart';
@@ -379,7 +380,7 @@ abstract class Resource {
     if (value is Output) {
       final data = await value.getData();
       if (!data.isKnown) {
-        v.stringValue = _unknownSentinelForOutput(value);
+        v.stringValue = unknownSentinelForOutput(value);
         return v;
       }
 
@@ -434,7 +435,7 @@ abstract class Resource {
       var hasUnknownDescendant = false;
       for (final entry in value.entries) {
         final serialized = await _serializeValue(entry.value);
-        if (_containsUnknownsInSerializedValue(serialized)) {
+        if (containsUnknownWireValue(serialized)) {
           hasUnknownDescendant = true;
         }
         struct.fields[entry.key.toString()] = serialized;
@@ -449,7 +450,7 @@ abstract class Resource {
       var hasUnknownDescendant = false;
       for (var item in value) {
         final serialized = await _serializeValue(item);
-        if (_containsUnknownsInSerializedValue(serialized)) {
+        if (containsUnknownWireValue(serialized)) {
           hasUnknownDescendant = true;
         }
         listValue.values.add(serialized);
@@ -467,53 +468,6 @@ abstract class Resource {
       v.stringValue = value.toString();
     }
     return v;
-  }
-
-  String _unknownSentinelForOutput(Output output) {
-    if (output is Output<bool>) {
-      return Constants.unknownBoolValue;
-    }
-    if (output is Output<int> ||
-        output is Output<double> ||
-        output is Output<num>) {
-      return Constants.unknownNumberValue;
-    }
-    if (output is Output<List> || output is Output<Iterable>) {
-      return Constants.unknownArrayValue;
-    }
-    if (output is Output<Map>) {
-      return Constants.unknownObjectValue;
-    }
-    return Constants.unknownValue;
-  }
-
-  bool _containsUnknownsInSerializedValue(Value value) {
-    if (value.whichKind() == Value_Kind.stringValue) {
-      return Constants.isUnknownSentinel(value.stringValue);
-    }
-
-    if (value.whichKind() == Value_Kind.listValue) {
-      for (final element in value.listValue.values) {
-        if (_containsUnknownsInSerializedValue(element)) {
-          return true;
-        }
-      }
-      return false;
-    }
-
-    if (value.whichKind() == Value_Kind.structValue) {
-      for (final entry in value.structValue.fields.entries) {
-        if (entry.key == Constants.specialSigKey) {
-          continue;
-        }
-        if (_containsUnknownsInSerializedValue(entry.value)) {
-          return true;
-        }
-      }
-      return false;
-    }
-
-    return false;
   }
 
   /// Returns whether this resource is provider-managed.
