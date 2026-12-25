@@ -1,0 +1,14 @@
+name: Set up devenv
+description: Install the CLI from the same revision as the project's devenv modules.
+runs:
+  using: composite
+  steps:
+    - uses: cachix/install-nix-action@v32
+    - uses: cachix/cachix-action@v18
+      with:
+        name: devenv
+    - shell: bash
+      run: |
+        rev=$(jq -er '.nodes.devenv.locked.rev' devenv.lock)
+        nix profile add "github:cachix/devenv/$rev#devenv"
+        devenv version
