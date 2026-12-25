@@ -147,7 +147,7 @@ class AppStack extends pulumi.Stack {
   AppStack() {
     final pet = random.RandomPet(
       'pet',
-      args: random.RandomPetArgs(prefix: 'dart'),
+      args: .new(prefix: .input('dart')),
     );
     petName = pet.id;
   }
