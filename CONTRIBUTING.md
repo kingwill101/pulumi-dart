@@ -35,13 +35,25 @@ Use these as the source of truth for contributor workflows:
 ### Core SDK and Host Validation
 
 ```bash
-cd pulumi-language-dart
-go test -count=1 ./...
-
-cd ../pulumi-dart
+cd packages/pulumi-dart
 dart pub get
 dart analyze
 dart test
+
+cd ../../pulumi-language-dart
+go test -count=1 ./...
+```
+
+To run only the wire compatibility check from the repository root, use the
+following commands. The test generates fresh Dart protobufs in a temporary
+directory and checks their meaning before and after a round trip through
+the Pulumi Go SDK pinned in `pulumi-language-dart/go.mod`. It covers resource
+references, assets, secrets and partially known collections without starting
+a deployment. Disable Go test caching so changes to Dart sources are picked up.
+
+```bash
+(cd packages/pulumi-dart && dart pub get)
+(cd pulumi-language-dart && go test -count=1 -v ./wirecompat)
 ```
 
 ### Generate Language Conformance Testdata
