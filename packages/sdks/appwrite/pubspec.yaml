@@ -1,6 +1,6 @@
 name: pulumi_appwrite
 description: A Pulumi package for managing Appwrite resources
-version: 2.9.1+1
+version: 2.9.2+1
 license: Apache-2.0
 homepage: https://appwrite.io
 repository: https://github.com/kingwill101/pulumi-appwrite
