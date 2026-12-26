@@ -7,27 +7,33 @@
 ///
 /// ## Main building blocks
 /// - [DartFunctionSource] selects one deployment source mode.
-/// - [DartBuildArchive] compiles and archives a Dart entrypoint locally.
 /// - [AwsLambdaDartFunction] deploys the shared model to AWS Lambda.
 /// - [GcpCloudRunDartFunction] deploys the shared model to GCP Cloud Run.
+///
+/// Local builds live in `pulumi_dart_build` (`DartBuild`,
+/// `DartBuildBuilder`, `DartBuildArchive`); feed its `archive` output into
+/// `DartFunctionSource.archive` where a deployment needs one.
 ///
 /// ## Supported source modes
 /// - `image`: build and publish a container image.
 /// - `zipS3`: deploy a prebuilt AWS zip artifact stored in S3.
 /// - `binaryUpload`: upload a Pulumi archive produced locally, for example via
-///   [DartBuildArchive].
+///   `pulumi_dart_build`'s `DartBuildArchive`.
 ///
 /// ## Typical usage
 /// ```dart
 /// import 'package:pulumi/pulumi.dart';
+/// import 'package:pulumi_dart_build/pulumi_dart_build.dart' as dart_build;
 /// import 'package:pulumi_dart_faas/pulumi_dart_faas.dart' as faas;
 ///
 /// class AppStack extends Stack {
 ///   AppStack() {
-///     final build = faas.DartBuildArchive(
+///     final build = dart_build.DartBuildArchive(
 ///       'build',
-///       args: faas.DartBuildArchiveArgs(
-///         entryPoint: 'backend/bin/server.dart',
+///       args: dart_build.DartBuildArgs(
+///         target: dart_build.DartBuildTarget.executable(
+///           entryPoint: 'backend/bin/server.dart',
+///         ),
 ///       ),
 ///     );
 ///
@@ -46,9 +52,6 @@ library pulumi_dart_faas;
 
 export 'src/aws/args.dart';
 export 'src/aws/function.dart';
-export 'src/build/args.dart';
-export 'src/build/archive.dart';
-export 'src/build/target.dart';
 export 'src/gcp/args.dart';
 export 'src/gcp/function.dart';
 export 'src/models.dart';

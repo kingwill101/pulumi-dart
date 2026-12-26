@@ -1,6 +1,6 @@
 name: pulumi_dart_faas
 description: Dart-first FaaS package for Pulumi with shared source models and AWS/GCP adapters.
-version: 0.1.0
+version: 0.2.0
 license: Apache-2.0
 homepage: https://www.pulumi.com
 repository: https://github.com/kingwill101/pulumi-dart/tree/master/packages/pulumi-dart-faas
@@ -10,9 +10,7 @@ environment:
   sdk: ">=3.11.0 <4.0.0"
 
 dependencies:
-  crypto: ^3.0.7
   pulumi: ^3.0.0
-  pulumi_command: ^1.2.1
   pulumi_aws: ^7.43.0
   pulumi_awsx: ^3.8.0
   pulumi_docker_build: ^0.0.22

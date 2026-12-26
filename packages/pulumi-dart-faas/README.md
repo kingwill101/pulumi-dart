@@ -6,15 +6,14 @@
 [Dart modules](https://github.com/kingwill101/pulumi-dart/tree/master/packages/pulumi-dart-faas/lib) · [Pulumi Dart quickstart](https://github.com/kingwill101/pulumi-dart#quickstart)
 
 `pulumi_dart_faas` is the Dart-first serverless foundation package for Pulumi.
-It keeps the deployable source contract, local build/archive flow, and provider
-adapters in one package so AWS Lambda and GCP Cloud Run can share the same
-application-facing model.
+It keeps the deployable source contract and provider adapters in one package
+so AWS Lambda and GCP Cloud Run can share the same application-facing model.
+Local builds live in
+[`pulumi_dart_build`](https://pub.dev/packages/pulumi_dart_build).
 
 ## What this package gives you
 
 - One source model for image-based, archive-based, and uploaded-binary flows.
-- One local build helper for turning a Dart entrypoint into a deployable
-  archive.
 - AWS Lambda support for:
   - container image deployments
   - zip deployments from S3
@@ -28,14 +27,9 @@ application-facing model.
 - `DartFunctionSource`:
   - provider-neutral source selection
   - exactly one mode must be set
-- `DartBuildArchive`:
-  - supports `dart compile exe`, AOT/JIT snapshots, kernel, JavaScript, Wasm,
-    and `dart build cli`
-  - packages the build output as a Pulumi archive
-  - reuses the active Dart/FVM executable unless `dartExecutable` is provided
-  - automatically runs `build_runner` when it appears in the resolved package
-    configuration; use `buildRunner: .always` or `.never` to override detection
-  - designed to feed archive-capable provider adapters
+- Local builds (`DartBuild`, `DartBuildBuilder`, `DartBuildArchive`) live in
+  [`pulumi_dart_build`](https://pub.dev/packages/pulumi_dart_build); feed
+  their `archive` output into `DartFunctionSource.archive`.
 - `AwsLambdaDartFunction`:
   - AWS implementation of the shared source contract
 - `GcpCloudRunDartFunction`:
@@ -96,16 +90,6 @@ native bucket-and-key deployment API requires an AWS S3 object.
   - `DartFunctionSource.archive`
   - `DartFunctionSource.awsS3` (AWS S3 only)
   - `DartFunctionHttpArgs`
-- Shared build helper:
-  - `DartBuildArchive`
-  - `DartBuildArchiveArgs`
-  - `DartBuildTarget.executable`
-  - `DartBuildTarget.aotSnapshot`
-  - `DartBuildTarget.jitSnapshot`
-  - `DartBuildTarget.kernel`
-  - `DartBuildTarget.javascript`
-  - `DartBuildTarget.webAssembly`
-  - `DartBuildTarget.cli`
 - AWS adapter:
   - `AwsLambdaDartFunction`
   - `DartFunctionArgs`

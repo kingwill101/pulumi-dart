@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+import 'package:pulumi_dart_build/pulumi_dart_build.dart' as dart_build;
 import 'package:pulumi_dart_faas/pulumi_dart_faas.dart' as faas;
 
 class BinaryUploadStack extends pulumi.Stack {
@@ -8,17 +9,15 @@ class BinaryUploadStack extends pulumi.Stack {
     final config = pulumi.Config();
     final baseImageUri = config.require('baseImageUri');
 
-    final buildBundle = faas.DartBuildArchive(
+    final buildBundle = dart_build.DartBuildArchive(
       'build-binary-bundle',
-      args: faas.DartBuildArchiveArgs(
-        entryPoint: 'backend/bin/server.dart',
-        archivePath: 'build_deploy.tar.gz',
-        target: faas.DartBuildTarget.executable(
+      args: dart_build.DartBuildArgs(
+        target: dart_build.DartBuildTarget.executable(
+          entryPoint: 'backend/bin/server.dart',
           outputPath: 'build_deploy/bin/server',
-          targetOs: 'linux',
-          targetArch: 'x64',
+          targetOs: dart_build.DartBuildOs.linux,
+          targetArch: dart_build.DartBuildArch.x64,
         ),
-        triggers: ['backend/bin/server.dart'].input(),
       ),
     );
 

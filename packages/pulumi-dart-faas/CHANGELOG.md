@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- **Breaking:** removed `DartBuildArchive`, `DartBuildArchiveArgs`, and the
+  old `DartBuildTarget` types. Local builds now live in `pulumi_dart_build`:
+  use `DartBuildArchive`/`DartBuildBuilder` from that package (entry point
+  moves onto the target, OS/arch become enums) and feed its `archive`
+  output into `DartFunctionSource.archive` as before.
+
 ## 0.1.0
 
 - Initial Dart-first FaaS components for AWS Lambda and Google Cloud Run.
