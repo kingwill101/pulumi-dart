@@ -1,0 +1,4 @@
+analyzer:
+  exclude:
+    - pulumi-language-dart/**
+    - integration_tests/**
