@@ -59,6 +59,21 @@ String currentWorkingDirectory() =>
 String projectRootDirectory() =>
     Platform.environment['PULUMI_ROOT_DIRECTORY'] ?? currentWorkingDirectory();
 
+/// Resolves [path] against [projectRootDirectory], returning a normalized
+/// absolute path.
+///
+/// Relative paths are joined to the project root (dot segments are
+/// normalized away); absolute paths are returned normalized. Use this
+/// for filesystem paths handed to providers (archive outputs, file
+/// assets, build outputs): a provider plugin's working directory is
+/// not reliably the project root — plugins may run from the program's
+/// `bin/` directory — so relative paths can resolve somewhere else.
+String projectPath(String path) {
+  final windows = Platform.isWindows;
+  final base = Uri.directory(projectRootDirectory(), windows: windows);
+  return base.resolve(path).toFilePath(windows: windows);
+}
+
 /// Decodes a base64 string as UTF-8 text.
 String fromBase64(String value) => utf8.decode(base64Decode(value));
 

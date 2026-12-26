@@ -21,6 +21,20 @@ void main() {
       expect(path.isAbsolute(projectRootDirectory()), isTrue);
     });
 
+    test('projectPath resolves against the project root', () {
+      final root = projectRootDirectory();
+      expect(
+        projectPath('build/out.tar.gz'),
+        path.join(root, 'build', 'out.tar.gz'),
+      );
+      expect(
+        projectPath('../shared'),
+        path.normalize(path.join(root, '..', 'shared')),
+      );
+      final absolute = path.join(root, 'already', 'absolute.dart');
+      expect(projectPath(absolute), absolute);
+    });
+
     test('encoding builtins roundtrip base64 and hash UTF-8 strings', () {
       final decoded = fromBase64('SGVsbG8h');
       expect(decoded, equals('Hello!'));
