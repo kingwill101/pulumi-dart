@@ -36,7 +36,7 @@ class ProviderProvider extends pulumi.ProviderResource {
          name,
          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
          pulumi.CustomResourceOptions(
-           version: '2.9.0',
+           version: '2.9.1',
            pluginDownloadURL:
                'github://api.github.com/kingwill101/pulumi-appwrite',
          ).merge(options),

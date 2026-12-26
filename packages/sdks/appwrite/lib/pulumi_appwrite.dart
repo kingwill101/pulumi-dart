@@ -303,6 +303,9 @@ class _IndexModuleNamespace {
   final GetProxyRuleResult = module_index.GetProxyRuleResult.new;
   final GetProxyRuleResultArgs = module_index.GetProxyRuleResult.new;
   final GetSiteArgs = module_index.GetSiteArgs.new;
+  final GetSiteDomainArgs = module_index.GetSiteDomainArgs.new;
+  final GetSiteDomainResult = module_index.GetSiteDomainResult.new;
+  final GetSiteDomainResultArgs = module_index.GetSiteDomainResult.new;
   final GetSiteResult = module_index.GetSiteResult.new;
   final GetSiteResultArgs = module_index.GetSiteResult.new;
   final GetStorageBucketArgs = module_index.GetStorageBucketArgs.new;
@@ -657,6 +660,8 @@ class _IndexModuleNamespace {
   final getProxyRule = module_index.getProxyRule;
   final getProxyRuleOutput = module_index.getProxyRuleOutput;
   final getSite = module_index.getSite;
+  final getSiteDomain = module_index.getSiteDomain;
+  final getSiteDomainOutput = module_index.getSiteDomainOutput;
   final getSiteOutput = module_index.getSiteOutput;
   final getStorageBucket = module_index.getStorageBucket;
   final getStorageBucketOutput = module_index.getStorageBucketOutput;

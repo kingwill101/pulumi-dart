@@ -17929,6 +17929,58 @@
         "type": "object"
       }
     },
+    "appwrite:index/getSiteDomain:getSiteDomain": {
+      "inputs": {
+        "description": "A collection of arguments for invoking getSiteDomain.\n",
+        "properties": {
+          "deploymentId": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": "string"
+          },
+          "siteId": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "required": [
+          "siteId"
+        ]
+      },
+      "outputs": {
+        "description": "A collection of values returned by getSiteDomain.\n",
+        "properties": {
+          "deploymentId": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": "string"
+          },
+          "siteId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "deploymentId",
+          "domain",
+          "id",
+          "projectId",
+          "siteId",
+          "status"
+        ],
+        "type": "object"
+      }
+    },
     "appwrite:index/getStorageBucket:getStorageBucket": {
       "inputs": {
         "description": "A collection of arguments for invoking getStorageBucket.\n",
@@ -18371,5 +18423,5 @@
       }
     }
   },
-  "version": "2.9.0"
+  "version": "2.9.1"
 }

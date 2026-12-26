@@ -57,6 +57,8 @@ import 'get_project_result.dart';
 import 'get_proxy_rule_args.dart';
 import 'get_proxy_rule_result.dart';
 import 'get_site_args.dart';
+import 'get_site_domain_args.dart';
+import 'get_site_domain_result.dart';
 import 'get_site_result.dart';
 import 'get_storage_bucket_args.dart';
 import 'get_storage_bucket_result.dart';
@@ -884,6 +886,34 @@ pulumi.Output<GetSiteResult> getSiteOutput(
         options: options,
       )
       .apply(GetSiteResult.fromMap);
+}
+
+/// [args] Arguments passed to this invoke. {@macro pulumi_index_get_site_domain_get_site_domain_args_doc}
+/// [options] Invoke options controlling this call.
+Future<GetSiteDomainResult> getSiteDomain(
+  GetSiteDomainArgs args, {
+  pulumi.InvokeOptions? options,
+}) async {
+  final deployment = pulumi.Deployment.instance;
+  final result = await deployment.invoke<Map<String, dynamic>>(
+    'appwrite:index/getSiteDomain:getSiteDomain',
+    args.toMap(),
+    options: pulumi.toDeploymentInvokeOptions(options),
+  );
+  return GetSiteDomainResult.fromMap(result);
+}
+
+pulumi.Output<GetSiteDomainResult> getSiteDomainOutput(
+  GetSiteDomainArgs args, {
+  pulumi.InvokeOutputOptions? options,
+}) {
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'appwrite:index/getSiteDomain:getSiteDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSiteDomainResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_storage_bucket_get_storage_bucket_args_doc}

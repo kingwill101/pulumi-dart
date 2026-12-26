@@ -147,6 +147,8 @@ export 'index/get_project_result.dart';
 export 'index/get_proxy_rule_args.dart';
 export 'index/get_proxy_rule_result.dart';
 export 'index/get_site_args.dart';
+export 'index/get_site_domain_args.dart';
+export 'index/get_site_domain_result.dart';
 export 'index/get_site_result.dart';
 export 'index/get_storage_bucket_args.dart';
 export 'index/get_storage_bucket_result.dart';
