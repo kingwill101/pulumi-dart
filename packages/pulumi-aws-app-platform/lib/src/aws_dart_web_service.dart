@@ -487,14 +487,16 @@ class AwsDartWebService extends pulumi.ComponentResource {
           zoneId: domain.hostedZoneId,
           allowOverwrite: true.input(),
           name: cert.domainValidationOptions.apply<String>(
-            (dvos) => dvos.first['resourceRecordName'] as String,
+            (dvos) => dvos.first.resourceRecordName!.toOutput(),
           ),
           type: cert.domainValidationOptions.apply<String>(
-            (dvos) => dvos.first['resourceRecordType'] as String,
+            (dvos) => dvos.first.resourceRecordType!.toOutput(),
           ),
           ttl: 60.input(),
           records: cert.domainValidationOptions.apply<List<String>>(
-            (dvos) => [dvos.first['resourceRecordValue'] as String],
+            (dvos) => dvos.first.resourceRecordValue!
+                .toOutput()
+                .apply<List<String>>((value) => [value!]),
           ),
         ),
         options: childCustomOptions,
