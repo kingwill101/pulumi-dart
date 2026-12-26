@@ -10,7 +10,3 @@ class AppwriteStack extends pulumi.Stack {
     registerOutputs({'providerUrn': configuredProvider.urn});
   }
 }
-
-Future<void> main() async {
-  await pulumi.Deployment.runOrThrow(() => AppwriteStack());
-}

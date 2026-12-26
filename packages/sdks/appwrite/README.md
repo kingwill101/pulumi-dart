@@ -5,7 +5,7 @@
 
 A Pulumi package for managing Appwrite resources
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/appwrite/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_appwrite/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/appwrite/) · [Upstream provider](https://github.com/kingwill101/pulumi-appwrite)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/appwrite/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_appwrite/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/appwrite/) · [Upstream provider](https://github.com/kingwill101/pulumi-appwrite)
 
 ## Installation
 
@@ -36,10 +36,6 @@ class AppwriteStack extends pulumi.Stack {
 
     registerOutputs({'providerUrn': configuredProvider.urn});
   }
-}
-
-Future<void> main() async {
-  await pulumi.Deployment.runOrThrow(() => AppwriteStack());
 }
 ~~~
 <!-- example:end -->
