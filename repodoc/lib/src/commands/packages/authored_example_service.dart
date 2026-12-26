@@ -38,25 +38,32 @@ final class AuthoredExampleGenerator {
     );
     destination.parent.createSync(recursive: true);
 
+    final List<File> generatedFiles;
+    final String entrypoint;
     if (dartSource.existsSync()) {
       dartSource.copySync(destination.path);
+      generatedFiles = [destination];
+      entrypoint = 'example/main.dart';
     } else {
-      await _convertYaml(
+      generatedFiles = await _convertYaml(
         provider: provider,
         source: source,
-        destination: destination,
+        generatedPackage: generatedPackage,
         repositoryRoot: repositoryRoot,
         environment: environment,
       );
+      entrypoint = 'example/bin/main.dart';
     }
 
-    _nameStack(destination, provider);
-    _writeProjectManifest(generatedPackage, provider);
+    for (final file in generatedFiles) {
+      _nameStack(file, provider);
+    }
+    _writeProjectManifest(generatedPackage, provider, entrypoint);
 
     _copyAssets(source, generatedPackage);
 
     final format = await DartCli.resolve(environment: environment)
-        .run(['format', destination.path]);
+        .run(['format', for (final file in generatedFiles) file.path]);
     if (format.exitCode != 0) {
       throw ProcessException(
         'dart',
@@ -80,9 +87,15 @@ final class AuthoredExampleGenerator {
     final from = marker + start.length;
     final to = text.indexOf(end, from);
     if (to < 0) throw FormatException('Missing $end in ${readme.path}');
-    final program = File(p.join(package.path, 'example', 'main.dart'))
-        .readAsStringSync()
-        .trim();
+    final stackFile = File(
+      p.join(package.path, 'example', 'lib', 'stack.dart'),
+    );
+    final program =
+        (stackFile.existsSync()
+                ? stackFile
+                : File(p.join(package.path, 'example', 'main.dart')))
+            .readAsStringSync()
+            .trim();
     final note = switch (provider) {
       'google-native' => 'Set the project and bucketName stack configuration keys before previewing.',
       'terraform' => 'Copy example/terraform.tfstate to the project root. The sample state exports a message.',
@@ -104,11 +117,15 @@ final class AuthoredExampleGenerator {
     );
   }
 
-  void _writeProjectManifest(Directory generatedPackage, String provider) {
+  void _writeProjectManifest(
+    Directory generatedPackage,
+    String provider,
+    String entrypoint,
+  ) {
     File(p.join(generatedPackage.path, 'Pulumi.yaml')).writeAsStringSync(
       'name: dart-${provider.replaceAll('_', '-')}-example\n'
       'runtime: dart\n'
-      'main: example/main.dart\n',
+      'main: $entrypoint\n',
     );
   }
 
@@ -123,10 +140,13 @@ final class AuthoredExampleGenerator {
     );
   }
 
-  Future<void> _convertYaml({
+  /// Converts the authored YAML example with `pulumi convert` and copies
+  /// the generated split layout (`lib/stack.dart` + `bin/main.dart`) into
+  /// the package's `example/` directory. Returns the copied files.
+  Future<List<File>> _convertYaml({
     required String provider,
     required Directory source,
-    required File destination,
+    required Directory generatedPackage,
     required Directory repositoryRoot,
     required Map<String, String> environment,
   }) async {
@@ -168,19 +188,41 @@ final class AuthoredExampleGenerator {
       );
     }
 
-    final generatedPrograms = Directory(p.join(output.path, 'bin'))
-        .listSync()
-        .whereType<File>()
-        .where((file) => p.extension(file.path) == '.dart')
-        .toList();
-    if (generatedPrograms.length != 1) {
+    final stackSource = File(p.join(output.path, 'lib', 'stack.dart'));
+    final entrypointSource = File(p.join(output.path, 'bin', 'main.dart'));
+    if (!stackSource.existsSync() || !entrypointSource.existsSync()) {
       throw StateError(
-        'Expected one generated Dart program for $provider, found '
-        '${generatedPrograms.length}.',
+        'Expected generated Dart program lib/stack.dart and bin/main.dart '
+        'for $provider in ${output.path}.',
       );
     }
 
-    generatedPrograms.single.copySync(destination.path);
+    final stackDestination = File(
+      p.join(generatedPackage.path, 'example', 'lib', 'stack.dart'),
+    );
+    final entrypointDestination = File(
+      p.join(generatedPackage.path, 'example', 'bin', 'main.dart'),
+    );
+    stackDestination.parent.createSync(recursive: true);
+    entrypointDestination.parent.createSync(recursive: true);
+    stackSource.copySync(stackDestination.path);
+    entrypointSource.copySync(entrypointDestination.path);
+    // SDK packages analyze example/ with recommended lints, which flag the
+    // shim's relative import of lib/stack.dart; conformance projects have
+    // no analysis_options and don't need this.
+    final entrypointText = entrypointDestination.readAsStringSync();
+    const ignoreComment = '// ignore_for_file: avoid_relative_lib_imports\n';
+    if (!entrypointText.startsWith(ignoreComment)) {
+      entrypointDestination.writeAsStringSync('$ignoreComment$entrypointText');
+    }
+
+    // Drop the pre-split single-file example if one is still around.
+    final staleMain = File(
+      p.join(generatedPackage.path, 'example', 'main.dart'),
+    );
+    if (staleMain.existsSync()) staleMain.deleteSync();
+
+    return [stackDestination, entrypointDestination];
   }
 
   void _copyAssets(Directory source, Directory generatedPackage) {

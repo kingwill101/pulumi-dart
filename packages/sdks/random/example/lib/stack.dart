@@ -1,0 +1,24 @@
+import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'package:pulumi_random/index.dart' as pulumi_random_index;
+
+class RandomStack extends pulumi.Stack {
+  late final List<pulumi.OutputProperty> _outputProperties;
+
+  RandomStack() {
+    final pet = pulumi_random_index.RandomPet(
+      'pet',
+      args: .new(length: .input(2)),
+    );
+
+    _outputProperties = [
+      pulumi.OutputProperty(
+        'petName',
+        pulumi.output(pet.id).apply<Object?>((value) => value),
+      ),
+    ];
+  }
+
+  @override
+  List<pulumi.OutputProperty> getOutputProperties() => _outputProperties;
+}

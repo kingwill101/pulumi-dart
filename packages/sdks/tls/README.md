@@ -53,10 +53,6 @@ class TlsStack extends pulumi.Stack {
   @override
   List<pulumi.OutputProperty> getOutputProperties() => _outputProperties;
 }
-
-Future<void> main() async {
-  await pulumi.Deployment.runOrThrow(() => TlsStack());
-}
 ~~~
 <!-- example:end -->
 

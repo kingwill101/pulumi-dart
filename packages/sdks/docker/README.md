@@ -42,9 +42,9 @@ class DockerStack extends pulumi.Stack {
         skipPush: .input(true),
         build: .input(
           pulumi_docker_index.DockerBuild(
-            dockerfile: ('Dockerfile').input(),
-            context: ('.').input(),
-            platform: ('linux/amd64').input(),
+            dockerfile: .input('Dockerfile'),
+            context: .input('.'),
+            platform: .input('linux/amd64'),
           ),
         ),
       ),
@@ -60,10 +60,6 @@ class DockerStack extends pulumi.Stack {
 
   @override
   List<pulumi.OutputProperty> getOutputProperties() => _outputProperties;
-}
-
-Future<void> main() async {
-  await pulumi.Deployment.runOrThrow(() => DockerStack());
 }
 ~~~
 <!-- example:end -->

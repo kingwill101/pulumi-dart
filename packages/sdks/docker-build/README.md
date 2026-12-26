@@ -42,10 +42,10 @@ class DockerBuildStack extends pulumi.Stack {
         load: .input(true),
         push: .input(false),
         context: .input(
-          pulumi_docker_build_index.BuildContext(location: ('.').input()),
+          pulumi_docker_build_index.BuildContext(location: .input('.')),
         ),
         dockerfile: .input(
-          pulumi_docker_build_index.Dockerfile(inline: ('FROM alpine').input()),
+          pulumi_docker_build_index.Dockerfile(inline: .input('FROM alpine')),
         ),
       ),
     );
@@ -60,10 +60,6 @@ class DockerBuildStack extends pulumi.Stack {
 
   @override
   List<pulumi.OutputProperty> getOutputProperties() => _outputProperties;
-}
-
-Future<void> main() async {
-  await pulumi.Deployment.runOrThrow(() => DockerBuildStack());
 }
 ~~~
 <!-- example:end -->
