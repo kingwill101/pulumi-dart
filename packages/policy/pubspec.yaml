@@ -1,6 +1,6 @@
 name: pulumi_policy
 description: Pulumi Policy SDK for Dart policy packs.
-version: 1.0.0
+version: 1.0.1
 resolution: workspace
 license: Apache-2.0
 homepage: https://www.pulumi.com

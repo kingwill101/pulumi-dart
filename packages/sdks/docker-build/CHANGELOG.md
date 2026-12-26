@@ -2,6 +2,11 @@
 
 All notable changes to this package will be documented in this file.
 
+## 0.0.23+2
+
+- Split the example into `example/bin/main.dart` and `example/lib/stack.dart`.
+- Update the Pulumi entry point and README to match the new layout.
+
 ## 0.0.23+1
 
 - Regenerate the Dart SDK from upstream provider schema.

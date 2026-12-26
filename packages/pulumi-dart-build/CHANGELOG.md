@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Include the `pulumi-dart-build-local-builds` agent skill and document how to install it.
+
 ## 0.1.1
 
 - Resolve `workingDirectory` against the Pulumi project root via

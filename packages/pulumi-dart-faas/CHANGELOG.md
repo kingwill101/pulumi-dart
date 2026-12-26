@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Include the `pulumi-dart-faas-functions` agent skill and document how to install it.
+- Update the Cloud Run binary upload example dependency.
+
 ## 0.2.0
 
 - **Breaking:** removed `DartBuildArchive`, `DartBuildArchiveArgs`, and the

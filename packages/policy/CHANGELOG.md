@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Include the `pulumi-policy-packs` agent skill and document how to install it.
+
 ## 1.0.0
 
 - Initial manual Dart package scaffold for `pulumi_policy`.

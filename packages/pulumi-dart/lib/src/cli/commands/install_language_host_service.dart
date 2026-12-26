@@ -4,7 +4,7 @@ import 'dart:io';
 const defaultPulumiDartRepo = 'kingwill101/pulumi-dart';
 // Keep this aligned with the package release tag so installed CLIs bootstrap
 // from immutable source rather than a moving repository branch.
-const defaultPulumiDartRef = 'pulumi-v3.3.0';
+const defaultPulumiDartRef = 'pulumi-v3.3.1';
 
 /// Runs [action] under a labelled progress task, when the caller provides one.
 typedef TaskRunner = Future<void> Function(

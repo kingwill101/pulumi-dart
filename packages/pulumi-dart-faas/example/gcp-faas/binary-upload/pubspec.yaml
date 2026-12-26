@@ -9,8 +9,8 @@ environment:
 
 dependencies:
   pulumi: ^3.0.0
-  pulumi_dart_build: 0.1.1
-  pulumi_dart_faas: 0.2.0
+  pulumi_dart_build: 0.1.2
+  pulumi_dart_faas: 0.2.1
 
 dev_dependencies:
   lints: ^6.1.0

@@ -1,3 +1,8 @@
+## 3.3.1
+
+- Include the `pulumi-stacks` agent skill and document how to install it.
+- Expand the template quickstart and provider directory.
+
 ## 3.3.0
 
 - Add `projectPath()` for resolving filesystem paths (archive outputs,
