@@ -61,18 +61,10 @@ packages:
     dependency: transitive
     description:
       name: artisanal
-      sha256: "1b3377825650dd2a47ce0bc971c5bc9f98d63d84060fc9040492d23de9e629b3"
+      sha256: "29a8b8d7f7b2c7dedb546c553e422fe43705353532761e2503acebf9a80d20f6"
       url: "https://pub.dev"
     source: hosted
-    version: "0.5.0"
-  artisanal_widgets:
-    dependency: transitive
-    description:
-      name: artisanal_widgets
-      sha256: e5fd2393b24d67118bacbce16231af5bf21da1690398bf976cd433822ba9fc07
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.3.0"
+    version: "0.6.2"
   async:
     dependency: transitive
     description:
@@ -145,14 +137,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "8.12.4"
-  chalkdart:
-    dependency: transitive
-    description:
-      name: chalkdart
-      sha256: "7dcf37e0b3d8dcec8c4ae0420d85aad9b3167d6a759601fd5b0f2b1958746581"
-      url: "https://pub.dev"
-    source: hosted
-    version: "3.1.0"
   characters:
     dependency: transitive
     description:
@@ -281,14 +265,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.1.3"
-  decimal:
-    dependency: transitive
-    description:
-      name: decimal
-      sha256: "2c3c8b74f2948066d3f42585477aec9cfc48fefd7a723a4d4274a6c71a5c0df7"
-      url: "https://pub.dev"
-    source: hosted
-    version: "3.2.6"
   email_validator:
     dependency: transitive
     description:
@@ -321,14 +297,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.1"
-  forge2d:
-    dependency: transitive
-    description:
-      name: forge2d
-      sha256: "0f63d177f2e137a5007b879fda4076d0b81de065fcd72056c6fc896c82758bb7"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.14.2+1"
   frontend_server_client:
     dependency: transitive
     description:
@@ -489,14 +457,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.11.0"
-  json_schema_builder:
-    dependency: transitive
-    description:
-      name: json_schema_builder
-      sha256: e46b1a2957590d2c811f47b22079710a273ebf9c8240a9e1440b759efb8ded5f
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.1.6"
   lints:
     dependency: transitive
     description:
@@ -549,10 +509,10 @@ packages:
     dependency: transitive
     description:
       name: mime
-      sha256: "41a20518f0cb1256669420fdba0cd90d21561e560ac240f26ef8322e45bb7ed6"
+      sha256: bd47de35f07e27267e69c8c8b22edf9473bfee170a60d60fcc93730c5144b7f6
       url: "https://pub.dev"
     source: hosted
-    version: "2.0.0"
+    version: "2.1.0"
   mockito:
     dependency: transitive
     description:
@@ -713,14 +673,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.1.7"
-  rational:
-    dependency: transitive
-    description:
-      name: rational
-      sha256: cb808fb6f1a839e6fc5f7d8cb3b0a10e1db48b3be102de73938c627f0b636336
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.2.3"
   shelf:
     dependency: transitive
     description:
@@ -877,10 +829,10 @@ packages:
     dependency: transitive
     description:
       name: ultraviolet
-      sha256: "934375edab49d44002af520627f860691813bcea256d74dc84e3c8a6254bca28"
+      sha256: ef930858978381311699391ef0f8be2f64db78a1b0e2432ea284f089385c0f24
       url: "https://pub.dev"
     source: hosted
-    version: "0.5.0"
+    version: "0.6.0"
   uuid:
     dependency: transitive
     description:

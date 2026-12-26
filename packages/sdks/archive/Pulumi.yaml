@@ -1,0 +1,3 @@
+name: dart-archive-example
+runtime: dart
+main: example/main.dart

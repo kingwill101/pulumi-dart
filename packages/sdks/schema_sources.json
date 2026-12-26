@@ -9,6 +9,13 @@
       "example_source_path": ""
     },
     {
+      "name": "archive",
+      "schema_url": "https://www.pulumi.com/registry/packages/archive/schema.json",
+      "local_schema_path": "packages/sdks/schemas/archive.schema.json",
+      "package_pubspec_path": "packages/sdks/archive/pubspec.yaml",
+      "example_source_path": ""
+    },
+    {
       "name": "aws",
       "schema_url": "https://www.pulumi.com/registry/packages/aws/schema.json",
       "local_schema_path": "packages/sdks/schemas/aws.schema.json",

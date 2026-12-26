@@ -1,0 +1,5 @@
+{
+  "resource": true,
+  "name": "archive",
+  "server": "github://api.github.com/pulumi/pulumi-archive"
+}
