@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi simple-invoke-with-scalar-return provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/simple-invoke-with-scalar-return/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_simple_invoke_with_scalar_return/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/simple-invoke-with-scalar-return/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/simple-invoke-with-scalar-return/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_simple_invoke_with_scalar_return/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/simple-invoke-with-scalar-return/)
 
 ## Installation
 

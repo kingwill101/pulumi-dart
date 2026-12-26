@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi multi-argument-invoke provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/multi-argument-invoke/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_multi_argument_invoke/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/multi-argument-invoke/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/multi-argument-invoke/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_multi_argument_invoke/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/multi-argument-invoke/)
 
 ## Installation
 

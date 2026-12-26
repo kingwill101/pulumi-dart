@@ -18,11 +18,12 @@ func defaultGeneratedExtraFiles(
 			os.Getenv("PULUMI_DART_SDK_GIT_URL"),
 			os.Getenv("PULUMI_DART_SDK_GIT_REF"),
 		),
-		"CHANGELOG.md":          codegen.GeneratedPackageChangelog(packageVersion),
-		"analysis_options.yaml": codegen.GeneratedPackageAnalysisOptions(),
-		"example/main.dart":     codegen.GeneratedPackageExampleMain(packageName),
-		"Pulumi.yaml":           codegen.GeneratedPackageProject(packageName),
-		"pulumi-plugin.json":    codegen.GeneratedPulumiPluginJSON(spec),
+		"CHANGELOG.md":           codegen.GeneratedPackageChangelog(packageVersion),
+		"analysis_options.yaml":  codegen.GeneratedPackageAnalysisOptions(),
+		"example/lib/stack.dart": codegen.GeneratedPackageExampleStack(packageName),
+		"example/bin/main.dart":  codegen.GeneratedPackageExampleEntrypoint(packageName),
+		"Pulumi.yaml":            codegen.GeneratedPackageProject(packageName),
+		"pulumi-plugin.json":     codegen.GeneratedPulumiPluginJSON(spec),
 	}
 	if license := codegen.GeneratedPackageLicense(spec.License); len(license) > 0 {
 		files["LICENSE"] = license

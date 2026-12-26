@@ -4,7 +4,7 @@
 
 Dart SDK for the Pulumi myext provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/myext/example/main.dart)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/myext/example/lib/stack.dart)
 
 ## Installation
 

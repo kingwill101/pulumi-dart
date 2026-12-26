@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi names provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/names/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_names/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/names/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/names/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_names/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/names/)
 
 ## Installation
 

@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi call provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/call/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_call/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/call/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/call/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_call/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/call/)
 
 ## Installation
 

@@ -1,0 +1,17 @@
+import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'package:pulumi_simple/index.dart' as pulumi_simple_index;
+
+class GeneratedStack extends pulumi.Stack {
+  late final List<pulumi.OutputProperty> _outputProperties;
+
+  GeneratedStack() {
+    final res = pulumi_simple_index.ResourceType('res', args: .new(value: .input(false), ));
+
+    _outputProperties = [
+    ];
+  }
+
+  @override
+  List<pulumi.OutputProperty> getOutputProperties() => _outputProperties;
+}

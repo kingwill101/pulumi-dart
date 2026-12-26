@@ -6,7 +6,11 @@ import (
 	"strings"
 )
 
-func renderDartProgram(program dartProgram) []byte {
+// renderDartStackLibrary renders the generated stack code for
+// `lib/stack.dart`: imports, component definitions, and the GeneratedStack
+// class. It deliberately has no `main()`; the executable entrypoint lives
+// in `bin/main.dart` (see renderDartProgramEntrypoint).
+func renderDartStackLibrary(program dartProgram) []byte {
 	var body strings.Builder
 	body.WriteString("import 'package:pulumi/pulumi.dart' as pulumi;\n\n")
 	imports := map[string]dartProgramResource{}
@@ -98,16 +102,6 @@ func renderDartProgram(program dartProgram) []byte {
 	body.WriteString("  }\n\n")
 	body.WriteString("  @override\n")
 	body.WriteString("  List<pulumi.OutputProperty> getOutputProperties() => _outputProperties;\n")
-	body.WriteString("}\n\n")
-	body.WriteString("Future<void> main() async {\n")
-	if program.NeedsAsyncInitialization {
-		body.WriteString("  await pulumi.Deployment.runOrThrow(() async {\n")
-		body.WriteString("    final stack = GeneratedStack();\n")
-		body.WriteString("    await stack.initialize();\n")
-		body.WriteString("  });\n")
-	} else {
-		body.WriteString("  await pulumi.Deployment.runOrThrow(() => GeneratedStack());\n")
-	}
 	body.WriteString("}\n")
 	return []byte(body.String())
 }

@@ -1,0 +1,18 @@
+import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'package:pulumi_simple/index.dart' as pulumi_simple_index;
+
+class GeneratedStack extends pulumi.Stack {
+  late final List<pulumi.OutputProperty> _outputProperties;
+
+  GeneratedStack() {
+    final noDependsOn = pulumi_simple_index.ResourceType('noDependsOn', args: .new(value: .input(true), ));
+    final withDependsOn = pulumi_simple_index.ResourceType('withDependsOn', args: .new(value: .input(false), ), options: .new(dependsOn: [noDependsOn], ));
+
+    _outputProperties = [
+    ];
+  }
+
+  @override
+  List<pulumi.OutputProperty> getOutputProperties() => _outputProperties;
+}

@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi config-enum provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/config-enum/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_config_enum/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/config-enum/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/config-enum/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_config_enum/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/config-enum/)
 
 ## Installation
 

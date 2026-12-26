@@ -15,7 +15,7 @@ import (
 	pulumirpc "github.com/pulumi/pulumi/sdk/v3/proto/go"
 )
 
-func TestGenerateProgramProducesMainDart(t *testing.T) {
+func TestGenerateProgramProducesStackAndEntrypoint(t *testing.T) {
 	t.Parallel()
 
 	host := &dartLanguageHost{}
@@ -26,9 +26,13 @@ func TestGenerateProgramProducesMainDart(t *testing.T) {
 	})
 	require.NoError(t, err)
 	require.NotNil(t, resp)
-	require.Contains(t, resp.Source, "main.dart")
-	assert.Contains(t, string(resp.Source["main.dart"]), "Deployment.run")
-	assert.Contains(t, string(resp.Source["main.dart"]), "main.pp")
+	require.Contains(t, resp.Source, "lib/stack.dart")
+	require.Contains(t, resp.Source, "bin/main.dart")
+	assert.Contains(t, string(resp.Source["lib/stack.dart"]), "class GeneratedStack")
+	assert.Contains(t, string(resp.Source["lib/stack.dart"]), "main.pp")
+	assert.NotContains(t, string(resp.Source["lib/stack.dart"]), "Future<void> main()")
+	assert.Contains(t, string(resp.Source["bin/main.dart"]), "import '../lib/stack.dart';")
+	assert.Contains(t, string(resp.Source["bin/main.dart"]), "Deployment.run")
 }
 
 func TestGenerateProgramRequiresRequest(t *testing.T) {
@@ -64,9 +68,18 @@ func TestGenerateProjectWritesProjectScaffold(t *testing.T) {
 	assert.Contains(t, string(pubspecData), "pulumi:")
 	assert.Contains(t, string(pubspecData), "path: "+filepath.ToSlash(localPulumi))
 
-	programData, err := os.ReadFile(filepath.Join(targetDir, "bin", "example_project.dart"))
+	stackData, err := os.ReadFile(filepath.Join(targetDir, "lib", "stack.dart"))
 	require.NoError(t, err)
-	assert.Contains(t, string(programData), "GeneratedStack")
+	assert.Contains(t, string(stackData), "GeneratedStack")
+	assert.NotContains(t, string(stackData), "Future<void> main()")
+
+	entrypointData, err := os.ReadFile(filepath.Join(targetDir, "bin", "main.dart"))
+	require.NoError(t, err)
+	assert.Contains(t, string(entrypointData), "import '../lib/stack.dart';")
+	assert.Contains(t, string(entrypointData), "Deployment.run")
+
+	_, err = os.Stat(filepath.Join(targetDir, "bin", "example_project.dart"))
+	assert.True(t, os.IsNotExist(err))
 
 	pulumiProjectData, err := os.ReadFile(filepath.Join(targetDir, "Pulumi.yaml"))
 	require.NoError(t, err)

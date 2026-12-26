@@ -75,8 +75,8 @@ func TestReadmeLinksToPackageAndEmbedsStack(t *testing.T) {
 	}
 	readme := render()
 	require.Contains(t, readme, "https://pub.dev/packages/pulumi_sample_name)")
-	require.Contains(t, readme, "/blob/master/packages/sdks/sample-name/example/main.dart")
-	require.Contains(t, readme, strings.TrimSpace(string(generatedPackageExampleMain("pulumi_sample_name"))))
+	require.Contains(t, readme, "/blob/master/packages/sdks/sample-name/example/lib/stack.dart")
+	require.Contains(t, readme, strings.TrimSpace(string(generatedPackageExampleStack("pulumi_sample_name"))))
 	require.NotContains(t, readme, "%!")
 	spec.Parameterization = &schemair.Parameterization{}
 	require.NotContains(t, render(), "pub.dev/packages/pulumi_sample_name")

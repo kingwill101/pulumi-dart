@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi discriminated-union-many provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/discriminated-union-many/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_discriminated_union_many/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/discriminated-union-many/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/discriminated-union-many/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_discriminated_union_many/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/discriminated-union-many/)
 
 ## Installation
 

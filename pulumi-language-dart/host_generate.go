@@ -92,14 +92,20 @@ func (host *dartLanguageHost) GenerateProject(
 		return nil, fmt.Errorf("failed to write generated pubspec.yaml: %w", err)
 	}
 
+	libDir := filepath.Join(programDirectory, "lib")
+	if err := os.MkdirAll(libDir, 0o700); err != nil {
+		return nil, fmt.Errorf("failed to create generated lib directory: %w", err)
+	}
+	if err := os.WriteFile(filepath.Join(libDir, "stack.dart"), generatedProgram.stack, 0o600); err != nil {
+		return nil, fmt.Errorf("failed to write generated stack file: %w", err)
+	}
+
 	binDir := filepath.Join(programDirectory, "bin")
 	if err := os.MkdirAll(binDir, 0o700); err != nil {
 		return nil, fmt.Errorf("failed to create generated bin directory: %w", err)
 	}
-
-	programFile := filepath.Join(binDir, projectName+".dart")
-	if err := os.WriteFile(programFile, generatedProgram.source, 0o600); err != nil {
-		return nil, fmt.Errorf("failed to write generated program file: %w", err)
+	if err := os.WriteFile(filepath.Join(binDir, "main.dart"), generatedProgram.entrypoint, 0o600); err != nil {
+		return nil, fmt.Errorf("failed to write generated entrypoint file: %w", err)
 	}
 
 	return &pulumirpc.GenerateProjectResponse{Diagnostics: generatedProgram.diagnostics}, nil

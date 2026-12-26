@@ -12,8 +12,11 @@ func ApplyPackageMetadataToPubspec(pubspec *PubSpec, spec *PackageSchema) {
 func SafeOutputPath(rootDir, relativePath string) (string, error) {
 	return safeOutputPath(rootDir, relativePath)
 }
-func GeneratedPackageExampleMain(packageName string) []byte {
-	return generatedPackageExampleMain(packageName)
+func GeneratedPackageExampleStack(packageName string) []byte {
+	return generatedPackageExampleStack(packageName)
+}
+func GeneratedPackageExampleEntrypoint(packageName string) []byte {
+	return generatedPackageExampleEntrypoint(packageName)
 }
 func GeneratedPackageProject(packageName string) []byte {
 	return generatedPackageProject(packageName)

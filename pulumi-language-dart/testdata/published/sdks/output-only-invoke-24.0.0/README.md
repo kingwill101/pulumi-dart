@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi output-only-invoke provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/output-only-invoke/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_output_only_invoke/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/output-only-invoke/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/output-only-invoke/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_output_only_invoke/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/output-only-invoke/)
 
 ## Installation
 

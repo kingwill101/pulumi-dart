@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi any-handled provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/any-handled/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_any_handled/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/any-handled/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/any-handled/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_any_handled/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/any-handled/)
 
 ## Installation
 

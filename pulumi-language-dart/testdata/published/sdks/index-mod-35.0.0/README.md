@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi index-mod provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/index-mod/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_index_mod/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/index-mod/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/index-mod/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_index_mod/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/index-mod/)
 
 ## Installation
 

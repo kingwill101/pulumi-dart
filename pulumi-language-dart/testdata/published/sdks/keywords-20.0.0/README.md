@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi keywords provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/keywords/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_keywords/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/keywords/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/keywords/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_keywords/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/keywords/)
 
 ## Installation
 

@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi fail_on_create provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/fail_on_create/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_fail_on_create/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/fail_on_create/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/fail_on_create/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_fail_on_create/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/fail_on_create/)
 
 ## Installation
 

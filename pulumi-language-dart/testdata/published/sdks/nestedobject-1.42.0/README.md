@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi nestedobject provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/nestedobject/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_nestedobject/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/nestedobject/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/nestedobject/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_nestedobject/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/nestedobject/)
 
 ## Installation
 

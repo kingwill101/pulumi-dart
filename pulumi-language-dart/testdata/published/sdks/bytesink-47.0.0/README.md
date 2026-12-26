@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi bytesink provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/bytesink/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_bytesink/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/bytesink/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/bytesink/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_bytesink/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/bytesink/)
 
 ## Installation
 

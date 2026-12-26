@@ -1,0 +1,22 @@
+import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'package:pulumi_output/index.dart' as pulumi_output_index;
+import 'package:pulumi_simple/index.dart' as pulumi_simple_index;
+
+class GeneratedStack extends pulumi.Stack {
+  late final List<pulumi.OutputProperty> _outputProperties;
+
+  GeneratedStack() {
+    final replacementTrigger = pulumi_simple_index.ResourceType('replacementTrigger', args: .new(value: .input(true), ), options: .new(replacementTrigger: 'test', ));
+    final unknown = pulumi_output_index.ResourceType('unknown', args: .new(value: .input((1).toDouble()), ));
+    final unknownReplacementTrigger = pulumi_simple_index.ResourceType('unknownReplacementTrigger', args: .new(value: .input(true), ), options: .new(replacementTrigger: 'hellohello', ));
+    final notReplacementTrigger = pulumi_simple_index.ResourceType('notReplacementTrigger', args: .new(value: .input(true), ));
+    final secretReplacementTrigger = pulumi_simple_index.ResourceType('secretReplacementTrigger', args: .new(value: .input(true), ), options: .new(replacementTrigger: pulumi.secret([1, 2, 3]), ));
+
+    _outputProperties = [
+    ];
+  }
+
+  @override
+  List<pulumi.OutputProperty> getOutputProperties() => _outputProperties;
+}

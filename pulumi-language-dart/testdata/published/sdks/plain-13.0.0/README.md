@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi plain provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/plain/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_plain/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/plain/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/plain/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_plain/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/plain/)
 
 ## Installation
 

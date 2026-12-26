@@ -17,7 +17,9 @@ func (host *dartLanguageHost) GenerateProgram(
 		return nil, status.Error(codes.InvalidArgument, "request is required")
 	}
 
+	stack, entrypoint := codegen.GeneratedProgramStubFiles(req.GetSource())
 	return &pulumirpc.GenerateProgramResponse{Source: map[string][]byte{
-		"main.dart": codegen.GeneratedProgramStub(req.GetSource()),
+		"lib/stack.dart": stack,
+		"bin/main.dart":  entrypoint,
 	}}, nil
 }

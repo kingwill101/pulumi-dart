@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi extenumref provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/extenumref/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_extenumref/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/extenumref/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/extenumref/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_extenumref/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/extenumref/)
 
 ## Installation
 

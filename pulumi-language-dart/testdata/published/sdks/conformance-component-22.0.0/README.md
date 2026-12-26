@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi conformance-component provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/conformance-component/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_conformance_component/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/conformance-component/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/conformance-component/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_conformance_component/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/conformance-component/)
 
 ## Installation
 

@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi config-grpc provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/config-grpc/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_config_grpc/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/config-grpc/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/config-grpc/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_config_grpc/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/config-grpc/)
 
 ## Installation
 

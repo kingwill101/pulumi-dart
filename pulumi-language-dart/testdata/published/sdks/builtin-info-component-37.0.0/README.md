@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi builtin-info-component provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/builtin-info-component/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_builtin_info_component/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/builtin-info-component/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/builtin-info-component/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_builtin_info_component/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/builtin-info-component/)
 
 ## Installation
 

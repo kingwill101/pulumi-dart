@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi simple-invoke provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/simple-invoke/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_simple_invoke/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/simple-invoke/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/simple-invoke/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_simple_invoke/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/simple-invoke/)
 
 ## Installation
 

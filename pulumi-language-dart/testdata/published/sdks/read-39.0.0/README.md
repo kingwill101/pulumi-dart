@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi read provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/read/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_read/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/read/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/read/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_read/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/read/)
 
 ## Installation
 

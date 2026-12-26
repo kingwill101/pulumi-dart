@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi camelNames provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/camelNames/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_camelnames/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/camelNames/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/camelNames/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_camelnames/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/camelNames/)
 
 ## Installation
 

@@ -44,9 +44,11 @@ func generatedSDKPackageVersion(upstreamVersion, override, suffix string) string
 	return baseVersion
 }
 
-// generatedProgramStub returns a minimal Dart stack scaffold that annotates
-// source provenance from the provided PCL source map.
-func generatedProgramStub(pclSource map[string]string) []byte {
+// generatedProgramStubFiles returns a minimal Dart stack scaffold split as
+// the generated project layout expects: the stack library (`lib/stack.dart`,
+// no `main()`) and the `bin/main.dart` entrypoint shim. The scaffold
+// annotates source provenance from the provided PCL source map.
+func generatedProgramStubFiles(pclSource map[string]string) ([]byte, []byte) {
 	var sourceFiles []string
 	for filename := range pclSource {
 		sourceFiles = append(sourceFiles, filename)
@@ -60,7 +62,7 @@ func generatedProgramStub(pclSource map[string]string) []byte {
 		sourceList = "(no source files provided)"
 	}
 
-	return []byte(fmt.Sprintf(`import 'package:pulumi/pulumi.dart' as pulumi;
+	stack := []byte(fmt.Sprintf(`import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GeneratedStack extends pulumi.Stack {
   GeneratedStack() {
@@ -68,9 +70,14 @@ class GeneratedStack extends pulumi.Stack {
     // Replace this scaffold with generated resource definitions.
   }
 }
+`, sourceList))
+	entrypoint := []byte(`import 'package:pulumi/pulumi.dart' as pulumi;
+
+import '../lib/stack.dart';
 
 Future<void> main() async {
   await pulumi.Deployment.runOrThrow(() => GeneratedStack());
 }
-`, sourceList))
+`)
+	return stack, entrypoint
 }

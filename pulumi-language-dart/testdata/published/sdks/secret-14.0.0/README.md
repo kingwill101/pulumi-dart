@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi secret provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/secret/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_secret/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/secret/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/secret/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_secret/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/secret/)
 
 ## Installation
 

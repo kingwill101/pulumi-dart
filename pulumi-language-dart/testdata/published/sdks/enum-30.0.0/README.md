@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi enum provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/enum/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_enum/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/enum/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/enum/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_enum/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/enum/)
 
 ## Installation
 

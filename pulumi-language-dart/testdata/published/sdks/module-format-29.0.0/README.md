@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi module-format provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/module-format/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_module_format/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/module-format/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/module-format/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_module_format/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/module-format/)
 
 ## Installation
 

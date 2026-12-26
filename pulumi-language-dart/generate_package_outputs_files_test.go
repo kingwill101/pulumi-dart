@@ -262,14 +262,20 @@ func TestGeneratePackageWritesDefaultScaffoldingFiles(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, "include: package:lints/recommended.yaml\n", string(analysisOptions))
 
-	exampleMain, err := os.ReadFile(filepath.Join(targetDir, "example", "main.dart"))
+	exampleStack, err := os.ReadFile(filepath.Join(targetDir, "example", "lib", "stack.dart"))
 	require.NoError(t, err)
-	assert.Contains(t, string(exampleMain), "class SampleStack extends pulumi.Stack")
-	assert.Contains(t, string(exampleMain), "provider.ProviderProvider('example')")
+	assert.Contains(t, string(exampleStack), "class SampleStack extends pulumi.Stack")
+	assert.Contains(t, string(exampleStack), "provider.ProviderProvider('example')")
+	assert.NotContains(t, string(exampleStack), "Future<void> main()")
+
+	exampleEntrypoint, err := os.ReadFile(filepath.Join(targetDir, "example", "bin", "main.dart"))
+	require.NoError(t, err)
+	assert.Contains(t, string(exampleEntrypoint), "import '../lib/stack.dart';")
+	assert.Contains(t, string(exampleEntrypoint), "Deployment.runOrThrow(() => SampleStack())")
 
 	project, err := os.ReadFile(filepath.Join(targetDir, "Pulumi.yaml"))
 	require.NoError(t, err)
-	assert.Equal(t, "name: dart-sample-example\nruntime: dart\nmain: example/main.dart\n", string(project))
+	assert.Equal(t, "name: dart-sample-example\nruntime: dart\nmain: example/bin/main.dart\n", string(project))
 
 	pubspec, err := os.ReadFile(filepath.Join(targetDir, "pubspec.yaml"))
 	require.NoError(t, err)
@@ -282,12 +288,12 @@ func TestGeneratePackagePreservesExistingScaffoldingFiles(t *testing.T) {
 
 	host := &dartLanguageHost{}
 	targetDir := t.TempDir()
-	require.NoError(t, os.MkdirAll(filepath.Join(targetDir, "example"), 0o700))
+	require.NoError(t, os.MkdirAll(filepath.Join(targetDir, "example", "lib"), 0o700))
 	require.NoError(t, os.WriteFile(filepath.Join(targetDir, "README.md"), []byte("existing readme\n"), 0o600))
 	require.NoError(t, os.WriteFile(filepath.Join(targetDir, "CHANGELOG.md"), []byte("existing changelog\n"), 0o600))
 	require.NoError(t, os.WriteFile(filepath.Join(targetDir, "LICENSE"), []byte("stale license\n"), 0o600))
 	require.NoError(t, os.WriteFile(filepath.Join(targetDir, "analysis_options.yaml"), []byte("existing analysis\n"), 0o600))
-	require.NoError(t, os.WriteFile(filepath.Join(targetDir, "example", "main.dart"), []byte("existing example\n"), 0o600))
+	require.NoError(t, os.WriteFile(filepath.Join(targetDir, "example", "lib", "stack.dart"), []byte("existing example\n"), 0o600))
 
 	schema := `{
 		"name": "sample",
@@ -317,9 +323,9 @@ func TestGeneratePackagePreservesExistingScaffoldingFiles(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, "existing analysis\n", string(analysisOptions))
 
-	exampleMain, err := os.ReadFile(filepath.Join(targetDir, "example", "main.dart"))
+	exampleStack, err := os.ReadFile(filepath.Join(targetDir, "example", "lib", "stack.dart"))
 	require.NoError(t, err)
-	assert.Equal(t, "existing example\n", string(exampleMain))
+	assert.Equal(t, "existing example\n", string(exampleStack))
 }
 
 func TestGeneratedPackageAnalysisOptionsUsesRecommendedLints(t *testing.T) {

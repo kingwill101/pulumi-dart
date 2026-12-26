@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi component provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/component/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_component/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/component/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/component/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_component/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/component/)
 
 ## Installation
 

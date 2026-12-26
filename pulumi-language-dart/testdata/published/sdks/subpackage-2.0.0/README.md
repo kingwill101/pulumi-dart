@@ -4,7 +4,7 @@
 
 Dart SDK for the Pulumi subpackage provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/subpackage/example/main.dart)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/subpackage/example/lib/stack.dart)
 
 ## Installation
 

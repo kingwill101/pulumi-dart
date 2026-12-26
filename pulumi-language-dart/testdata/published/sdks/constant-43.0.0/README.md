@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi constant provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/constant/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_constant/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/constant/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/constant/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_constant/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/constant/)
 
 ## Installation
 

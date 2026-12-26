@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi alpha provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/alpha/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_alpha/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/alpha/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/alpha/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_alpha/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/alpha/)
 
 ## Installation
 

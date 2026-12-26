@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi optional-primitive-ref provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/optional-primitive-ref/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_optional_primitive_ref/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/optional-primitive-ref/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/optional-primitive-ref/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_optional_primitive_ref/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/optional-primitive-ref/)
 
 ## Installation
 

@@ -12,6 +12,21 @@ import (
 	"github.com/zclconf/go-cty/cty"
 )
 
+func TestRenderDartProgramSplitsStackAndEntrypoint(t *testing.T) {
+	t.Parallel()
+
+	stack := string(renderDartStackLibrary(dartProgram{}))
+	assert.Contains(t, stack, "class GeneratedStack extends pulumi.Stack")
+	assert.NotContains(t, stack, "Future<void> main()")
+
+	syncEntrypoint := string(renderDartProgramEntrypoint(dartProgram{}))
+	assert.Contains(t, syncEntrypoint, "import '../lib/stack.dart';")
+	assert.Contains(t, syncEntrypoint, "await pulumi.Deployment.runOrThrow(() => GeneratedStack());")
+
+	asyncEntrypoint := string(renderDartProgramEntrypoint(dartProgram{NeedsAsyncInitialization: true}))
+	assert.Contains(t, asyncEntrypoint, "await stack.initialize();")
+}
+
 func TestGenerateDartProgramBooleanOutput(t *testing.T) {
 	t.Parallel()
 

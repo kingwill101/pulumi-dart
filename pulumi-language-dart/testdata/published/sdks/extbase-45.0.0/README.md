@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi extbase provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/extbase/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_extbase/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/extbase/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/extbase/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_extbase/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/extbase/)
 
 ## Installation
 

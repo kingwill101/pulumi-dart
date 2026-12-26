@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi nestedcollections provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/nestedcollections/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_nestedcollections/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/nestedcollections/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/nestedcollections/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_nestedcollections/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/nestedcollections/)
 
 ## Installation
 

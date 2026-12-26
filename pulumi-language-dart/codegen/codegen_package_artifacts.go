@@ -34,7 +34,9 @@ func generatedPulumiPluginJSON(spec *schemair.Package) []byte {
 	return append(contents, '\n')
 }
 
-func generatedPackageExampleMain(packageName string) []byte {
+// generatedPackageExampleStack returns the example's `lib/stack.dart`:
+// the stack class only, no `main()`.
+func generatedPackageExampleStack(packageName string) []byte {
 	stackName := generatedPackageStackName(packageName)
 	return []byte(fmt.Sprintf(`import 'package:pulumi/pulumi.dart' as pulumi;
 import 'package:%s/providers.dart' as provider;
@@ -48,11 +50,22 @@ class %s extends pulumi.Stack {
     registerOutputs({'providerUrn': configuredProvider.urn});
   }
 }
+`, packageName, stackName, stackName))
+}
+
+// generatedPackageExampleEntrypoint returns the example's `bin/main.dart`
+// shim that runs the stack from `lib/stack.dart`.
+func generatedPackageExampleEntrypoint(packageName string) []byte {
+	stackName := generatedPackageStackName(packageName)
+	return []byte(fmt.Sprintf(`// ignore_for_file: avoid_relative_lib_imports
+import 'package:pulumi/pulumi.dart' as pulumi;
+
+import '../lib/stack.dart';
 
 Future<void> main() async {
   await pulumi.Deployment.runOrThrow(() => %s());
 }
-`, packageName, stackName, stackName, stackName))
+`, stackName))
 }
 
 func generatedPackageStackName(packageName string) string {
@@ -70,7 +83,7 @@ func generatedPackageStackName(packageName string) string {
 func generatedPackageProject(packageName string) []byte {
 	name := strings.TrimPrefix(packageName, "pulumi_")
 	name = strings.ReplaceAll(name, "_", "-")
-	return []byte(fmt.Sprintf("name: dart-%s-example\nruntime: dart\nmain: example/main.dart\n", name))
+	return []byte(fmt.Sprintf("name: dart-%s-example\nruntime: dart\nmain: example/bin/main.dart\n", name))
 }
 
 func generatedPackageChangelog(version string) []byte {

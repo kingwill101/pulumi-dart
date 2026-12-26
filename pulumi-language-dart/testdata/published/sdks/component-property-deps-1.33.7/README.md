@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi component-property-deps provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/component-property-deps/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_component_property_deps/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/component-property-deps/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/component-property-deps/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_component_property_deps/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/component-property-deps/)
 
 ## Installation
 

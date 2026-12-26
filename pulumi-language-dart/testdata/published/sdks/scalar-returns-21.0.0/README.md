@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi scalar-returns provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/scalar-returns/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_scalar_returns/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/scalar-returns/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/scalar-returns/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_scalar_returns/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/scalar-returns/)
 
 ## Installation
 

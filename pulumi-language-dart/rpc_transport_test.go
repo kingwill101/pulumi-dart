@@ -120,8 +120,9 @@ func TestLanguageRuntimeGrpcGenerateProjectProgramPackageAndPack(t *testing.T) {
 	})
 	require.NoError(t, err)
 	require.NotNil(t, programResp)
-	require.Contains(t, programResp.Source, "main.dart")
-	assert.Contains(t, string(programResp.Source["main.dart"]), "Deployment.run")
+	require.Contains(t, programResp.Source, "lib/stack.dart")
+	require.Contains(t, programResp.Source, "bin/main.dart")
+	assert.Contains(t, string(programResp.Source["bin/main.dart"]), "Deployment.run")
 
 	projectDir := t.TempDir()
 	_, err = client.GenerateProject(context.Background(), &pulumirpc.GenerateProjectRequest{
@@ -134,7 +135,9 @@ func TestLanguageRuntimeGrpcGenerateProjectProgramPackageAndPack(t *testing.T) {
 	require.NoError(t, err)
 	_, err = os.Stat(filepath.Join(projectDir, "pubspec.yaml"))
 	require.NoError(t, err)
-	_, err = os.Stat(filepath.Join(projectDir, "bin", "rpc_project.dart"))
+	_, err = os.Stat(filepath.Join(projectDir, "lib", "stack.dart"))
+	require.NoError(t, err)
+	_, err = os.Stat(filepath.Join(projectDir, "bin", "main.dart"))
 	require.NoError(t, err)
 
 	packageDir := t.TempDir()

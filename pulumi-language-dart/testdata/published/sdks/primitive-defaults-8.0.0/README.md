@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi primitive-defaults provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/primitive-defaults/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_primitive_defaults/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/primitive-defaults/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/primitive-defaults/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_primitive_defaults/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/primitive-defaults/)
 
 ## Installation
 

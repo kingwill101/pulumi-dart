@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi output provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/output/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_output/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/output/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/output/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_output/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/output/)
 
 ## Installation
 

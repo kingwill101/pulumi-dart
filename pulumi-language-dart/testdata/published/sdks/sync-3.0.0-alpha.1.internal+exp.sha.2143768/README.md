@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi sync provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/sync/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_sync/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/sync/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/sync/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_sync/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/sync/)
 
 ## Installation
 

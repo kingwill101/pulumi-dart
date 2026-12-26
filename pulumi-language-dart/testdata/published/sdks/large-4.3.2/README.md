@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi large provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/large/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_large/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/large/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/large/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_large/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/large/)
 
 ## Installation
 

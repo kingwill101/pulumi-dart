@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi optionalprimitive provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/optionalprimitive/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_optionalprimitive/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/optionalprimitive/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/optionalprimitive/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_optionalprimitive/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/optionalprimitive/)
 
 ## Installation
 

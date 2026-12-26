@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi union provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/union/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_union/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/union/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/union/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_union/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/union/)
 
 ## Installation
 

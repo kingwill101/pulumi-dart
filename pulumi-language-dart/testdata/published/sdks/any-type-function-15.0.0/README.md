@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi any-type-function provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/any-type-function/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_any_type_function/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/any-type-function/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/any-type-function/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_any_type_function/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/any-type-function/)
 
 ## Installation
 

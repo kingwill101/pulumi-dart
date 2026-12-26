@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi namespaced provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/namespaced/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_a_namespace_namespaced/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/namespaced/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/namespaced/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_a_namespace_namespaced/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/namespaced/)
 
 ## Installation
 

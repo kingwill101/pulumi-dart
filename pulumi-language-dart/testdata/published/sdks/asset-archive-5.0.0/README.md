@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi asset-archive provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/asset-archive/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_asset_archive/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/asset-archive/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/asset-archive/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_asset_archive/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/asset-archive/)
 
 ## Installation
 

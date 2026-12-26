@@ -4,7 +4,7 @@
 
 Dart SDK for the Pulumi hipackage provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/hipackage/example/main.dart)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/hipackage/example/lib/stack.dart)
 
 ## Installation
 

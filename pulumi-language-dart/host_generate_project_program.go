@@ -13,7 +13,8 @@ import (
 )
 
 type generatedProjectProgram struct {
-	source      []byte
+	stack       []byte
+	entrypoint  []byte
 	packages    []string
 	diagnostics []*codegenrpc.Diagnostic
 	hasErrors   bool
@@ -21,7 +22,8 @@ type generatedProjectProgram struct {
 
 func generateProjectProgram(req *pulumirpc.GenerateProjectRequest) (generatedProjectProgram, error) {
 	if strings.TrimSpace(req.GetSourceDirectory()) == "" {
-		return generatedProjectProgram{source: codegen.GeneratedProgramStub(nil)}, nil
+		stack, entrypoint := codegen.GeneratedProgramStubFiles(nil)
+		return generatedProjectProgram{stack: stack, entrypoint: entrypoint}, nil
 	}
 
 	loader, err := schema.NewLoaderClient(req.GetLoaderTarget())
@@ -57,7 +59,8 @@ func generateProjectProgram(req *pulumirpc.GenerateProjectRequest) (generatedPro
 	if err != nil {
 		return generatedProjectProgram{}, fmt.Errorf("generate Dart program: %w", err)
 	}
-	result.source = artifact.Source
+	result.stack = artifact.Source
+	result.entrypoint = artifact.Entrypoint
 	result.packages = artifact.Packages
 	return result, nil
 }

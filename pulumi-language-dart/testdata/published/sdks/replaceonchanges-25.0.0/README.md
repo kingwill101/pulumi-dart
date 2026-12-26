@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi replaceonchanges provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/replaceonchanges/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_replaceonchanges/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/replaceonchanges/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/replaceonchanges/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_replaceonchanges/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/replaceonchanges/)
 
 ## Installation
 

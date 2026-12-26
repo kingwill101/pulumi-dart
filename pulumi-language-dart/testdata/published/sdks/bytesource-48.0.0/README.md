@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi bytesource provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/bytesource/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_bytesource/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/bytesource/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/bytesource/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_bytesource/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/bytesource/)
 
 ## Installation
 

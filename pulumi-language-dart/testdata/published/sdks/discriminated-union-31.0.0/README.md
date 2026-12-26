@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi discriminated-union provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/discriminated-union/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_discriminated_union/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/discriminated-union/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/discriminated-union/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_discriminated_union/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/discriminated-union/)
 
 ## Installation
 

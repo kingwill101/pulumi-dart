@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi flaky provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/flaky/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_flaky/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/flaky/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/flaky/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_flaky/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/flaky/)
 
 ## Installation
 

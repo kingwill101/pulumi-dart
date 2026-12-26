@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi reservednames provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/reservednames/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_reservednames/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/reservednames/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/reservednames/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_reservednames/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/reservednames/)
 
 ## Installation
 

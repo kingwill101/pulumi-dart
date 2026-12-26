@@ -22,7 +22,7 @@ func generatedPackageReadme(spec *schemair.Package, packageName, packagePath, gi
 	}
 	source := fmt.Sprintf("%s/tree/%s/packages/sdks/%s", strings.TrimSuffix(gitURL, ".git"), gitRef, packagePath)
 	badges := fmt.Sprintf("[![Dart source](https://img.shields.io/badge/Dart-source-0175C2)](%s)", source)
-	links := fmt.Sprintf("[Stack example](%s/example/main.dart)", strings.Replace(source, "/tree/", "/blob/", 1))
+	links := fmt.Sprintf("[Stack example](%s/example/lib/stack.dart)", strings.Replace(source, "/tree/", "/blob/", 1))
 	install := "Install this SDK [from Git](#use-the-sdk-from-git).\n\n"
 	if spec.Parameterization == nil {
 		badges = fmt.Sprintf("[![pub.dev](https://img.shields.io/pub/v/%s.svg)](https://pub.dev/packages/%s)\n", packageName, packageName) + badges
@@ -97,5 +97,5 @@ dependency_overrides:
       path: packages/pulumi-dart
       ref: %s
 ~~~
-`, packageName, badges, description, links, install, strings.TrimSpace(string(generatedPackageExampleMain(packageName))), packageName, gitURL, packagePath, gitRef, gitURL, gitRef))
+`, packageName, badges, description, links, install, strings.TrimSpace(string(generatedPackageExampleStack(packageName))), packageName, gitURL, packagePath, gitRef, gitURL, gitRef))
 }

@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi ref-ref provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/ref-ref/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_ref_ref/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/ref-ref/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/ref-ref/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_ref_ref/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/ref-ref/)
 
 ## Installation
 

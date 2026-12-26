@@ -5,7 +5,7 @@
 
 Dart SDK for the Pulumi configurer provider.
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/configurer/example/main.dart) · [Dart API](https://pub.dev/documentation/pulumi_configurer/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/configurer/)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/configurer/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_configurer/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/configurer/)
 
 ## Installation
 
