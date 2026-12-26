@@ -1,0 +1,7 @@
+name: dart_build_example_app
+description: Tiny Dart program built by the server-exe example.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ">=3.13.0 <4.0.0"

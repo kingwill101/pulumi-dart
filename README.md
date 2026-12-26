@@ -248,9 +248,12 @@ Maintained project templates are documented in
 Higher-level packages include:
 
 - [`pulumi_aws_app_platform`](packages/pulumi-aws-app-platform/README.md) for
-  containerized Dart services on AWS; and
+  containerized Dart services on AWS;
 - [`pulumi_dart_faas`](packages/pulumi-dart-faas/README.md) for AWS Lambda and
-  GCP Cloud Run deployment patterns.
+  GCP Cloud Run deployment patterns; and
+- [`pulumi_dart_build`](packages/pulumi-dart-build/README.md) for running
+  local Dart/Flutter builds (`dart compile`, `dart build cli`,
+  `flutter build web`/`bundle`) as Pulumi components.
 
 The core SDK also exposes:
 

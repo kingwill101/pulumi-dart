@@ -1,0 +1,6 @@
+name: dart-build-server-exe
+runtime:
+  name: dart
+  options:
+    resolution: workspace
+description: Local Dart executable build example for pulumi_dart_build.
