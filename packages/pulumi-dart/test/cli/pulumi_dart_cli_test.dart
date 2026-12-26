@@ -5,12 +5,49 @@ import 'package:test/test.dart';
 import 'package:yaml/yaml.dart';
 
 void main() {
-  group('runPulumiDartCli', () {
+  Future<int> runCli(
+    List<String> args, {
+    StringSink? out,
+    StringSink? err,
+  }) async {
+    final runner = createPulumiDartRunner(out: out, err: err);
+    return await runner.run(args) ?? 0;
+  }
+
+  Future<int> runInstall(
+    List<String> args, {
+    Map<String, String>? environment,
+    StringSink? out,
+    StringSink? err,
+    Future<Directory> Function(String prefix)? createTempDir,
+    Future<void> Function(String url, File file)? downloadFile,
+    Future<void> Function(String path)? makeExecutable,
+    Future<int> Function(String scriptPath, List<String> args)? runInstaller,
+  }) {
+    final installer = LanguageHostInstaller(
+      environment: environment,
+      createTempDir: createTempDir,
+      downloadFile: downloadFile,
+      makeExecutable: makeExecutable,
+      runInstaller: runInstaller,
+      log: (line) => (out ?? stdout).writeln(line),
+    );
+    final runner = createPulumiDartRunner(
+      installer: installer,
+      out: out,
+      err: err,
+    );
+    return runner
+        .run(['install-language-host', ...args])
+        .then((code) => code ?? 0);
+  }
+
+  group('runner', () {
     test('prints usage with no args', () async {
       final out = StringBuffer();
       final err = StringBuffer();
 
-      final exitCode = await runPulumiDartCli([], out: out, err: err);
+      final exitCode = await runCli([], out: out, err: err);
 
       expect(exitCode, 0);
       expect(out.toString(), contains('Pulumi Dart utility CLI'));
@@ -20,7 +57,7 @@ void main() {
     test('prints usage with help flag', () async {
       final out = StringBuffer();
 
-      final exitCode = await runPulumiDartCli(['--help'], out: out);
+      final exitCode = await runCli(['--help'], out: out);
 
       expect(exitCode, 0);
       expect(out.toString(), contains('Usage:'));
@@ -30,7 +67,7 @@ void main() {
       final out = StringBuffer();
       final err = StringBuffer();
 
-      final exitCode = await runPulumiDartCli(['unknown'], out: out, err: err);
+      final exitCode = await runCli(['unknown'], out: out, err: err);
 
       expect(exitCode, 2);
       expect(err.toString(), contains('Unknown command: unknown'));
@@ -38,37 +75,15 @@ void main() {
     });
   });
 
-  group('installLanguageHost', () {
-    test('rejects unsupported platforms', () async {
-      final out = StringBuffer();
-      final err = StringBuffer();
-
-      final exitCode = await installLanguageHost(
-        const [],
-        isLinux: false,
-        isMacOS: false,
-        out: out,
-        err: err,
-      );
-
-      expect(exitCode, 1);
-      expect(
-        err.toString(),
-        contains('currently supports Linux/macOS through bash installer'),
-      );
-      expect(out.toString(), isEmpty);
-    });
-
+  group('install-language-host command', () {
     test('uses defaults when no flags are provided', () async {
       final out = StringBuffer();
       late String capturedUrl;
       late String capturedScriptPath;
       late List<String> capturedArgs;
 
-      final exitCode = await installLanguageHost(
+      final exitCode = await runInstall(
         const [],
-        isLinux: true,
-        isMacOS: false,
         out: out,
         createTempDir: Directory.systemTemp.createTemp,
         downloadFile: (url, file) async {
@@ -102,11 +117,9 @@ void main() {
     test('applies installer ref environment override', () async {
       late String capturedUrl;
 
-      final exitCode = await installLanguageHost(
+      final exitCode = await runInstall(
         const [],
         environment: const {'PULUMI_DART_INSTALLER_REF': 'next'},
-        isLinux: true,
-        isMacOS: false,
         createTempDir: Directory.systemTemp.createTemp,
         downloadFile: (url, file) async {
           capturedUrl = url;
@@ -127,7 +140,7 @@ void main() {
       late String capturedUrl;
       late List<String> capturedArgs;
 
-      final exitCode = await installLanguageHost(
+      final exitCode = await runInstall(
         const [
           '--ref',
           'stable',
@@ -137,8 +150,6 @@ void main() {
           '/tmp/bin',
         ],
         environment: {'PULUMI_DART_RELEASE_REPO': 'example/pulumi-dart'},
-        isLinux: true,
-        isMacOS: false,
         createTempDir: Directory.systemTemp.createTemp,
         downloadFile: (url, file) async {
           capturedUrl = url;
@@ -169,11 +180,9 @@ void main() {
     test('flag repo overrides env repo', () async {
       late String capturedUrl;
 
-      final exitCode = await installLanguageHost(
+      final exitCode = await runInstall(
         const ['--repo', 'flag/repo'],
         environment: {'PULUMI_DART_RELEASE_REPO': 'env/repo'},
-        isLinux: true,
-        isMacOS: false,
         createTempDir: Directory.systemTemp.createTemp,
         downloadFile: (url, file) async {
           capturedUrl = url;
@@ -190,11 +199,29 @@ void main() {
       );
     });
 
+    test('parses --flag=value forms via the command parser', () async {
+      late List<String> capturedArgs;
+
+      final exitCode = await runInstall(
+        const ['--version=v3.0.0'],
+        createTempDir: Directory.systemTemp.createTemp,
+        downloadFile: (_, file) async {
+          await file.writeAsString('#!/usr/bin/env bash\n');
+        },
+        makeExecutable: (_) async {},
+        runInstaller: (_, args) async {
+          capturedArgs = args;
+          return 0;
+        },
+      );
+
+      expect(exitCode, 0);
+      expect(capturedArgs, containsAll(['--version', 'v3.0.0']));
+    });
+
     test('propagates installer exit code', () async {
-      final exitCode = await installLanguageHost(
+      final exitCode = await runInstall(
         const [],
-        isLinux: true,
-        isMacOS: false,
         createTempDir: Directory.systemTemp.createTemp,
         downloadFile: (_, file) async {
           await file.writeAsString('#!/usr/bin/env bash\n');
@@ -209,10 +236,8 @@ void main() {
     test('cleans up temp directory after running', () async {
       late Directory createdDir;
 
-      final exitCode = await installLanguageHost(
+      final exitCode = await runInstall(
         const [],
-        isLinux: true,
-        isMacOS: false,
         createTempDir: (prefix) async {
           createdDir = await Directory.systemTemp.createTemp(prefix);
           return createdDir;

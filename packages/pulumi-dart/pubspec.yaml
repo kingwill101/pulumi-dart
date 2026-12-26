@@ -17,6 +17,7 @@ environment:
 
 # Add regular dependencies here.
 dependencies:
+  artisanal: ^0.6.2
   characters: ^1.4.1
   crypto: ^3.0.7
   fixnum: ^1.1.1
