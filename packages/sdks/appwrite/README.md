@@ -5,7 +5,7 @@
 
 A Pulumi package for managing Appwrite resources
 
-[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/appwrite/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_appwrite/latest/) · [Pulumi Registry](https://www.pulumi.com/registry/packages/appwrite/) · [Upstream provider](https://github.com/kingwill101/pulumi-appwrite)
+[Stack example](https://github.com/kingwill101/pulumi-dart/blob/master/packages/sdks/appwrite/example/lib/stack.dart) · [Dart API](https://pub.dev/documentation/pulumi_appwrite/latest/) · [Upstream provider](https://github.com/kingwill101/pulumi-appwrite)
 
 ## Installation
 
@@ -102,6 +102,86 @@ class AppwriteStack extends pulumi.Stack {
 }
 ~~~
 <!-- example:end -->
+
+## Configuration
+
+The provider is configured through stack config. Set these values before
+previewing (the API key should be stored as a secret):
+
+~~~sh
+pulumi config set appwrite:endpoint https://cloud.appwrite.io/v1
+pulumi config set appwrite:organizationId <organization-id>
+pulumi config set --secret appwrite:apiKey <api-key>
+~~~
+
+Resources use the default provider built from this configuration. When a
+program needs a non-default instance (for example, a second Appwrite
+cloud), create an explicit provider and pass it via custom resource
+options:
+
+~~~dart
+import 'package:pulumi_appwrite/providers.dart' as appwrite_providers;
+
+final config = pulumi.Config('appwrite');
+final provider = appwrite_providers.ProviderProvider(
+  'appwrite',
+  args: appwrite_providers.ProviderArgs(
+    endpoint: config.require('endpoint').output(),
+    apiKey: config.require('apiKey').output(),
+    organizationId: config.require('organizationId').output(),
+  ),
+);
+// then: options: pulumi.CustomResourceOptions(provider: provider)
+~~~
+
+## Usage
+
+The example above is converter-generated; the same program written
+idiomatically passes outputs between resources directly:
+
+~~~dart
+import 'package:pulumi/pulumi.dart' as pulumi;
+import 'package:pulumi_appwrite/index.dart' as appwrite;
+
+class AppwriteStack extends pulumi.Stack {
+  AppwriteStack() {
+    final project = appwrite.Project(
+      'project',
+      args: .new(
+        projectId: .input('example-project'),
+        name: .input('Example Project'),
+        region: .input('fra'),
+      ),
+    );
+    final database = appwrite.Documentsdb(
+      'main',
+      args: .new(name: .input('main'), projectId: project.projectId),
+    );
+    final articles = appwrite.DocumentsdbCollection(
+      'articles',
+      args: .new(
+        databaseId: database.documentsdbId,
+        documentsdbCollectionId: .input('articles'),
+        name: .input('Articles'),
+        projectId: project.projectId,
+        documentSecurity: .input(true),
+      ),
+    );
+
+    registerOutputs({
+      'projectId': project.projectId,
+      'databaseId': database.documentsdbId,
+      'collectionId': articles.documentsdbCollectionId,
+    });
+  }
+}
+~~~
+
+Outputs from each resource feed the next resource's inputs, so Pulumi
+orders creation correctly and propagates IDs automatically. For complete
+programs covering every resource and data source, see the
+[Appwrite examples](https://github.com/kingwill101/pulumi-dart/tree/master/examples/appwrite)
+ported in this repository.
 
 ## Preview the stack
 

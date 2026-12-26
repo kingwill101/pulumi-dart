@@ -1,0 +1,10 @@
+name: appwrite_taskboard_workspace
+description: Appwrite taskboard full-stack Dart example workspace.
+publish_to: none
+
+environment:
+  sdk: ">=3.13.0 <4.0.0"
+
+workspace:
+  - packages/shared
+  - server

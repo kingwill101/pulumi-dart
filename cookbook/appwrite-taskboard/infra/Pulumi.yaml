@@ -1,0 +1,4 @@
+name: appwrite-taskboard-infra
+description: Appwrite project and resources for the taskboard example.
+runtime: dart
+main: bin/infra.dart

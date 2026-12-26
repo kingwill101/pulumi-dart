@@ -1,0 +1,22 @@
+name: appwrite_taskboard_infra
+description: Pulumi infrastructure for the Appwrite taskboard example (Appwrite project + resources).
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.13.0 <4.0.0"
+
+dependencies:
+  pulumi: ^3.2.0
+  pulumi_appwrite: 2.9.2+1
+  pulumi_archive: 0.5.5+1
+
+dev_dependencies:
+  lints: ^6.1.0
+
+# TEMPORARY: use the local pulumi core SDK (projectPath helper, not yet
+# in a published release); remove once published and rely on the
+# hosted constraint above.
+dependency_overrides:
+  pulumi:
+    path: ../../../packages/pulumi-dart

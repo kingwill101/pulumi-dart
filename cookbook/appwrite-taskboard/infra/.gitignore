@@ -1,0 +1,6 @@
+# Pulumi local state and stack config (contains encrypted secrets)
+.pulumi-backend/
+Pulumi.*.yaml
+!Pulumi.yaml
+.dart_tool/
+build/
