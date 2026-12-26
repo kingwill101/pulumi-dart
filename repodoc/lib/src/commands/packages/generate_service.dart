@@ -18,6 +18,7 @@ final class ProviderSchema {
     this.publishTo = '',
     this.exampleSourcePath = '',
     this.requiredPropertyRelaxations = const {},
+    this.pluginDownloadUrl = '',
   });
 
   final String name;
@@ -28,6 +29,11 @@ final class ProviderSchema {
   final String publishTo;
   final String exampleSourcePath;
   final Map<String, List<String>> requiredPropertyRelaxations;
+
+  /// Generation-time `pluginDownloadURL` injected into the normalized schema
+  /// copy (manifest `plugin_download_url`), for providers whose upstream
+  /// `schema-embed.json` asset omits it. The tracked schema stays pristine.
+  final String pluginDownloadUrl;
 }
 
 Future<void> main(List<String> args) async {
@@ -173,7 +179,10 @@ Future<void> main(List<String> args) async {
       exitCode = 66;
       return;
     }
-    if (provider.requiredPropertyRelaxations.isNotEmpty) {
+    final schemaVersion = _schemaVersion(schemaPath);
+    if (provider.requiredPropertyRelaxations.isNotEmpty ||
+        provider.pluginDownloadUrl.isNotEmpty ||
+        schemaVersion.isEmpty) {
       final normalizedPath = _joinPath([
         repoRoot.path,
         '.gen',
@@ -184,6 +193,10 @@ Future<void> main(List<String> args) async {
         source: File(schemaPath),
         destination: File(normalizedPath),
         requiredPropertyRelaxations: provider.requiredPropertyRelaxations,
+        pluginDownloadURL: provider.pluginDownloadUrl.isEmpty
+            ? null
+            : provider.pluginDownloadUrl,
+        version: schemaVersion.isEmpty ? sdkVersion?.split('+').first : null,
       );
       schemaPath = normalizedPath;
     }
@@ -371,6 +384,13 @@ List<ProviderSchema> _loadProviders(String schemaSourcePath) {
     final rawPublishTo = entry['publish_to'];
     final rawExampleSourcePath = entry['example_source_path'];
     final rawRelaxations = entry['required_property_relaxations'];
+    final rawPluginDownloadUrl = entry['plugin_download_url'];
+    if (rawPluginDownloadUrl != null && rawPluginDownloadUrl is! String) {
+      stderr.writeln(
+        'Invalid plugin_download_url for provider $name in $schemaSourcePath.',
+      );
+      exit(65);
+    }
     if (rawPublishTo != null && rawPublishTo is! String) {
       stderr.writeln(
         'Invalid publish_to for provider $name in $schemaSourcePath.',
@@ -441,6 +461,9 @@ List<ProviderSchema> _loadProviders(String schemaSourcePath) {
             ? rawExampleSourcePath.trim()
             : '',
         requiredPropertyRelaxations: Map.unmodifiable(relaxations),
+        pluginDownloadUrl: rawPluginDownloadUrl is String
+            ? rawPluginDownloadUrl.trim()
+            : '',
       ),
     );
   }
@@ -449,9 +472,9 @@ List<ProviderSchema> _loadProviders(String schemaSourcePath) {
 }
 
 String? _readPulumiDependencyConstraint(String schemaSourcePath) {
-  final decoded =
-      jsonDecode(File(schemaSourcePath).readAsStringSync())
-          as Map<String, dynamic>;
+  final decoded = jsonDecode(
+    File(schemaSourcePath).readAsStringSync(),
+  ) as Map<String, dynamic>;
   final configured = decoded['pulumi_dependency_constraint'];
   if (configured == null) return null;
   if (configured is! String || configured.trim().isEmpty) {
@@ -484,6 +507,20 @@ List<ProviderSchema> _selectProviders({
     for (final provider in allProviders)
       if (selectedNames.contains(provider.name)) provider,
   ];
+}
+
+/// Top-level `version` of the schema at [schemaPath], or empty when the
+/// schema omits it (some GitHub-release `schema-embed.json` assets do).
+String _schemaVersion(String schemaPath) {
+  try {
+    final decoded = jsonDecode(File(schemaPath).readAsStringSync());
+    if (decoded is Map<String, dynamic>) {
+      return decoded['version']?.toString().trim() ?? '';
+    }
+  } catch (_) {
+    // Fall through: generation will surface any real schema problem.
+  }
+  return '';
 }
 
 Future<String?> _loadSchemaPath(

@@ -1,8 +1,18 @@
 import 'dart:convert';
 import 'dart:io';
 
-/// Writes a generation-only schema with explicitly configured properties
-/// removed from their object type's `required` list.
+/// Writes a generation-only schema applying the manifest's configured
+/// normalizations to a copy of the tracked schema:
+///
+/// - explicitly configured properties are removed from their object type's
+///   `required` list,
+/// - `pluginDownloadURL` is set when configured (for GitHub-release
+///   providers whose `schema-embed.json` asset omits it, e.g. archive; the
+///   generator needs it for `pulumi-plugin.json` and constructor defaults),
+///   and
+/// - `version` is set when configured and the schema has none (e.g.
+///   appwrite's asset omits it; the generator needs it for constructor
+///   version defaults).
 ///
 /// The source schema is never modified, so drift checks continue to compare the
 /// exact upstream artifact. Every relaxation must name an existing type,
@@ -11,11 +21,26 @@ import 'dart:io';
 void writeNormalizedSchema({
   required File source,
   required File destination,
-  required Map<String, List<String>> requiredPropertyRelaxations,
+  Map<String, List<String>> requiredPropertyRelaxations = const {},
+  String? pluginDownloadURL,
+  String? version,
 }) {
   final schema = jsonDecode(source.readAsStringSync());
   if (schema is! Map<String, dynamic>) {
     throw const FormatException('Provider schema root must be an object.');
+  }
+  if (pluginDownloadURL != null && pluginDownloadURL.isNotEmpty) {
+    schema['pluginDownloadURL'] = pluginDownloadURL;
+  }
+  if (version != null &&
+      version.isNotEmpty &&
+      (schema['version'] == null || schema['version'].toString().isEmpty)) {
+    schema['version'] = version;
+  }
+  if (requiredPropertyRelaxations.isEmpty) {
+    destination.parent.createSync(recursive: true);
+    destination.writeAsStringSync(jsonEncode(schema));
+    return;
   }
   final types = schema['types'];
   if (types is! Map<String, dynamic>) {

@@ -500,6 +500,5 @@
       }
     }
   },
-  "version": "0.5.5",
-  "pluginDownloadURL": "github://api.github.com/pulumi/pulumi-archive"
+  "version": "0.5.5"
 }

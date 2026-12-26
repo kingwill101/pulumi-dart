@@ -3,17 +3,18 @@
   "providers": [
     {
       "name": "appwrite",
-      "schema_url": "https://github.com/kingwill101/pulumi-appwrite/releases/download/v2.9.0/schema-embed.json",
+      "schema_url": "https://github.com/kingwill101/pulumi-appwrite/releases/latest/download/schema-embed.json",
       "local_schema_path": "packages/sdks/schemas/appwrite.schema.json",
       "package_pubspec_path": "packages/sdks/appwrite/pubspec.yaml",
       "example_source_path": ""
     },
     {
       "name": "archive",
-      "schema_url": "https://www.pulumi.com/registry/packages/archive/schema.json",
+      "schema_url": "https://github.com/pulumi/pulumi-archive/releases/latest/download/schema-embed.json",
       "local_schema_path": "packages/sdks/schemas/archive.schema.json",
       "package_pubspec_path": "packages/sdks/archive/pubspec.yaml",
-      "example_source_path": ""
+      "example_source_path": "",
+      "plugin_download_url": "github://api.github.com/pulumi/pulumi-archive"
     },
     {
       "name": "aws",
