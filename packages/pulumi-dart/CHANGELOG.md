@@ -1,3 +1,27 @@
+## 3.3.0
+
+- Add `projectPath()` for resolving filesystem paths (archive outputs,
+  build outputs, source dirs) against the Pulumi project root, alongside
+  the existing `projectRootDirectory()`/`currentWorkingDirectory()`
+  helpers. Provider plugins can run from a different working directory
+  than the program, so relative paths handed to providers should go
+  through `projectPath()` to land in the right place.
+- Restructure the `pulumi-dart` executable on Artisanal:
+  `install-language-host` flags are now parsed by the command's argument
+  parser (including `--flag=value` forms), help/usage output comes from
+  the runner, and previous exit codes are preserved (usage errors exit 2).
+  The installer's unsupported-platform pre-check is removed; failures now
+  surface from the underlying download/install steps.
+- Generated programs (language host v3.4.0) now place stack code in
+  `lib/stack.dart` with a `bin/main.dart` entrypoint shim, matching the
+  handwritten example/template layout.
+
+### Upgrading from 3.2.x
+
+- Existing programs and provider SDKs can upgrade in place; dependency
+  constraints of the form `pulumi: ^3.2.0` already allow 3.3.0.
+- The installer now loads its script from `pulumi-v3.3.0`.
+
 ## 3.2.0
 
 - Require Dart SDK `>=3.13.0`.
