@@ -1,0 +1,26 @@
+name: appwrite-project-example
+runtime: yaml
+resources:
+  project:
+    type: appwrite:index/project:Project
+    properties:
+      projectId: example-project
+      name: Example Project
+      region: fra
+  main:
+    type: appwrite:index/documentsdb:Documentsdb
+    properties:
+      name: main
+      projectId: ${project.projectId}
+  articles:
+    type: appwrite:index/documentsdbCollection:DocumentsdbCollection
+    properties:
+      databaseId: ${main.documentsdbId}
+      documentsdbCollectionId: articles
+      name: Articles
+      projectId: ${project.projectId}
+      documentSecurity: true
+outputs:
+  projectId: ${project.projectId}
+  databaseId: ${main.documentsdbId}
+  collectionId: ${articles.documentsdbCollectionId}

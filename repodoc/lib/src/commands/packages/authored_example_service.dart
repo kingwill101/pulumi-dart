@@ -97,6 +97,7 @@ final class AuthoredExampleGenerator {
             .readAsStringSync()
             .trim();
     final note = switch (provider) {
+      'appwrite' => 'Set the endpoint, apiKey, and organizationId stack configuration keys before previewing.',
       'google-native' => 'Set the project and bucketName stack configuration keys before previewing.',
       'terraform' => 'Copy example/terraform.tfstate to the project root. The sample state exports a message.',
       'docker' => 'Start Docker and copy example/Dockerfile to the project root. The image stays local.',
