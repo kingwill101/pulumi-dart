@@ -9,6 +9,15 @@ Pulumi Policy SDK for Dart.
 
 This package is manually maintained from upstream `pulumi-policy` APIs because `pulumi-policy` is not a Pulumi resource provider schema package.
 
+## Agent skill
+
+With `pulumi_policy` as a direct dependency, install the
+[pulumi-policy-packs skill](skills/pulumi-policy-packs/SKILL.md) from your project directory.
+
+```bash
+dart run skills@ get -p pulumi_policy
+```
+
 ## Status
 
 - Public policy authoring API surface is available (policy types, validation/remediation helpers, policy/stack argument models).

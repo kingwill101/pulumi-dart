@@ -1,121 +1,93 @@
 # Pulumi for Dart
 
-[![pub.dev](https://img.shields.io/pub/v/pulumi.svg)](https://pub.dev/packages/pulumi)
+[![pub.dev](https://img.shields.io/pub/v/pulumi.svg?label=pulumi%20on%20pub.dev)](https://pub.dev/packages/pulumi)
 [![Dart source](https://img.shields.io/badge/Dart-source-0175C2)](https://github.com/kingwill101/pulumi-dart/tree/master/packages/pulumi-dart)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/kingwill101/pulumi-dart/blob/master/packages/pulumi-dart/LICENSE)
 
-[Dart API](https://pub.dev/documentation/pulumi/latest/) · [Pulumi Dart quickstart](https://github.com/kingwill101/pulumi-dart#quickstart)
+Use the `pulumi` package to define stacks, read configuration, and export
+resource outputs in Dart. The Pulumi CLI runs your program through the
+`pulumi-language-dart` language host.
 
-`pulumi` is the core SDK for defining and managing infrastructure in Dart. It
-provides the runtime primitives used by Pulumi programs, generated provider
-SDKs, Automation API clients, dynamic resources, and Dart-authored providers.
-
-> [!IMPORTANT]
-> A Dart Pulumi project needs both this package and the
-> `pulumi-language-dart` executable. The Pulumi CLI starts the language host to
-> load and run your Dart program.
-
-## Contents
-
-- [Requirements](#requirements)
-- [Install](#install)
-- [Install the Dart language host](#install-the-dart-language-host)
-- [Minimal Pulumi program](#minimal-pulumi-program)
-- [Example with a provider SDK](#example-with-a-provider-sdk)
-- [Running with Pulumi CLI](#running-with-pulumi-cli)
-- [Core concepts](#core-concepts)
-  - [`Input` and `Output`](#input-and-output)
-  - [`Stack`](#stack)
-  - [`Config`](#config)
-  - [`ResourceOptions`](#resourceoptions)
-- [Additional libraries in this package](#additional-libraries-in-this-package)
-  - [Automation API](#automation-api)
-  - [Dynamic resource APIs](#dynamic-resource-apis)
-  - [Provider authoring APIs](#provider-authoring-apis)
-- [More examples](#more-examples)
-- [Using generated provider SDKs directly from Git](#using-generated-provider-sdks-directly-from-git)
-- [Development and upstream fixtures](#development-and-upstream-fixtures)
-- [Repository and support](#repository-and-support)
-
-## Requirements
-
-- Dart SDK `>=3.13.0 <4.0.0`
-- [Pulumi CLI](https://www.pulumi.com/docs/iac/download-install/)
-- `pulumi-language-dart` available on your `PATH`
+**[Start from a template](#start-from-a-template)** ·
+[Dart API](https://pub.dev/documentation/pulumi/latest/) ·
+[Examples](https://github.com/kingwill101/pulumi-dart/tree/master/examples) ·
+[Providers](#provider-sdks)
 
 ## Install
 
-Add the runtime package:
+You need [Dart](https://dart.dev/get-dart) `>=3.13.0 <4.0.0` and the
+[Pulumi CLI](https://www.pulumi.com/docs/iac/download-install/).
 
-```bash
-dart pub add pulumi
-```
+### Start from a template
 
-Try the [Random provider](https://pub.dev/packages/pulumi_random) without cloud credentials.
-
-```bash
-dart pub add pulumi_random
-```
-
-Verify all three parts of the toolchain before creating a stack:
-
-```bash
-dart --version
-pulumi version
-pulumi-language-dart -help
-```
-
-## Install the Dart language host
-
-Install the latest language-host release for your operating system and
-architecture:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/kingwill101/pulumi-dart/pulumi-v3.2.0/scripts/install-pulumi-language-dart.sh | bash
-```
-
-The script downloads the host built by the repository's release workflow and
-installs it to `$HOME/.local/bin`. Add that directory to `PATH` if needed:
-
-```bash
-export PATH="$HOME/.local/bin:$PATH"
-pulumi-language-dart -help
-```
-
-This package also ships a helper CLI that runs the same installer:
+The minimal template creates a Dart project and a stack named `dev`.
+It exports a greeting without creating cloud resources. Install the
+language host first so `pulumi new` can run Dart.
 
 ```bash
 dart pub global activate pulumi
+export PATH="$HOME/.pub-cache/bin:$HOME/.local/bin:$PATH"
 pulumi-dart install-language-host
+command -v pulumi-language-dart
 ```
 
-Pub-generated executable launchers require `dart` to be available on `PATH`.
-A shell alias such as `alias dart="fvm dart"` is not inherited by the launcher.
-When using FVM, run the installed command in FVM's SDK environment instead:
+The following commands switch Pulumi to local state storage. Keep the
+passphrase you choose for future updates.
 
 ```bash
-fvm exec pulumi-dart install-language-host
+mkdir pulumi-dart-quickstart && cd pulumi-dart-quickstart
+pulumi login --local
+pulumi new https://github.com/kingwill101/pulumi-dart/tree/master/templates/dart-minimal \
+  --yes --name pulumi-dart-quickstart --stack dev --secrets-provider passphrase
+dart pub add pulumi
+pulumi preview
+pulumi up
+pulumi stack output message
 ```
 
-Alternatively, invoke the package executable directly through FVM:
+Expect `hello from dart`. Edit `lib/stack.dart` to change the greeting,
+or browse [other templates](https://github.com/kingwill101/pulumi-dart/tree/master/templates).
+
+### Add the SDK to an existing project
+
+In an existing Dart project, add the SDK and run its bundled installer.
 
 ```bash
-fvm dart pub global run pulumi:pulumi_dart install-language-host
+dart pub add pulumi
+dart run pulumi:pulumi_dart install-language-host
+export PATH="$HOME/.local/bin:$PATH"
+command -v pulumi-language-dart
 ```
 
-Useful options:
+The installer downloads the language host for your platform into
+`$HOME/.local/bin`. Add the export to your shell profile to keep the host
+available in new terminals.
+
+### Installer options
+
+- To use the helper outside a project, run `dart install pulumi` or
+  `dart pub global activate pulumi`. Add the reported bin directory to
+  `PATH`, then run `pulumi-dart install-language-host`.
+- With FVM, run `fvm dart run pulumi:pulumi_dart install-language-host`
+  from the project directory.
+- Use `--version <tag>` to select a host release, `--install-dir <dir>`
+  to change the destination, or `--repo <owner/repo>` to select a repository.
+  The installer script's `--ref <git-ref>` takes precedence over
+  `PULUMI_DART_INSTALLER_REF`.
+
+## Agent skill
+
+With `pulumi` as a direct dependency, install the
+[pulumi-stacks skill](skills/pulumi-stacks/SKILL.md) from your project directory.
 
 ```bash
-pulumi-dart install-language-host --version v3.0.0
-pulumi-dart install-language-host --install-dir "$HOME/bin"
-pulumi-dart install-language-host --repo kingwill101/pulumi-dart
-pulumi-dart install-language-host --ref pulumi-v3.2.0
+dart run skills@ get -p pulumi
 ```
-
-By default, the CLI downloads the installer from its own immutable package
-release tag. Set `PULUMI_DART_INSTALLER_REF` or pass `--ref` to test another
-tag or branch; `--ref` takes precedence.
 
 ## Minimal Pulumi program
+
+In a project with `runtime: dart` in `Pulumi.yaml`, save this program as
+`bin/main.dart`. It reads an optional name and exports a greeting.
 
 ```dart
 import 'package:pulumi/pulumi.dart';
@@ -133,7 +105,24 @@ Future<void> main() async {
 }
 ```
 
+With a stack selected, set the name and check the resulting output.
+
+```bash
+pulumi config set name dart
+pulumi preview
+pulumi up
+pulumi stack output message  # hello-dart
+```
+
 ## Example with a provider SDK
+
+The [Random provider](https://pub.dev/packages/pulumi_random) generates
+a pet name without cloud credentials. Add the package, replace
+`bin/main.dart` with the program below, and run `pulumi up`.
+
+```bash
+dart pub add pulumi_random
+```
 
 ```dart
 import 'package:pulumi/pulumi.dart' as pulumi;
@@ -154,165 +143,87 @@ Future<void> main() async {
 }
 ```
 
-## Running with Pulumi CLI
+Read the generated name with `pulumi stack output petName`.
+Dart infers the argument class in `.new(...)`. The `.fromValue('dart')`
+expression wraps the prefix as a Pulumi input.
 
-After creating a Pulumi project and adding dependencies:
+## Provider SDKs
 
-```bash
-pulumi stack init dev
-pulumi config set name dart
-pulumi preview
-pulumi up
-```
+Search [pub.dev](https://pub.dev/packages?q=pulumi) for `pulumi_<provider>`,
+such as `pulumi_aws`. If the SDK isn't on pub.dev, [search GitHub](https://github.com/search?q=pulumi_libvirt+path%3Apubspec.yaml&type=code)
+using the package name in place of `pulumi_libvirt` and add it as a Git dependency.
 
-Destroy when finished:
+**Cloud platforms** —
+[pulumi_aws](https://pub.dev/packages/pulumi_aws) ·
+[pulumi_aws_apigateway](https://pub.dev/packages/pulumi_aws_apigateway) ·
+[pulumi_awsx](https://pub.dev/packages/pulumi_awsx) ·
+[pulumi_azure](https://pub.dev/packages/pulumi_azure) ·
+[pulumi_azure_native](https://pub.dev/packages/pulumi_azure_native) ·
+[pulumi_azuread](https://pub.dev/packages/pulumi_azuread) ·
+[pulumi_gcp](https://pub.dev/packages/pulumi_gcp) ·
+[pulumi_google_native](https://pub.dev/packages/pulumi_google_native) ·
+[pulumi_cloudflare](https://pub.dev/packages/pulumi_cloudflare) ·
+[pulumi_digitalocean](https://pub.dev/packages/pulumi_digitalocean) ·
+[pulumi_hcloud](https://pub.dev/packages/pulumi_hcloud) ·
+[pulumi_kubernetes](https://pub.dev/packages/pulumi_kubernetes) ·
+[pulumi_eks](https://pub.dev/packages/pulumi_eks)
 
-```bash
-pulumi destroy
-```
+**Databases & platforms** —
+[pulumi_mysql](https://pub.dev/packages/pulumi_mysql) ·
+[pulumi_postgresql](https://pub.dev/packages/pulumi_postgresql) ·
+[pulumi_appwrite](https://pub.dev/packages/pulumi_appwrite)
 
-If Pulumi reports that it cannot find the Dart language plugin, confirm that
-`pulumi-language-dart` is executable and visible in the same process `PATH` as
-the `pulumi` command:
+**Utilities** —
+[pulumi_random](https://pub.dev/packages/pulumi_random) ·
+[pulumi_tls](https://pub.dev/packages/pulumi_tls) ·
+[pulumi_terraform](https://pub.dev/packages/pulumi_terraform) ·
+[pulumi_archive](https://pub.dev/packages/pulumi_archive) ·
+[pulumi_command](https://pub.dev/packages/pulumi_command) ·
+[pulumi_docker](https://pub.dev/packages/pulumi_docker) ·
+[pulumi_docker_build](https://pub.dev/packages/pulumi_docker_build) ·
+[pulumi_pulumiservice](https://pub.dev/packages/pulumi_pulumiservice)
 
-```bash
-command -v pulumi-language-dart
-pulumi-language-dart -help
-```
+See the [provider guide](https://github.com/kingwill101/pulumi-dart#providers)
+for a Git dependency example and instructions for generating a local SDK.
+
+When passing file paths to a provider, use `pulumi.projectPath(...)` to
+resolve them against the project root. Provider plugins can run in a
+different working directory.
 
 ## Core concepts
 
-### `Input` and `Output`
-
-- Use `Input<T>` for resource arguments that can accept either plain values or
-  computed values from other resources.
-- Use `Output<T>` for values produced by resources and invokes.
-- Compose outputs with `apply`, `Output.tuple`, and the collection helpers
-  instead of trying to extract values eagerly.
-
-### `Stack`
-
-- A Pulumi Dart program typically defines one `Stack` subclass.
-- Resources are created in the constructor.
-- Use `registerOutputs` to expose named values to `pulumi stack output`.
-
-### `Config`
-
-- `Config()` reads values from the current project namespace.
-- `Config('pkg')` targets another namespace.
-- Use `require`, `getBoolean`, `getNumber`, and related helpers to validate
-  config at the edge of your program.
-
-### `ResourceOptions`
-
-Use `ResourceOptions` to control:
-
-- `parent`
-- `dependsOn`
-- `provider`
-- `protect`
-- `ignoreChanges`
-- `deleteBeforeReplace`
-- aliases, transforms, and hooks for advanced component/library code
+- **Stacks** group resources for a deployment. Create resources in a
+  `Stack` subclass and expose results with `registerOutputs`.
+- **Inputs and outputs** connect resources. Pass an output as an input to
+  another resource, or use `apply` and `Output.tuple` to transform values
+  while preserving dependencies.
+- **Configuration** comes from the current project with `Config()` or a
+  named namespace with `Config('pkg')`. Use `get` for optional settings
+  and `require` for required ones.
+- **Resource options** control relationships and lifecycle. For example,
+  `dependsOn` adds explicit dependencies and `protect` prevents deletion.
 
 ## Additional libraries in this package
 
 ### Automation API
 
-Import `package:pulumi/automation.dart`.
-
-Use it to drive Pulumi CLI workflows from Dart applications.
-
-See [`example/automation_cli_example.dart`](example/automation_cli_example.dart).
+Import `package:pulumi/automation.dart` to drive Pulumi CLI workflows
+(`up`, `preview`, `destroy`, config, stack lifecycle) from Dart programs.
+See [`example/automation_cli_example.dart`](https://github.com/kingwill101/pulumi-dart/blob/master/packages/pulumi-dart/example/automation_cli_example.dart).
 
 ### Dynamic resource APIs
 
-Import `package:pulumi/dynamic.dart`.
-
-Use this when you need provider-like behavior inside a Pulumi program without
-publishing a separate provider plugin.
-
-See [`example/dynamic_resource_example.dart`](example/dynamic_resource_example.dart).
+Import `package:pulumi/dynamic.dart` for provider-like behavior inside a
+Pulumi program without publishing a separate provider plugin.
+See [`example/dynamic_resource_example.dart`](https://github.com/kingwill101/pulumi-dart/blob/master/packages/pulumi-dart/example/dynamic_resource_example.dart).
 
 ### Provider authoring APIs
 
-Import `package:pulumi/provider.dart`.
-
-Use this when you are implementing a Pulumi provider plugin in Dart.
-
-See:
-
-- [`example/provider_authoring_example.dart`](example/provider_authoring_example.dart)
-- [`integration_tests/provider_authoring/dart/bin/provider_plugin.dart`](../../integration_tests/provider_authoring/dart/bin/provider_plugin.dart)
-
-## More examples
-
-- raw invoke example:
-  - [`example/raw_invoke_example.dart`](example/raw_invoke_example.dart)
-- raw provider/custom resource example:
-  - [`example/pulumi_dart_example.dart`](example/pulumi_dart_example.dart)
-
-## Using generated provider SDKs directly from Git
-
-This repository houses generated provider SDK packages under:
-
-- `packages/sdks/<provider>/`
-
-Examples:
-
-- [pulumi_random](https://pub.dev/packages/pulumi_random)
-- [pulumi_aws](https://pub.dev/packages/pulumi_aws)
-- [pulumi_gcp](https://pub.dev/packages/pulumi_gcp)
-
-If a provider package has not been published to pub.dev yet, you can depend on
-it directly from this repository.
-
-Example:
-
-```yaml
-dependencies:
-  pulumi: any
-  pulumi_random:
-    git:
-      url: https://github.com/kingwill101/pulumi-dart.git
-      path: packages/sdks/random
-dependency_overrides:
-  pulumi:
-    git:
-      url: https://github.com/kingwill101/pulumi-dart.git
-      path: packages/pulumi-dart
-```
-
-Use matching revisions of the runtime and provider. Override the runtime source
-when the provider depends on the hosted package.
-
-## Development and upstream fixtures
-
-```bash
-dart pub get
-dart analyze
-dart test
-```
-
-Changes to the core SDK, language host, or code generator may also require
-refreshing language conformance fixtures from the pinned Pulumi upstream
-submodule. From the repository root, audit upstream drift before regenerating
-fixtures:
-
-```bash
-repodoc upstream:check --core-only
-repodoc upstream:check --details
-```
-
-Regenerate a single affected conformance case first, then the full supported
-fixture set. Generated snapshots live in
-`pulumi-language-dart/testdata/published` and must not be edited by hand. The
-complete commands and review checklist are documented in the repository's
-[upstream drift and test fixtures](../../README.md#upstream-drift-and-test-fixtures)
-section and in [`CONTRIBUTING.md`](../../CONTRIBUTING.md#generate-language-conformance-testdata).
+Import `package:pulumi/provider.dart` when implementing a Pulumi provider
+plugin in Dart. See [`example/provider_authoring_example.dart`](https://github.com/kingwill101/pulumi-dart/blob/master/packages/pulumi-dart/example/provider_authoring_example.dart).
 
 ## Repository and support
 
 - [Source repository](https://github.com/kingwill101/pulumi-dart)
 - [Issue tracker](https://github.com/kingwill101/pulumi-dart/issues)
-- [Contributing guide](../../CONTRIBUTING.md)
+- [Contributing guide](https://github.com/kingwill101/pulumi-dart/blob/master/CONTRIBUTING.md)

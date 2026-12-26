@@ -11,6 +11,15 @@ so AWS Lambda and GCP Cloud Run can share the same application-facing model.
 Local builds live in
 [`pulumi_dart_build`](https://pub.dev/packages/pulumi_dart_build).
 
+## Agent skill
+
+With `pulumi_dart_faas` as a direct dependency, install the
+[pulumi-dart-faas-functions skill](skills/pulumi-dart-faas-functions/SKILL.md) from your project directory.
+
+```bash
+dart run skills@ get -p pulumi_dart_faas
+```
+
 ## What this package gives you
 
 - One source model for image-based, archive-based, and uploaded-binary flows.

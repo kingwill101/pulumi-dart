@@ -7,6 +7,15 @@
 
 Opinionated AWS-first app platform components for Dart Pulumi programs.
 
+## Agent skill
+
+With `pulumi_aws_app_platform` as a direct dependency, install the
+[pulumi-aws-app-platform-web-services skill](skills/pulumi-aws-app-platform-web-services/SKILL.md) from your project directory.
+
+```bash
+dart run skills@ get -p pulumi_aws_app_platform
+```
+
 ## What it provides
 
 - `AwsDartWebService`: deploy a containerized web service on ECS/Fargate

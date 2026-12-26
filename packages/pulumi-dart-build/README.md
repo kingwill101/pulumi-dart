@@ -12,6 +12,15 @@ and consume the result as a Pulumi archive (or in place on disk).
 dart pub add pulumi pulumi_dart_build
 ```
 
+## Agent skill
+
+With `pulumi_dart_build` as a direct dependency, install the
+[pulumi-dart-build-local-builds skill](skills/pulumi-dart-build-local-builds/SKILL.md) from your project directory.
+
+```bash
+dart run skills@ get -p pulumi_dart_build
+```
+
 ## Targets
 
 - `dart compile exe`, `aot-snapshot`, `jit-snapshot`, `kernel`, `js`, `wasm`
