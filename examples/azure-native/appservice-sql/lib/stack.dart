@@ -109,7 +109,7 @@ class AzureNativeAppServiceSqlStack extends pulumi.Stack {
         resourceGroupName: resourceGroup.name,
         kind: 'web'.output(),
         ingestionMode: 'ApplicationInsights'.output(),
-        applicationType: applicationinsights.ApplicationType.valueWeb.wireValue
+        applicationType: applicationinsights.ApplicationType.web.wireValue
             .output(),
       ),
     );

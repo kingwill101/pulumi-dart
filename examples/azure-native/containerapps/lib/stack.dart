@@ -150,7 +150,14 @@ class AzureNativeContainerAppsStack extends pulumi.Stack {
 
       return config.ingress!
           .output()
-          .apply((ingress) => ingress.fqdn)
+          .apply((ingress) {
+            if (ingress == null) {
+              throw Exception(
+                'Container App ingress configuration is not available',
+              );
+            }
+            return ingress.fqdn;
+          })
           .apply((fqdn) => 'https://$fqdn');
     });
 

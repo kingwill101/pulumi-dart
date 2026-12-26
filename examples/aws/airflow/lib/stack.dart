@@ -107,11 +107,15 @@ class AirflowStack extends pulumi.Stack {
     aws.ecs.Cluster('airflow-ecs-cluster');
 
     postgresHost = db.endpoint.apply((e) => e.split(':').first);
-    redisHost = cacheCluster.cacheNodes.apply((nodes) {
+    redisHost = cacheCluster.cacheNodes.apply((nodes) async {
       if (nodes.isEmpty) {
         return '';
       }
-      return (nodes[0]['address'] as String?) ?? '';
+      final addressInput = nodes.first.address;
+      if (addressInput == null) {
+        return '';
+      }
+      return await addressInput.output().getValue() ?? '';
     });
   }
 

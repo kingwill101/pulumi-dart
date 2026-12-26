@@ -6,7 +6,7 @@ This example provisions a GKE cluster and deploys a sample app that mounts a gen
 
 - Pulumi runtime is Dart (`Pulumi.yaml`).
 - Program entrypoint is `bin/main.dart`.
-- Main stack logic lives in `lib/main.dart`.
+- Main stack logic lives in `lib/stack.dart`.
 
 ## Resources created
 

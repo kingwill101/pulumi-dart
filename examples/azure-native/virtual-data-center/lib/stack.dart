@@ -432,9 +432,9 @@ class _Hub extends pulumi.ComponentResource {
       dependsOn: [hubFwSn, hubFwmSn],
     );
 
-    final hubFwIp = hubFw.ipConfigurations.apply<String>((configs) {
+    final hubFwIp = hubFw.ipConfigurations.apply<String>((configs) async {
       final value = (configs != null && configs.isNotEmpty)
-          ? configs.first['privateIPAddress'] as String?
+          ? await configs.first.privateIPAddress.output().getValue()
           : null;
       if (value == null || value.isEmpty) {
         if (pulumi.Deployment.instance.isDryRun) {

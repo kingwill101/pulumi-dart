@@ -117,8 +117,8 @@ find thirdparty/pulumi_examples -mindepth 1 -maxdepth 1 -type d -name 'aws-apiga
 
 ## Porting requirements
 
-- Stack/program logic must live in `lib/main.dart`.
-- `bin/main.dart` must only launch the stack defined in `lib/main.dart`.
+- Stack/program logic must live in `lib/stack.dart` (Automation API drivers, which are not Pulumi programs, keep their driver logic in `lib/main.dart`; see below).
+- `bin/main.dart` must only launch the stack defined in `lib/stack.dart`.
 - Preserve Pulumi `Input`/`Output` typing and flow.
 - Port full Pulumi program logic to Dart (no placeholder program shells).
 - Keep required non-Pulumi assets from upstream example:
@@ -130,7 +130,7 @@ find thirdparty/pulumi_examples -mindepth 1 -maxdepth 1 -type d -name 'aws-apiga
   - `Pulumi.yaml`
   - `pubspec.yaml`
   - `bin/main.dart`
-  - `lib/main.dart`
+  - `lib/stack.dart`
 - `Pulumi.yaml` must use Dart runtime workspace resolution:
   - `runtime.name: dart`
   - `runtime.options.resolution: workspace`
@@ -165,7 +165,7 @@ find thirdparty/pulumi_examples -mindepth 1 -maxdepth 1 -type d -name 'aws-apiga
 
 ## Common pitfalls
 
-- Putting infrastructure logic in `bin/main.dart` instead of `lib/main.dart`.
+- Putting infrastructure logic in `bin/main.dart` instead of `lib/stack.dart`.
 - Breaking `Input`/`Output` flow by coercing values to plain Dart too early.
 - Leaving old runtime settings in `Pulumi.yaml`.
 - Keeping stale upstream links pointing outside this repository without context.

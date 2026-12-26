@@ -93,15 +93,14 @@ class AzureNativeAksStack extends pulumi.Stack {
                 ),
               );
 
-          if (credentials.kubeconfigs.isEmpty) {
+          final kubeconfigs = credentials.kubeconfigs;
+          if (kubeconfigs == null || kubeconfigs.isEmpty) {
             throw Exception(
               'No kubeconfig returned by listManagedClusterUserCredentials',
             );
           }
 
-          final encoded = await credentials.kubeconfigs.first.value
-              .output()
-              .getValue();
+          final encoded = await kubeconfigs.first.value.output().getValue();
           return utf8.decode(base64Decode(encoded));
         });
 

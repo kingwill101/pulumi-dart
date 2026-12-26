@@ -95,10 +95,7 @@ class AzureNativeSynapseStack extends pulumi.Stack {
         roleAssignmentName: storageRoleName.result,
         scope: storageAccount.id,
         principalId: workspacePrincipalId,
-        principalType: authorization
-            .PrincipalType
-            .valueServicePrincipal
-            .wireValue
+        principalType: authorization.PrincipalType.servicePrincipal.wireValue
             .output(),
         roleDefinitionId: roleDefinitionId,
       ),
@@ -112,7 +109,7 @@ class AzureNativeSynapseStack extends pulumi.Stack {
         roleAssignmentName: userRoleName.result,
         scope: storageAccount.id,
         principalId: clientConfig.apply<String>((result) => result.objectId),
-        principalType: authorization.PrincipalType.valueUser.wireValue.output(),
+        principalType: authorization.PrincipalType.user.wireValue.output(),
         roleDefinitionId: roleDefinitionId,
       ),
     );

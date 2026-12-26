@@ -87,10 +87,7 @@ class AzureNativeCallAzureSdkStack extends pulumi.Stack {
       'access-from-cluster',
       args: authorization.RoleAssignmentArgs(
         principalId: currentPrincipalId,
-        principalType: authorization
-            .PrincipalType
-            .valueServicePrincipal
-            .wireValue
+        principalType: authorization.PrincipalType.servicePrincipal.wireValue
             .output(),
         roleDefinitionId: acrPullRoleId,
         scope: registry.id,

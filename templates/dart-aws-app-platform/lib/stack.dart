@@ -15,8 +15,3 @@ class AppPlatformStack extends Stack {
     registerOutputs({'url': app.url, 'fqdn': app.fqdn});
   }
 }
-
-Future<void> main() async {
-  await Deployment.runOrThrow(() => AppPlatformStack());
-}
-

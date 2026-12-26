@@ -21,11 +21,12 @@ pulumi.Output<String> getConnectionString(
       ),
     );
 
-    if (keys.keys.isEmpty) {
+    final accountKeys = keys.keys;
+    if (accountKeys == null || accountKeys.isEmpty) {
       throw Exception('Storage account keys list is empty');
     }
 
-    return keys.keys.first.value.output().apply(
+    return accountKeys.first.value.output().apply(
       (primaryKey) =>
           'DefaultEndpointsProtocol=https;AccountName=$account;AccountKey=$primaryKey',
     );

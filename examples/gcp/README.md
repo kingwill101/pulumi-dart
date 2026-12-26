@@ -22,7 +22,7 @@ To find the source:
 For each port include:
 
 - `bin/main.dart` with `pulumi.Deployment.run(...)`
-- `lib/main.dart` with full stack translation
+- `lib/stack.dart` with full stack translation
 - `Pulumi.yaml` with `runtime: dart`
 - `pubspec.yaml`
 - A README that points to the local source mapping only

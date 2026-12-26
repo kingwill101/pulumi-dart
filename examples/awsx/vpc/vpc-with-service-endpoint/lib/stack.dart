@@ -1,11 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+import 'package:pulumi_aws/ec2.dart' as aws_ec2;
 import 'package:pulumi_awsx/pulumi_awsx.dart' as awsx;
 
 class VpcNodejsVpcWithServiceEndpointStack extends pulumi.Stack {
   late final pulumi.Output<String?> vpcId;
   late final pulumi.Output<List<String>?> publicSubnetIds;
   late final pulumi.Output<List<String>?> privateSubnetIds;
-  late final pulumi.Output<List<Map<String, dynamic>>?> vpcEndpoints;
+  late final pulumi.Output<List<aws_ec2.VpcEndpoint>?> vpcEndpoints;
 
   VpcNodejsVpcWithServiceEndpointStack() {
     final myVpc = awsx.ec2.Vpc(

@@ -1,6 +1,6 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-import 'package:awsx_dart_vpc_nodejs_vpc_with_service_endpoint/main.dart'
+import 'package:awsx_dart_vpc_nodejs_vpc_with_service_endpoint/stack.dart'
     as app;
 
 Future<void> main() async {

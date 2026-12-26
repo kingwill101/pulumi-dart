@@ -83,11 +83,15 @@ class CloudRunDeployStack extends pulumi.Stack {
       ),
     );
 
-    rubyUrl = rubyService.statuses.apply((statuses) {
+    rubyUrl = rubyService.statuses.apply((statuses) async {
       if (statuses.isEmpty) {
         return '';
       }
-      return (statuses[0]['url'] as String?) ?? '';
+      final urlInput = statuses.first.url;
+      if (urlInput == null) {
+        return '';
+      }
+      return await urlInput.output().getValue() ?? '';
     });
   }
 

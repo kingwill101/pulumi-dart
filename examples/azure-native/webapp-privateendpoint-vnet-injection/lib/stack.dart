@@ -94,7 +94,7 @@ class AzureNativeWebAppPrivateEndpointVnetInjectionStack extends pulumi.Stack {
           ),
         ].output(),
         resourceGroupName: resourceGroup.name,
-        subnet: backendSubnet.output(),
+        subnet: network.Subnet(id: backendSubnet.id).output(),
       ),
     );
 
@@ -156,24 +156,24 @@ class AzureNativeWebAppPrivateEndpointVnetInjectionStack extends pulumi.Stack {
     );
 
     final privateEndpointURL = privateDnsZoneGroup.privateDnsZoneConfigs
-        .apply<String?>((zoneConfigs) {
+        .apply<String?>((zoneConfigs) async {
           if (zoneConfigs == null || zoneConfigs.isEmpty) {
             return null;
           }
 
-          final firstZoneConfig = zoneConfigs.first;
-          final recordSets = firstZoneConfig['recordSets'];
-          if (recordSets is! List || recordSets.isEmpty) {
+          final recordSets = await zoneConfigs.first.recordSets
+              .output()
+              .getValue();
+          if (recordSets.isEmpty) {
             return null;
           }
 
-          final firstRecordSet = recordSets.first;
-          if (firstRecordSet is! Map) {
+          final fqdnInput = recordSets.first.fqdn;
+          if (fqdnInput == null) {
             return null;
           }
-
-          final fqdn = firstRecordSet['fqdn'];
-          if (fqdn is! String || fqdn.isEmpty) {
+          final fqdn = await fqdnInput.output().getValue();
+          if (fqdn == null || fqdn.isEmpty) {
             return null;
           }
 

@@ -1,9 +1,10 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+import 'package:pulumi_aws/ec2.dart' as aws_ec2;
 import 'package:pulumi_awsx/pulumi_awsx.dart' as awsx;
 import 'package:pulumi_awsx/ec2.dart' as awsx_ec2;
 
 class VpcNodejsVpcIpv6AssignmentStack extends pulumi.Stack {
-  late final pulumi.Output<List<Map<String, dynamic>>?> subnets;
+  late final pulumi.Output<List<aws_ec2.Subnet>?> subnets;
 
   VpcNodejsVpcIpv6AssignmentStack() {
     final vpc = awsx.ec2.Vpc(

@@ -217,7 +217,7 @@ nohup python3 -m http.server 80 &
           return null;
         }
         return fqdn.output().apply<String?>((value) {
-          if (value.isEmpty) {
+          if (value == null || value.isEmpty) {
             return null;
           }
           return 'http://$value';

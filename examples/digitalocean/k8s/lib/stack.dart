@@ -34,12 +34,15 @@ class DigitalOceanK8sStack extends pulumi.Stack {
       ),
     );
 
-    final kubeconfig = cluster.kubeConfigs.apply<String>((configs) {
+    final kubeconfig = cluster.kubeConfigs.apply<String>((configs) async {
       if (configs.isEmpty) {
         return '';
       }
-      final rawConfig = configs.first['rawConfig'] as String?;
-      return rawConfig ?? '';
+      final rawConfigInput = configs.first.rawConfig;
+      if (rawConfigInput == null) {
+        return '';
+      }
+      return await rawConfigInput.output().getValue() ?? '';
     });
 
     final provider = k8sproviders.ProviderProvider(

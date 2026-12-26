@@ -17,12 +17,14 @@ class VpcNodejsExportEipTagsStack extends pulumi.Stack {
       if (eips == null || eips.isEmpty) {
         return null;
       }
-      final tags = eips.first['tags'];
+      final tags = eips.first.tags;
       if (tags is Map<String, dynamic>) {
         return tags;
       }
       if (tags is Map) {
-        return tags.map((key, value) => MapEntry(key.toString(), value));
+        return tags..apply(
+          (val) => val?.map((key, value) => MapEntry(key.toString(), value)),
+        );
       }
       return null;
     });

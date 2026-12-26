@@ -7,7 +7,3 @@ class RandomStack extends Stack {
     registerOutputs({'petName': petName});
   }
 }
-
-Future<void> main() async {
-  await Deployment.runOrThrow(() => RandomStack());
-}

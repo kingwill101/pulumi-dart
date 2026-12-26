@@ -1,4 +1,4 @@
-import 'package:aws_dart_ec2_provisioners/main.dart' as app;
+import 'package:aws_dart_ec2_provisioners/stack.dart' as app;
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 Future<void> main() async {

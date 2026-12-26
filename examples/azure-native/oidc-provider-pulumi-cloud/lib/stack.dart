@@ -70,10 +70,7 @@ class AzureNativeOidcProviderPulumiCloudStack extends pulumi.Stack {
       args: authorization.RoleAssignmentArgs(
         roleDefinitionId: contributorRoleId,
         principalId: servicePrincipal.objectId,
-        principalType: authorization
-            .PrincipalType
-            .valueServicePrincipal
-            .wireValue
+        principalType: authorization.PrincipalType.servicePrincipal.wireValue
             .output(),
         scope: azSubscription.apply((s) => '/subscriptions/$s'),
       ),

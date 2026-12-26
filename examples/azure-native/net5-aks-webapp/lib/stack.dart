@@ -107,14 +107,13 @@ class AzureNativeNet5AksWebappStack extends pulumi.Stack {
                   resourceName: pair.$2.output(),
                 ),
               );
-          if (credentials.kubeconfigs.isEmpty) {
+          final kubeconfigs = credentials.kubeconfigs;
+          if (kubeconfigs == null || kubeconfigs.isEmpty) {
             throw Exception(
               'No kubeconfig returned by listManagedClusterUserCredentials',
             );
           }
-          final encoded = await credentials.kubeconfigs.first.value
-              .output()
-              .getValue();
+          final encoded = await kubeconfigs.first.value.output().getValue();
           return utf8.decode(base64Decode(encoded));
         });
 
@@ -178,11 +177,14 @@ class AzureNativeNet5AksWebappStack extends pulumi.Stack {
       if (status == null || status.loadBalancer == null) {
         return null;
       }
-      final loadBalancer = await status.loadBalancer!.output().getValue();
-      final ingress = loadBalancer.ingress == null
-          ? const []
-          : await loadBalancer.ingress!.output().getValue();
-      if (ingress.isEmpty) {
+      final loadBalancerValue = await status.loadBalancer!.output().getValue();
+      if (loadBalancerValue == null) {
+        return null;
+      }
+      final ingress = loadBalancerValue.ingress == null
+          ? null
+          : await loadBalancerValue.ingress!.output().getValue();
+      if (ingress == null || ingress.isEmpty) {
         return null;
       }
       final first = ingress.first;

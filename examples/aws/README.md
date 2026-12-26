@@ -94,5 +94,5 @@ This file catalogs AWS source examples and tracks Dart porting status.
 ## Rule reminder
 
 For every resolved example:
-- `lib/main.dart` contains stack logic.
-- `bin/main.dart` launches the stack from `lib/main.dart`.
+- `lib/stack.dart` contains stack logic.
+- `bin/main.dart` launches the stack from `lib/stack.dart`.

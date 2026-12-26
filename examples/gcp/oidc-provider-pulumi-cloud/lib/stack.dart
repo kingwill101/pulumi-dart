@@ -95,7 +95,11 @@ class ExampleStack extends pulumi.Stack {
       final project = await gcp.organizations.getProject(
         gcp.organizations.GetProjectArgs(projectId: gcpProjectName.output()),
       );
-      return int.parse(project.number);
+      final number = project.number;
+      if (number == null) {
+        throw StateError('GCP project lookup returned no project number');
+      }
+      return int.parse(number);
     });
 
     final envYaml =

@@ -145,38 +145,37 @@ class NetlifyCmsAndOauthStack extends pulumi.Stack {
       final certValidationDomain = aws.route53.Record(
         '${cmsTargetDomain}-validation',
         args: aws.route53.RecordArgs(
-          name: cert.domainValidationOptions.apply((dvo) {
+          name: cert.domainValidationOptions.apply((dvo) async {
             if (dvo.isEmpty) {
-              return pulumi.Output.create('');
+              return '';
             }
-            final resourceRecordName =
-                dvo.first['resourceRecordName'] as String?;
-            if (resourceRecordName == null) {
-              return pulumi.Output.create('');
+            final resourceRecordNameInput = dvo.first.resourceRecordName;
+            if (resourceRecordNameInput == null) {
+              return '';
             }
-            return resourceRecordName.output();
+            return await resourceRecordNameInput.output().getValue() ?? '';
           }),
           zoneId: cmsZone.apply((zone) => zone.zoneId),
-          type: cert.domainValidationOptions.apply((dvo) {
+          type: cert.domainValidationOptions.apply((dvo) async {
             if (dvo.isEmpty) {
-              return pulumi.Output.create('');
+              return '';
             }
-            final resourceRecordType =
-                dvo.first['resourceRecordType'] as String?;
-            if (resourceRecordType == null) {
-              return pulumi.Output.create('');
+            final resourceRecordTypeInput = dvo.first.resourceRecordType;
+            if (resourceRecordTypeInput == null) {
+              return '';
             }
-            return resourceRecordType.output();
+            return await resourceRecordTypeInput.output().getValue() ?? '';
           }),
-          records: cert.domainValidationOptions.apply((dvo) {
+          records: cert.domainValidationOptions.apply((dvo) async {
             if (dvo.isEmpty) {
-              return pulumi.Output.create(<String>[]);
+              return <String>[];
             }
-            final value = dvo.first['resourceRecordValue'] as String?;
-            if (value == null) {
-              return pulumi.Output.create(<String>[]);
+            final valueInput = dvo.first.resourceRecordValue;
+            if (valueInput == null) {
+              return <String>[];
             }
-            return value.output().apply((value) => [value]);
+            final value = await valueInput.output().getValue();
+            return value == null ? <String>[] : [value];
           }),
           ttl: 600.input(),
         ),
@@ -287,36 +286,37 @@ class NetlifyCmsAndOauthStack extends pulumi.Stack {
     final oauthValidationRecord = aws.route53.Record(
       '${oauthTargetDomain}-validation',
       args: aws.route53.RecordArgs(
-        name: oauthCert.domainValidationOptions.apply((dvo) {
+        name: oauthCert.domainValidationOptions.apply((dvo) async {
           if (dvo.isEmpty) {
-            return pulumi.Output.create('');
+            return '';
           }
-          final resourceRecordName = dvo.first['resourceRecordName'] as String?;
-          if (resourceRecordName == null) {
-            return pulumi.Output.create('');
+          final resourceRecordNameInput = dvo.first.resourceRecordName;
+          if (resourceRecordNameInput == null) {
+            return '';
           }
-          return resourceRecordName.output();
+          return await resourceRecordNameInput.output().getValue() ?? '';
         }),
         zoneId: oauthZone.apply((zone) => zone.zoneId),
-        type: oauthCert.domainValidationOptions.apply((dvo) {
+        type: oauthCert.domainValidationOptions.apply((dvo) async {
           if (dvo.isEmpty) {
-            return pulumi.Output.create('');
+            return '';
           }
-          final resourceRecordType = dvo.first['resourceRecordType'] as String?;
-          if (resourceRecordType == null) {
-            return pulumi.Output.create('');
+          final resourceRecordTypeInput = dvo.first.resourceRecordType;
+          if (resourceRecordTypeInput == null) {
+            return '';
           }
-          return resourceRecordType.output();
+          return await resourceRecordTypeInput.output().getValue() ?? '';
         }),
-        records: oauthCert.domainValidationOptions.apply((dvo) {
+        records: oauthCert.domainValidationOptions.apply((dvo) async {
           if (dvo.isEmpty) {
-            return pulumi.Output.create(<String>[]);
+            return <String>[];
           }
-          final value = dvo.first['resourceRecordValue'] as String?;
-          if (value == null) {
-            return pulumi.Output.create(<String>[]);
+          final valueInput = dvo.first.resourceRecordValue;
+          if (valueInput == null) {
+            return <String>[];
           }
-          return value.output().apply((value) => [value]);
+          final value = await valueInput.output().getValue();
+          return value == null ? <String>[] : [value];
         }),
         ttl: 600.input(),
       ),

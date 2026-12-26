@@ -1,11 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+import 'package:pulumi_aws/ec2.dart' as aws_ec2;
 import 'package:pulumi_aws/pulumi_aws.dart' as aws;
 import 'package:pulumi_awsx/pulumi_awsx.dart' as awsx;
 import 'package:pulumi_awsx/ec2.dart' as awsx_ec2;
 
 class VpcNodejsVpcIpamIpv4AutoCidrblockWithSpecsStack extends pulumi.Stack {
   late final pulumi.Output<String> regionName;
-  late final pulumi.Output<List<Map<String, dynamic>>?> subnetLayout;
+  late final pulumi.Output<List<awsx_ec2.ResolvedSubnetSpec>?> subnetLayout;
   late final pulumi.Output<List<Map<String, dynamic>>> subnets;
 
   VpcNodejsVpcIpamIpv4AutoCidrblockWithSpecsStack() {
@@ -77,16 +78,16 @@ class VpcNodejsVpcIpamIpv4AutoCidrblockWithSpecsStack extends pulumi.Stack {
 
     regionName = currentRegion.apply((region) => region.name);
     subnetLayout = myVpc.subnetLayout;
-    subnets = myVpc.subnets.apply<List<Map<String, dynamic>>>((items) {
-      final values = items ?? <Map<String, dynamic>>[];
-      return values
-          .map(
-            (subnet) => {
-              'availabilityZone': subnet['availabilityZone'],
-              'cidrBlock': subnet['cidrBlock'],
-            },
-          )
-          .toList();
+    subnets = myVpc.subnets.apply<List<Map<String, dynamic>>>((items) async {
+      final values = items ?? <aws_ec2.Subnet>[];
+      return await Future.wait(
+        values.map(
+          (subnet) async => <String, dynamic>{
+            'availabilityZone': await subnet.availabilityZone.getValue(),
+            'cidrBlock': await subnet.cidrBlock.getValue(),
+          },
+        ),
+      );
     });
   }
 

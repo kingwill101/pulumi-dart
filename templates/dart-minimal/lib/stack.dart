@@ -5,7 +5,3 @@ class AppStack extends Stack {
     registerOutputs({'message': Output.create<Object?>('hello from dart')});
   }
 }
-
-Future<void> main() async {
-  await Deployment.runOrThrow(() => AppStack());
-}

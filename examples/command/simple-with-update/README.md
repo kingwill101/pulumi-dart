@@ -14,4 +14,4 @@ pulumi up
 
 ## Edit overlay
 
-- `update-change/lib/main.dart`
+- `update-change/lib/stack.dart`

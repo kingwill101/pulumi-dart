@@ -1,6 +1,6 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-import 'package:awsx_dart_vpc_nodejs_vpc_ipam_ipv4_auto_cidrblock/main.dart'
+import 'package:awsx_dart_vpc_nodejs_vpc_ipam_ipv4_auto_cidrblock/stack.dart'
     as app;
 
 Future<void> main() async {

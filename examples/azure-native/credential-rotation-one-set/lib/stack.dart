@@ -88,7 +88,11 @@ class AzureNativeCredentialRotationOneSetStack extends pulumi.Stack {
               resourceGroupName: pair.$2.output(),
             ),
           );
-          return keys.keys.first.value;
+          final accountKeys = keys.keys;
+          if (accountKeys == null || accountKeys.isEmpty) {
+            throw Exception('Storage account keys list is empty');
+          }
+          return accountKeys.first.value;
         });
 
     final azureWebJobsStorage =

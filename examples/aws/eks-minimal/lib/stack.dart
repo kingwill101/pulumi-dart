@@ -25,7 +25,7 @@ class EksMinimalStack extends pulumi.Stack {
           ].input(),
         ),
       );
-      final ids = [...subnets.ids]..sort();
+      final ids = [...?subnets.ids]..sort();
       return ids.take(2).toList();
     });
 
