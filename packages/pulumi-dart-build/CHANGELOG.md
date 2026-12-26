@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- Resolve `workingDirectory` against the Pulumi project root via
+  `pulumi.projectPath`, so builds and change detection land in the same
+  place regardless of the working directory provider plugins run from.
+  Requires `pulumi ^3.3.0`.
+
 ## 0.1.0
 
 - Initial `DartBuild` component over `command:local:Command`, with a fluent

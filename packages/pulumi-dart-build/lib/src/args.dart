@@ -46,7 +46,10 @@ class DartBuildArgs {
   /// What to build. Required.
   final DartBuildTarget target;
 
-  /// Directory the build runs in (the package directory).
+  /// Directory the build runs in (the package directory). Relative paths
+  /// are resolved against the Pulumi project root (see `pulumi.projectPath`)
+  /// so the build lands in the same place regardless of the working
+  /// directory providers happen to run from.
   final String workingDirectory;
 
   /// Dart SDK executable. Resolved from the running executable or `PATH`

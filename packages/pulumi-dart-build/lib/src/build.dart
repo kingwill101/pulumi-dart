@@ -64,6 +64,11 @@ class DartBuild extends pulumi.ComponentResource {
     }
 
     final target = args.target;
+    // Provider plugins may run from a different working directory than the
+    // program (e.g. its bin/ directory), so absolutize against the project
+    // root: every filesystem use below (digest, FVM lookup, pub get /
+    // build_runner detection, and the command's dir) resolves identically.
+    final workingDirectory = pulumi.projectPath(args.workingDirectory);
     final isFlutter =
         target is FlutterWebBuildTarget || target is FlutterBundleBuildTarget;
 
@@ -75,17 +80,17 @@ class DartBuild extends pulumi.ComponentResource {
         ? resolveFlutterExecutable(
             args.flutterExecutable,
             dartExecutable: dartExecutable,
-            workingDirectory: args.workingDirectory,
+            workingDirectory: workingDirectory,
           )
         : null;
 
     final runPubGet =
         !isFlutter &&
-        shouldRunPubGet(args.pubGet, workingDirectory: args.workingDirectory);
+        shouldRunPubGet(args.pubGet, workingDirectory: workingDirectory);
     final pubFlag = isFlutter ? flutterPubFlag(args.pubGet) : null;
     final runBuildRunner = shouldRunBuildRunner(
       args.buildRunner,
-      workingDirectory: args.workingDirectory,
+      workingDirectory: workingDirectory,
     );
     final archivePath = args.resolvedArchivePath;
 
@@ -139,7 +144,7 @@ class DartBuild extends pulumi.ComponentResource {
     final digestIgnoredPaths = [target.outputPath, ?archivePath];
     final digestTrigger = args.digest == DartDigestMode.auto
         ? dartBuildSourceDigest(
-            args.workingDirectory,
+            workingDirectory,
             ignoredPaths: digestIgnoredPaths,
           )
         : null;
@@ -160,7 +165,7 @@ class DartBuild extends pulumi.ComponentResource {
     final build = commandlocal.Command(
       '$name-local-build',
       args: commandlocal.CommandArgs(
-        dir: args.workingDirectory.input(),
+        dir: workingDirectory.input(),
         create: scriptInput,
         update: scriptInput,
         delete: args.cleanOnDelete
