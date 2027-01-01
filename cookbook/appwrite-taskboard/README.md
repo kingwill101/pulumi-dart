@@ -89,23 +89,62 @@ Flutter package.
 
 ## Run
 
-Provision the Appwrite project in two phases (organization key first,
-then a project key — see `infra/lib/stack.dart` for why):
+The Appwrite project itself is created ahead of time in the Console —
+Pulumi does not manage it (that would need an organization key, which
+this example deliberately avoids; Appwrite also only mints a project's
+first API key in the Console). A single `pulumi up` then provisions
+everything inside the project and seeds the demo login.
+
+### 1. Create the project + API key in the Console (one time)
+
+1. Create a project in your Appwrite organization (any name/region).
+2. In the project, open **Settings → API Keys → Create API key** and
+   select the scopes this example needs (Auth, Databases, Functions,
+   Storage, Sites, Project — see the
+   [scopes table](https://appwrite.io/docs/advanced/platform/api-keys#scopes)).
+3. Save the secret (`standard_…`, shown once) in your password manager —
+   e.g. 1Password item `Appwrite taskboard`, field `credential`
+   (`op://Personal/Appwrite taskboard/credential`).
+
+### 2. Configure the stack (all secrets ahead of time)
 
 ```bash
 cd infra
-pulumi stack init dev
-pulumi config set appwrite:organizationId <organization-id>
-pulumi config set --secret appwrite:organizationApiKey <org-api-key>
-pulumi config set --secret appwrite:apiKey <org-api-key>   # same key, phase 1
-pulumi up   # creates the project + mints nothing else yet
-
-# Create a project API key for the new project in the Appwrite Console
-# (project settings → API Keys), then switch the default provider to it:
-pulumi config set --secret appwrite:apiKey <project-api-key>
-pulumi config set taskboard:includeProjectResources true
-pulumi up   # creates auth methods, platform, bucket, database, table, columns
+pulumi stack init dev   # if this is a new stack
+pulumi config set taskboard:projectId <project-id>
+pulumi config set appwrite:projectId <project-id>
+pulumi config set --secret appwrite:apiKey "$(op read 'op://Personal/Appwrite taskboard/credential')"
+pulumi config set --secret taskboard:appKey "$(openssl rand -base64 32)"
+pulumi config set --secret taskboard:demoPassword <choose-a-demo-password>
+# optional: pulumi config set taskboard:demoEmail you@example.com
 ```
+
+### 3. Launch
+
+```bash
+./record-launch.sh   # refreshes the key from 1Password, then: pulumi up
+```
+
+…or just `pulumi up` yourself. Either way you get auth methods,
+platforms, bucket, database/table/columns + index, project variables,
+seeded demo user and sample tasks, and the three sites + deployments.
+
+**Organization mode (alternative).** If you would rather have Pulumi
+manage the project itself, use an organization key instead (created in
+the Console under **Settings → Partners → Partners keys** with
+`projects.read/write` and `organization.keys.read/write` scopes). Set
+`appwrite:organizationId`, `appwrite:organizationApiKey`, and
+`appwrite:apiKey` (all three to the org key for phase 1), then run
+`./record-launch-org.sh`: phase 1 creates only the project, the script
+mints a project key via the Organization API, switches `appwrite:apiKey`
+to it, and phase 2 creates the rest. (Step 1's manual project creation
+is skipped in this mode.)
+
+Sign in with the seeded demo account (`taskboard:demoEmail`, default
+`demo@example.com`, password = your `taskboard:demoPassword` secret).
+Pulumi creates it as an `AuthUser` resource with a write-only password —
+no hand-created accounts, and nothing credential-shaped in the client
+code.
 
 Verified against a live `appwrite-taskboard` project (region `fra`):
 all resources created, preview is a stable no-diff, and the server
@@ -119,6 +158,7 @@ export APPWRITE_PROJECT_ID=<project-id>
 export APPWRITE_DATABASE_ID=<database-id>  # pulumi stack output (infra/)
 export APPWRITE_TABLE_ID=<table-id>        # pulumi stack output (infra/)
 export APPWRITE_API_KEY=<project-api-key>  # server-side store credential
+export APP_KEY=<taskboard:appKey>          # session-cookie protection key
 dart run bin/app.dart # listens on http://127.0.0.1:8080
 ```
 

@@ -1,0 +1,24 @@
+name: pulumi_dart_cookbook_single_project_app
+description: Pulumi Dart port of the Terradart single-project Google Cloud application recipe.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  pulumi:
+    path: ../../packages/pulumi-dart
+  pulumi_dart_cookbook_components:
+    path: ../components
+  pulumi_aws:
+    path: ../../packages/sdks/aws
+  pulumi_gcp:
+    path: ../../packages/sdks/gcp
+
+dev_dependencies:
+  lints: ^6.1.0
+
+dependency_overrides:
+  pulumi:
+    path: ../../packages/pulumi-dart

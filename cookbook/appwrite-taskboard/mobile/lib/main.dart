@@ -10,11 +10,6 @@ void main() {
   runApp(const TaskboardMobileApp());
 }
 
-/// Seeded demo account shown on the login screen (demo only — not a
-/// registration flow).
-const _demoEmail = 'demo@example.com';
-const _demoPassword = 'Demo-Taskboard-2026!';
-
 /// Adapts package:http to the shared package's [HttpSend] signature, using
 /// a credentialed client so the Routed session cookie is carried.
 Future<(int, String)> _sendHttp(
@@ -314,21 +309,6 @@ class _LoginPageState extends State<LoginPage> {
                     padding: const EdgeInsets.symmetric(vertical: 16),
                   ),
                   child: Text(_busy ? 'Signing in…' : 'Sign in'),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  'Demo login: $_demoEmail · $_demoPassword',
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: cs.onSurfaceVariant,
-                  ),
-                ),
-                TextButton(
-                  onPressed: () {
-                    _emailController.text = _demoEmail;
-                    _passwordController.text = _demoPassword;
-                  },
-                  child: const Text('Use demo login'),
                 ),
               ],
             ),

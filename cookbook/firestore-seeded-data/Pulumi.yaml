@@ -1,0 +1,3 @@
+name: pulumi-dart-cookbook-firestore-seeded-data
+runtime: dart
+description: Pulumi Dart port of the Terradart Firestore master-data recipe.

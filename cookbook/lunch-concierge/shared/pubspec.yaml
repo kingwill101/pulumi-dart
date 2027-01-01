@@ -1,0 +1,13 @@
+name: lunch_concierge_shared
+description: Shared Lunch Concierge request and response schemas.
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  schemantic: ^0.2.0
+
+dev_dependencies:
+  build_runner: ^2.15.0
+  lints: ^6.0.0

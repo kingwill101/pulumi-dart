@@ -1,0 +1,3 @@
+name: pulumi-dart-cookbook-remote-backend
+runtime: dart
+description: Pulumi Dart port of the Terradart Google Cloud Storage state bucket recipe.

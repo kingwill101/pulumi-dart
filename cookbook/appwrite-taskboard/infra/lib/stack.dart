@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:pulumi/pulumi.dart' as pulumi;
 import 'package:pulumi_appwrite/index.dart' as appwrite;
 import 'package:pulumi_archive/index.dart' as archive;
@@ -6,31 +8,35 @@ import 'package:pulumi_archive/index.dart' as archive;
 /// a project with email/password auth, a `tasks` table in a TablesDB
 /// database, and an `attachments` storage bucket.
 ///
-/// Provisioning is two-phase because Appwrite has two credential types,
-/// and both phases use the default provider (configured from stack
-/// config), switched between steps:
+/// Two provisioning modes, selected by config:
 ///
-/// 1. With `appwrite:apiKey` + `appwrite:organizationApiKey` set to an
-///    **organization API key** (and `appwrite:organizationId`), run
-///    `pulumi up` with `taskboard:includeProjectResources` unset/false:
-///    only the project is created.
-/// 2. Create a **project API key** for the project (the API no longer
-///    exposes key creation — the provider's `ProjectKey` resource can
-///    only import existing keys, without their secret — so mint it in
-///    the Appwrite Console or with an organization key via
-///    `POST /organization/projects/<id>/keys`), then set
-///    `appwrite:apiKey` to it, set `taskboard:includeProjectResources`
-///    to `true`, and run `pulumi up` again: auth methods, platform,
-///    bucket, database, table, columns, sites, and deployments are
-///    created with the project key.
+/// * **Manual-project mode (default; no organization key):** the project
+///   is created ahead of time in the Console (its first API key cannot be
+///   minted by API/provider — Appwrite removed key creation) and
+///   referenced by ID only; Pulumi does not manage the project itself.
+///   Set `appwrite:apiKey` to the project API key and
+///   `taskboard:projectId` to the project ID, and a single `pulumi up`
+///   creates auth methods, platforms, bucket, database/table/columns,
+///   project variables, sites, and deployments. `pulumi destroy` leaves
+///   the project intact for re-launch.
+/// * **Organization mode** (`appwrite:organizationApiKey` set): two-phase.
+///   Phase 1 (`taskboard:includeProjectResources` unset/false) creates
+///   only the project with the org key. Then mint a project API key
+///   (Console, or `POST /organization/projects/{id}/keys` with the org
+///   key — see `record-launch-org.sh`), set `appwrite:apiKey` to it and
+///   `taskboard:includeProjectResources=true`, and phase 2 creates
+///   everything else.
 ///
-/// The TF provider requires `api_key` even for organization-scoped
-/// calls, which is why phase 1 sets both keys to the organization key.
-///
-/// Optional stack config: `taskboard:region` (default `fra`),
-/// `taskboard:projectId` (default `appwrite-taskboard`),
-/// `taskboard:includeProjectResources` (phase gate, see above),
+/// Optional stack config: `taskboard:projectId`, `taskboard:region`
+/// (organization mode create; default `fra`),
 /// `appwrite:endpoint` (default `https://cloud.appwrite.io/v1`).
+///
+/// This also seeds a demo login (`taskboard:demoEmail` /
+/// `taskboard:demoUserId`, secret `taskboard:demoPassword`) and sample
+/// tasks owned by it, so a fresh `pulumi up` is immediately usable —
+/// no hand-created accounts. The password is write-only (`passwordWo`)
+/// and never persisted in state; set it with
+/// `pulumi config set --secret taskboard:demoPassword <pw>`.
 class AppwriteTaskboardStack extends pulumi.Stack {
   AppwriteTaskboardStack() {
     final config = pulumi.Config('appwrite');
@@ -38,13 +44,17 @@ class AppwriteTaskboardStack extends pulumi.Stack {
     // the engine rejects unknown keys in the `appwrite:` namespace
     // when configuring the default provider.
     final taskboard = pulumi.Config('taskboard');
-    final region = taskboard.get('region') ?? 'fra';
     final projectId = taskboard.get('projectId') ?? 'appwrite-taskboard';
-    final includeProjectResources =
-        taskboard.get('includeProjectResources') == 'true';
-    // Filled in during phase 2 from the getSiteDomain data source.
+    final region = taskboard.get('region') ?? 'fra';
+    // Two provisioning modes (see class doc): organization mode is
+    // selected by configuring `appwrite:organizationApiKey`.
+    final orgMode = (config.get('organizationApiKey') ?? '').isNotEmpty;
+    final includeResources =
+        !orgMode || taskboard.get('includeProjectResources') == 'true';
+    // Filled in below from the provisioned resources / getSiteDomain.
     pulumi.Output<String>? databaseId;
     pulumi.Output<String>? tableId;
+    pulumi.Output<String>? demoEmail;
     pulumi.Output<String>? webUrl;
     pulumi.Output<String>? webPreviewUrl;
     pulumi.Output<String>? mobileWebUrl;
@@ -52,24 +62,30 @@ class AppwriteTaskboardStack extends pulumi.Stack {
     pulumi.Output<String>? serverUrl;
     pulumi.Output<String>? serverPreviewUrl;
 
-    // Phase 1: default provider, configured from stack config with the
-    // organization API key (see class doc).
-    final project = appwrite.Project(
-      'taskboardProject',
-      args: appwrite.ProjectArgs(
-        projectId: projectId.output(),
-        name: 'Appwrite Taskboard'.output(),
-        region: region.output(),
-      ),
-    );
+    // In organization mode Pulumi also manages the project itself
+    // (created in phase 1 with the org key; resources are gated until
+    // phase 2 switches `appwrite:apiKey` to a project key). In manual
+    // mode the project is referenced by ID only (see class doc).
+    final pulumi.Output<String> projectIdOutput;
+    if (orgMode) {
+      final project = appwrite.Project(
+        'taskboardProject',
+        args: appwrite.ProjectArgs(
+          projectId: projectId.output(),
+          name: 'Appwrite Taskboard'.output(),
+          region: region.output(),
+        ),
+      );
+      projectIdOutput = project.projectId;
+    } else {
+      projectIdOutput = projectId.output();
+    }
 
-    // Phase 2 (see class doc): project-scoped resources, authenticated
-    // with the project API key from stack config (`appwrite:apiKey`).
-    if (includeProjectResources) {
-      appwrite.ProjectServices(
+    if (includeResources) {
+      final services = appwrite.ProjectServices(
         'taskboardServices',
         args: appwrite.ProjectServicesArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           account: true.output(),
           tablesdb: true.output(),
           storage: true.output(),
@@ -83,7 +99,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       appwrite.ProjectAuthMethods(
         'taskboardAuthMethods',
         args: appwrite.ProjectAuthMethodsArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           emailPassword: true.output(),
         ),
       );
@@ -91,7 +107,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       appwrite.ProjectPlatform(
         'taskboardWeb',
         args: appwrite.ProjectPlatformArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           type: 'web'.output(),
           hostname: 'taskboard-web.appwrite.network'.output(),
         ),
@@ -100,7 +116,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       appwrite.ProjectPlatform(
         'taskboardMobileWeb',
         args: appwrite.ProjectPlatformArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           type: 'web'.output(),
           hostname: 'taskboard-mobile-web.appwrite.network'.output(),
         ),
@@ -109,7 +125,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       appwrite.StorageBucket(
         'attachments',
         args: appwrite.StorageBucketArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           name: 'attachments'.output(),
           permissions: [
             'create("users")',
@@ -123,7 +139,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       final database = appwrite.Tablesdb(
         'taskboard',
         args: appwrite.TablesdbArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           name: 'taskboard'.output(),
         ),
       );
@@ -131,7 +147,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       final tasksTable = appwrite.TablesdbTable(
         'tasks',
         args: appwrite.TablesdbTableArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           databaseId: database.tablesdbId,
           name: 'tasks'.output(),
           // Row security: rows carry their own per-user permissions for
@@ -143,10 +159,10 @@ class AppwriteTaskboardStack extends pulumi.Stack {
         ),
       );
 
-      appwrite.TablesdbColumn(
+      final titleColumn = appwrite.TablesdbColumn(
         'title',
         args: appwrite.TablesdbColumnArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           databaseId: database.tablesdbId,
           tableId: tasksTable.tablesdbTableId,
           key: 'title'.output(),
@@ -156,10 +172,10 @@ class AppwriteTaskboardStack extends pulumi.Stack {
         ),
       );
 
-      appwrite.TablesdbColumn(
+      final completedColumn = appwrite.TablesdbColumn(
         'completed',
         args: appwrite.TablesdbColumnArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           databaseId: database.tablesdbId,
           tableId: tasksTable.tablesdbTableId,
           key: 'completed'.output(),
@@ -172,7 +188,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       final userIdColumn = appwrite.TablesdbColumn(
         'userId',
         args: appwrite.TablesdbColumnArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           databaseId: database.tablesdbId,
           tableId: tasksTable.tablesdbTableId,
           key: 'userId'.output(),
@@ -188,7 +204,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       appwrite.TablesdbIndex(
         'userIdIndex',
         args: appwrite.TablesdbIndexArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           databaseId: database.tablesdbId,
           tableId: tasksTable.tablesdbTableId,
           key: 'user_id_index'.output(),
@@ -199,13 +215,66 @@ class AppwriteTaskboardStack extends pulumi.Stack {
         options: pulumi.CustomResourceOptions(dependsOn: [userIdColumn]),
       );
 
+      // Seeded demo login + sample tasks (see class doc): a fresh
+      // `pulumi up` is immediately usable. Skipped unless a demo password
+      // is configured.
+      final demoPassword = taskboard.get('demoPassword');
+      if (demoPassword != null && demoPassword.isNotEmpty) {
+        final demoUserId = taskboard.get('demoUserId') ?? 'demo';
+        final demoEmailValue = taskboard.get('demoEmail') ?? 'demo@example.com';
+        demoEmail = demoEmailValue.output();
+
+        final demoUser = appwrite.AuthUser(
+          'demoUser',
+          args: appwrite.AuthUserArgs(
+            projectId: projectIdOutput,
+            authUserId: demoUserId.output(),
+            email: demoEmailValue.output(),
+            name: 'Demo User'.output(),
+            labels: ['demo'].output(),
+            passwordWo: demoPassword.output(),
+            passwordWoVersion: 1.output(),
+          ),
+          options: pulumi.CustomResourceOptions(dependsOn: [services]),
+        );
+
+        final demoPermissions = [
+          'read("user:$demoUserId")',
+          'update("user:$demoUserId")',
+          'delete("user:$demoUserId")',
+        ];
+        for (final (rowId, title, completed) in [
+          ('demo-task-1', 'Welcome to Taskboard', false),
+          ('demo-task-2', 'Mark this task complete', true),
+        ]) {
+          appwrite.TablesdbRow(
+            rowId,
+            args: appwrite.TablesdbRowArgs(
+              projectId: projectIdOutput,
+              databaseId: database.tablesdbId,
+              tableId: tasksTable.tablesdbTableId,
+              tablesdbRowId: rowId.output(),
+              data: jsonEncode({
+                'title': title,
+                'completed': completed,
+                'userId': demoUserId,
+              }).output(),
+              permissions: demoPermissions.output(),
+            ),
+            options: pulumi.CustomResourceOptions(
+              dependsOn: [demoUser, titleColumn, completedColumn, userIdColumn],
+            ),
+          );
+        }
+      }
+
       // Project variables read by the deployed server from its
       // environment (Appwrite injects project variables into
       // Functions/Sites runtimes).
       appwrite.ProjectVariable(
         'endpointVariable',
         args: appwrite.ProjectVariableArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           key: 'APPWRITE_ENDPOINT'.output(),
           value: (config.get('endpoint') ?? 'https://cloud.appwrite.io/v1')
               .output(),
@@ -214,16 +283,16 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       appwrite.ProjectVariable(
         'projectIdVariable',
         args: appwrite.ProjectVariableArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           key: 'APPWRITE_PROJECT_ID'.output(),
-          value: project.projectId,
+          value: projectIdOutput,
         ),
       );
       // The Routed server addresses the tasks table by ID at runtime.
       appwrite.ProjectVariable(
         'databaseIdVariable',
         args: appwrite.ProjectVariableArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           key: 'APPWRITE_DATABASE_ID'.output(),
           value: database.tablesdbId,
         ),
@@ -231,7 +300,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       appwrite.ProjectVariable(
         'tableIdVariable',
         args: appwrite.ProjectVariableArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           key: 'APPWRITE_TABLE_ID'.output(),
           value: tasksTable.tablesdbTableId,
         ),
@@ -268,7 +337,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       final serverSite = appwrite.Site(
         'taskboardServerSite',
         args: appwrite.SiteArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           siteId: 'taskboard-server'.output(),
           name: 'Taskboard Server'.output(),
           // SSR-capable framework so Sites executes the bundled server
@@ -291,7 +360,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       appwrite.SiteVariable(
         'serverApiKeyVariable',
         args: appwrite.SiteVariableArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           siteId: serverSite.siteId,
           key: 'APPWRITE_API_KEY'.output(),
           secret: true.output(),
@@ -305,7 +374,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       appwrite.SiteVariable(
         'serverAppKeyVariable',
         args: appwrite.SiteVariableArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           siteId: serverSite.siteId,
           key: 'APP_KEY'.output(),
           secret: true.output(),
@@ -316,7 +385,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       final serverDeployment = appwrite.SiteDeployment(
         'taskboardServerDeployment',
         args: appwrite.SiteDeploymentArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           siteId: serverSite.siteId,
           sourceType: 'code'.output(),
           codePath: serverArchive.outputPath,
@@ -340,7 +409,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       final mobileSite = appwrite.Site(
         'taskboardMobileSite',
         args: appwrite.SiteArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           siteId: 'taskboard-mobile-web'.output(),
           name: 'Taskboard Mobile Web'.output(),
           framework: 'flutter'.output(),
@@ -356,7 +425,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       final mobileDeployment = appwrite.SiteDeployment(
         'taskboardMobileDeployment',
         args: appwrite.SiteDeploymentArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           siteId: mobileSite.siteId,
           sourceType: 'code'.output(),
           codePath: mobileArchive.outputPath,
@@ -380,7 +449,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       final webSite = appwrite.Site(
         'taskboardWebSite',
         args: appwrite.SiteArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           siteId: 'taskboard-web'.output(),
           name: 'Taskboard Web'.output(),
           framework: 'jaspr'.output(),
@@ -396,7 +465,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       final webDeployment = appwrite.SiteDeployment(
         'taskboardWebDeployment',
         args: appwrite.SiteDeploymentArgs(
-          projectId: project.projectId,
+          projectId: projectIdOutput,
           siteId: webSite.siteId,
           sourceType: 'code'.output(),
           codePath: webArchive.outputPath,
@@ -413,7 +482,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       final webDomain = appwrite.getSiteDomainOutput(
         appwrite.GetSiteDomainArgs(
           siteId: 'taskboard-web'.output(),
-          projectId: project.projectId,
+          projectId: projectIdOutput,
         ),
         options: pulumi.InvokeOutputOptions(dependsOn: [webDeployment]),
       );
@@ -422,7 +491,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       final mobileDomain = appwrite.getSiteDomainOutput(
         appwrite.GetSiteDomainArgs(
           siteId: 'taskboard-mobile-web'.output(),
-          projectId: project.projectId,
+          projectId: projectIdOutput,
         ),
         options: pulumi.InvokeOutputOptions(dependsOn: [mobileDeployment]),
       );
@@ -433,7 +502,7 @@ class AppwriteTaskboardStack extends pulumi.Stack {
       final serverDomain = appwrite.getSiteDomainOutput(
         appwrite.GetSiteDomainArgs(
           siteId: 'taskboard-server'.output(),
-          projectId: project.projectId,
+          projectId: projectIdOutput,
         ),
         options: pulumi.InvokeOutputOptions(dependsOn: [serverDeployment]),
       );
@@ -445,11 +514,13 @@ class AppwriteTaskboardStack extends pulumi.Stack {
 
     registerOutputs(<String, Object?>{
       'endpoint': config.get('endpoint') ?? 'https://cloud.appwrite.io/v1',
-      'projectId': project.projectId,
+      'projectId': projectIdOutput,
       // For local runs: export as APPWRITE_DATABASE_ID / APPWRITE_TABLE_ID
       // for the Routed server (deployed, they arrive as project variables).
       'databaseId': ?databaseId,
       'tableId': ?tableId,
+      // Seeded demo login (password stays secret in stack config).
+      'demoEmail': ?demoEmail,
       'webUrl': ?webUrl,
       'webPreviewUrl': ?webPreviewUrl,
       'mobileWebUrl': ?mobileWebUrl,

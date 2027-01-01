@@ -1,0 +1,3 @@
+name: pulumi-dart-cookbook-single-project-app
+runtime: dart
+description: Pulumi Dart port of the Terradart single-project Google Cloud application recipe.

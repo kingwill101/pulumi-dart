@@ -8,10 +8,6 @@ import '../config.dart';
 import '../constants/theme.dart';
 import '../http_client.dart';
 
-/// Seeded demo account shown on the login screen (demo only — not a
-/// registration flow).
-const _demoEmail = 'demo@example.com';
-const _demoPassword = 'Demo-Taskboard-2026!';
 
 /// Adapts package:http to the shared package's [HttpSend] signature, using
 /// a credentialed client so the Routed session cookie is carried.
@@ -254,17 +250,7 @@ class LoginFormState extends State<LoginForm> {
       button(classes: 'btn-primary', onClick: _signIn, [
         .text(_busy ? 'Signing in…' : 'Sign in'),
       ]),
-      p(classes: 'demo-hint', [
-        .text('Demo login: $_demoEmail · $_demoPassword'),
-      ]),
-      button(
-        classes: 'btn-ghost',
-        onClick: () => setState(() {
-          _email = _demoEmail;
-          _password = _demoPassword;
-        }),
-        [.text('Use demo login')],
-      ),
+
     ]);
   }
 
@@ -316,12 +302,6 @@ class LoginFormState extends State<LoginForm> {
         backgroundColor: const Color('#0000'),
         color: mutedColor,
         border: .all(color: const Color('#0000'), width: 1.px),
-      ),
-      css('.demo-hint').styles(
-        color: mutedColor,
-        fontSize: 0.85.rem,
-        textAlign: .center,
-        margin: .only(top: 0.25.em),
       ),
       css('.error').styles(
         backgroundColor: const Color('#FEF2F2'),

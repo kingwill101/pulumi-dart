@@ -1,0 +1,23 @@
+name: pulumi_dart_cookbook_components
+description: Composable multi-cloud resource components used by the Pulumi Dart cookbook.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  pulumi:
+    path: ../../packages/pulumi-dart
+  pulumi_aws:
+    path: ../../packages/sdks/aws
+  pulumi_gcp:
+    path: ../../packages/sdks/gcp
+  pulumi_docker_build: ^0.0.22+1
+
+dev_dependencies:
+  lints: ^6.1.0
+
+dependency_overrides:
+  pulumi:
+    path: ../../packages/pulumi-dart

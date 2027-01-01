@@ -1,0 +1,9 @@
+.dart_tool
+client/.dart_tool
+client/build
+server/.dart_tool
+shared/.dart_tool
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/build

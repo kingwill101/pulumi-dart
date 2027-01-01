@@ -1,0 +1,3 @@
+name: pulumi-dart-cookbook-firebase-app-backend
+runtime: dart
+description: Pulumi Dart port of the Terradart Firebase and Google Cloud cookbook recipe.

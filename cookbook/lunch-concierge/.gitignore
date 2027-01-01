@@ -1,0 +1,7 @@
+.dart_tool/
+build/
+*.exe
+
+# Pulumi stack config (contains encrypted secrets)
+Pulumi.*.yaml
+!Pulumi.yaml

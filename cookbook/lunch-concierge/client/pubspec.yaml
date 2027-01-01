@@ -1,0 +1,22 @@
+name: lunch_concierge_client
+description: Flutter Web client for the Lunch Concierge cookbook recipe.
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  genkit: ^0.14.1
+  google_fonts: ^8.2.0
+  lunch_concierge_shared:
+    path: ../shared
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

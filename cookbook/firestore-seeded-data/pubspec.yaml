@@ -1,0 +1,25 @@
+name: pulumi_dart_cookbook_firestore_seeded_data
+description: Pulumi Dart cookbook recipe seeding typed master data into Firestore.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ">=3.11.0 <4.0.0"
+
+dependencies:
+  pulumi:
+    path: ../../packages/pulumi-dart
+  pulumi_dart_cookbook_components:
+    path: ../components
+  pulumi_aws:
+    path: ../../packages/sdks/aws
+  pulumi_gcp:
+    path: ../../packages/sdks/gcp
+
+dev_dependencies:
+  lints: ^6.1.0
+  test: ^1.29.0
+
+dependency_overrides:
+  pulumi:
+    path: ../../packages/pulumi-dart
